@@ -20,7 +20,7 @@ export const VANSALES_CONTACT_NUMBER = "+447463580222";   // WhatsApp (Meta Clou
 export const VANSALES_SMS_NUMBER = "+447366906777";
 
 /** What the stacked buyer buttons need: the advert id (the "VS-" reference), its plain-English label ("AB12CDE Ford Transit"), its page URL, and whether a part-exchange valuation is on offer (dealer adverts). */
-export interface BuyerActions { listingId: string; label: string; shareUrl: string; shareTitle: string; partExchange: boolean; /** Swiss Vans stock only: allows the generic /hire-purchase-vans finance fallback. */ swissFinance?: boolean }
+export interface BuyerActions { listingId: string; label: string; shareUrl: string; shareTitle: string; partExchange: boolean; /** Swiss Vans stock only: allows the generic /hire-purchase-vans finance fallback. */ swissFinance?: boolean; /** A Dealski-managed dealer (Swiss Vans) keeps its real WhatsApp number: the button opens the logged-lead modal, which hands over that dealer's own number. Every other dealer is reached through the vansales WhatsApp number. */ dealerWhatsapp?: boolean }
 
 const pill = "inline-flex h-9 items-center justify-center gap-1.5 rounded-[var(--radius-pill)] border border-border bg-card px-3.5 text-[length:var(--text-sm)] font-semibold text-ink-800 transition-colors hover:border-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50";
 
@@ -82,14 +82,15 @@ export function ListingActions({ links, sold = false, showEnquire = true, buyer 
 
   // Vansales adverts message vansales' own numbers (quoting VS-{id}); config / Dealski dealers open the logged-lead contact modal.
   const message = buyer ? `Hi, I'm interested in ${buyer.label} — is it still available? Ref: VS-${buyer.listingId}` : "";
-  const hasWhatsapp = !!buyer || !!links.whatsapp;
+  const viaVansales = !!buyer && !buyer.dealerWhatsapp;   // every dealer except a Dealski-managed one
+  const hasWhatsapp = viaVansales || !!links.whatsapp;
   const enquire = showEnquire && (
     <button type="button" disabled={sold} onClick={() => window.dispatchEvent(new Event(OPEN_ENQUIRY_EVENT))} className={`${btn} ${hasWhatsapp ? "" : "col-span-2"} bg-accent-500 text-white hover:brightness-105 focus-visible:ring-accent-500 disabled:opacity-50`}>
       <IconMessage width={16} height={16} aria-hidden />
       Enquire
     </button>
   );
-  const whatsapp = buyer ? (
+  const whatsapp = viaVansales && buyer ? (
     <a href={`https://wa.me/${VANSALES_CONTACT_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" aria-disabled={sold} className={`${btn} bg-[#25D366] text-white hover:bg-[#1ebe5d] focus-visible:ring-[#25D366] ${sold ? "pointer-events-none opacity-50" : ""}`}>
       <IconWhatsApp width={16} height={16} aria-hidden />
       WhatsApp

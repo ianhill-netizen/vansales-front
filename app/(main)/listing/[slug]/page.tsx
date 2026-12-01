@@ -92,6 +92,8 @@ export default async function ListingPage({
 
   const dealerConfig = listing.dealer_contact ? null : getDealerConfigBySeller(listing.seller.name);
   const actionLinks = listingActionLinks(listing, dealerConfig);
+  // Dealski-managed (Swiss Vans): Dealski works its leads, so it keeps its real phone and WhatsApp numbers; every other dealer is reached through the vansales numbers.
+  const isDealskiManaged = listing.source === "dealski" || !!(dealerConfig ?? getDealerConfigBySeller(listing.dealer_contact?.name ?? listing.seller.name))?.dealskiTenant;
   const isVansalesAdvert = listing.source === "vansales" && /^\d+$/.test(listing.source_id);   // the new stacked buttons need the advert's numeric id (the VS- reference)
   const displayTown = dealerConfig?.location.town ?? listing.location.town;
   const title = listingTitle(listing);
@@ -252,13 +254,13 @@ export default async function ListingPage({
           </div>
 
           <aside className="min-w-0 space-y-5 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
-            <ListingHeader listing={listing} title={title} displayTown={displayTown} dealskiManaged={listing.source === "dealski" || !!(dealerConfig ?? getDealerConfigBySeller(listing.dealer_contact?.name ?? listing.seller.name))?.dealskiTenant} />
+            <ListingHeader listing={listing} title={title} displayTown={displayTown} dealskiManaged={isDealskiManaged} />
             {/* Enquire + WhatsApp, then small pills (Call, Text me, Test drive, Finance, Part exchange). Private sellers get what vansales offers on their advert. */}
             {isVansalesAdvert ? (
               <ListingActions
                 links={actionLinks}
                 sold={listing.status === "sold"}
-                buyer={{ listingId: listing.source_id, label: [listing.vrm, listing.make, listing.model].filter(Boolean).join(" "), shareUrl: absUrl(`/listing/${slug}`), shareTitle: title, partExchange: listing.seller_type === "dealer", swissFinance: isSwissVans(listing) }}
+                buyer={{ listingId: listing.source_id, label: [listing.vrm, listing.make, listing.model].filter(Boolean).join(" "), shareUrl: absUrl(`/listing/${slug}`), shareTitle: title, partExchange: listing.seller_type === "dealer", swissFinance: isSwissVans(listing), dealerWhatsapp: isDealskiManaged && !!actionLinks.whatsapp }}
               />
             ) : (
               <ListingActions links={actionLinks} sold={listing.status === "sold"} />

@@ -22,6 +22,7 @@ import { ListingCard } from "@/components/listing-card";
 import { JsonLd } from "@/components/json-ld";
 import { DealerCTAButtons } from "@/components/dealer-cta-buttons";
 import { DealerCallButton } from "@/components/dealer-call-button";
+import { VANSALES_CONTACT_NUMBER } from "@/components/listing-actions";
 import { DealerStockMap } from "@/components/dealer-stock-map";
 import { safeDb } from "@/lib/db-safe";
 import {
@@ -299,6 +300,10 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
     `${effectiveDealer.name} ${effectiveDealer.location.postcode}`,
   )}`;
   const waUrl = whatsappUrl(effectiveDealer.whatsapp, `Hi, I found you on Vansales and I'd like to enquire about a van.`);
+  // A vansales-API dealer is reached on the single vansales WhatsApp number (logged, attributed and billable; the dealer's own number is never published). The "Ref: VS-{advert id}" in the text is what routes the message
+  // to this dealer, so it quotes one of the dealer's adverts. A Dealski-managed dealer is excluded (it keeps its real number).
+  const waRefAdvert = apiDealer && !apiDealer.dealski_managed ? (apiDealer.call_listing_id ?? (listings.find((l) => l.source === "vansales")?.source_id ?? null)) : null;
+  const vansalesWaUrl = waRefAdvert != null ? `https://wa.me/${VANSALES_CONTACT_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I'm interested in vans from ${effectiveDealer.name} on vansales.com. Ref: VS-${waRefAdvert}`)}` : null;
   const isApi = effectiveDealer.isApi === true;
   const directionsHref = effectiveDealer.directionsUrl || mapsUrl;
   const socialUrls = Object.values(effectiveDealer.socials ?? {}).filter((u): u is string => !!u);
@@ -658,8 +663,8 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
                 {isApi ? (
                   // vansales-API dealers: there is no dealer-level enquiry endpoint (enquiries and call-backs are per advert), so this card offers the dealer's own contact routes.
                   <div className="flex flex-col gap-2">
-                    {waUrl && (
-                      <a href={waUrl} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[#25D366] text-[length:var(--text-base)] font-semibold text-white transition-colors hover:bg-[#1ebe5d]">
+                    {(vansalesWaUrl ?? waUrl) && (
+                      <a href={(vansalesWaUrl ?? waUrl)!} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[#25D366] text-[length:var(--text-base)] font-semibold text-white transition-colors hover:bg-[#1ebe5d]">
                         <IconWhatsApp width={18} height={18} aria-hidden />
                         WhatsApp
                       </a>
@@ -678,7 +683,7 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
                         <IconExternalLink width={13} height={13} aria-hidden />
                       </a>
                     )}
-                    {!waUrl && !effectiveDealer.phone && apiDealer?.call_listing_id == null && !effectiveDealer.websites[0] && (
+                    {!waUrl && !vansalesWaUrl && !effectiveDealer.phone && apiDealer?.call_listing_id == null && !effectiveDealer.websites[0] && (
                       <p className="text-[length:var(--text-sm)] text-ink-500">Open one of their vans below to send an enquiry.</p>
                     )}
                   </div>

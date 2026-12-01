@@ -36,6 +36,8 @@ export interface ApiDealer {
   phone: string | null;
   /** The dealer's newest active advert: the masked call-intent flow hangs on an advert. Null when the dealer takes no calls through vansales (or is Dealski-managed). */
   call_listing_id?: number | null;
+  /** True for a Dealski-managed dealer (it keeps its real office number and WhatsApp); every other dealer is reached through the vansales numbers. */
+  dealski_managed?: boolean;
   logo_url: string | null;
   /** Wide banner photo for the profile header. Optional: absent/null until the dealer uploads one. */
   cover_url?: string | null;
