@@ -21,6 +21,7 @@ import { Container } from "@/components/ui";
 import { ListingCard } from "@/components/listing-card";
 import { JsonLd } from "@/components/json-ld";
 import { DealerCTAButtons } from "@/components/dealer-cta-buttons";
+import { DealerCallButton } from "@/components/dealer-call-button";
 import { DealerStockMap } from "@/components/dealer-stock-map";
 import { safeDb } from "@/lib/db-safe";
 import {
@@ -409,6 +410,11 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
                     </a>
                   </span>
                 )}
+                {!effectiveDealer.phone && apiDealer?.call_listing_id != null && (
+                  <span className="flex items-center gap-1.5">
+                    <DealerCallButton dealerName={effectiveDealer.name} listingId={apiDealer.call_listing_id} variant="inline" />
+                  </span>
+                )}
               </div>
             </div>
             </div>
@@ -597,6 +603,14 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
                       View all
                     </Link>
                   )}
+                  {isApi && apiDealer && apiDealer.stock_count > 24 && (
+                    <Link
+                      href={`/vans?dealer=${encodeURIComponent(slug)}`}
+                      className="text-[length:var(--text-sm)] font-semibold text-brand-700 hover:underline"
+                    >
+                      View all {apiDealer.stock_count} vans
+                    </Link>
+                  )}
                 </div>
                 <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                   {listings.slice(0, isApi ? 24 : 12).map((listing, i) => (
@@ -656,6 +670,7 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
                         {effectiveDealer.phone}
                       </a>
                     )}
+                    {!effectiveDealer.phone && apiDealer?.call_listing_id != null && <DealerCallButton dealerName={effectiveDealer.name} listingId={apiDealer.call_listing_id} />}
                     {effectiveDealer.websites[0] && (
                       <a href={effectiveDealer.websites[0].url} target="_blank" rel="nofollow noopener" className="flex h-12 items-center justify-center gap-2 rounded-[var(--radius-md)] border border-border bg-white text-[length:var(--text-base)] font-semibold text-ink-800 transition-colors hover:border-ink-400 hover:bg-surface-1">
                         <IconGlobe width={18} height={18} aria-hidden />
@@ -663,7 +678,7 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
                         <IconExternalLink width={13} height={13} aria-hidden />
                       </a>
                     )}
-                    {!waUrl && !effectiveDealer.phone && !effectiveDealer.websites[0] && (
+                    {!waUrl && !effectiveDealer.phone && apiDealer?.call_listing_id == null && !effectiveDealer.websites[0] && (
                       <p className="text-[length:var(--text-sm)] text-ink-500">Open one of their vans below to send an enquiry.</p>
                     )}
                   </div>
