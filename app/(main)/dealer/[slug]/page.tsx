@@ -22,7 +22,7 @@ import { ListingCard } from "@/components/listing-card";
 import { JsonLd } from "@/components/json-ld";
 import { DealerCTAButtons } from "@/components/dealer-cta-buttons";
 import { DealerCallButton } from "@/components/dealer-call-button";
-import { VANSALES_CONTACT_NUMBER } from "@/components/listing-actions";
+import { VANSALES_CONTACT_NUMBER } from "@/lib/vansales-numbers";
 import { DealerStockMap } from "@/components/dealer-stock-map";
 import { safeDb } from "@/lib/db-safe";
 import {

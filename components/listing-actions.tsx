@@ -14,10 +14,9 @@ export const OPEN_ENQUIRY_EVENT = "vansales:open-enquiry";
 
 const btn = "flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 text-[length:var(--text-sm)] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
 
-/** Vansales' own WhatsApp / SMS number: buyers on a vansales advert message this one (quoting VS-{id}) instead of the dealer. */
-export const VANSALES_CONTACT_NUMBER = "+447463580222";   // WhatsApp (Meta Cloud API number)
-/** Vansales' Twilio number: calls are forwarded to the dealer through it, and texts to it land on the lead. */
-export const VANSALES_SMS_NUMBER = "+447366906777";
+// Vansales' own WhatsApp / SMS numbers live in lib/vansales-numbers.ts (a plain module: server components use them too).
+import { VANSALES_CONTACT_NUMBER, VANSALES_SMS_NUMBER } from "@/lib/vansales-numbers";
+export { VANSALES_CONTACT_NUMBER, VANSALES_SMS_NUMBER };
 
 /** What the stacked buyer buttons need: the advert id (the "VS-" reference), its plain-English label ("AB12CDE Ford Transit"), its page URL, and whether a part-exchange valuation is on offer (dealer adverts). */
 export interface BuyerActions { listingId: string; label: string; shareUrl: string; shareTitle: string; partExchange: boolean; /** Swiss Vans stock only: allows the generic /hire-purchase-vans finance fallback. */ swissFinance?: boolean; /** A Dealski-managed dealer (Swiss Vans) keeps its real WhatsApp number: the button opens the logged-lead modal, which hands over that dealer's own number. Every other dealer is reached through the vansales WhatsApp number. */ dealerWhatsapp?: boolean }
