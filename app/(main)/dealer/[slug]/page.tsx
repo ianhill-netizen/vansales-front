@@ -326,6 +326,7 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
     name: effectiveDealer.name,
     url: absUrl(`/dealer/${slug}`),
     telephone: effectiveDealer.phone || undefined,
+    ...(effectiveDealer.aboutText ? { description: effectiveDealer.aboutText.slice(0, 500) } : {}),
     ...(effectiveDealer.logoUrl ? { logo: effectiveDealer.logoUrl, image: effectiveDealer.logoUrl } : {}),
     ...(socialUrls.length > 0 ? { sameAs: socialUrls } : {}),
     address: {
@@ -393,6 +394,7 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
               </p>
               <h1 className="font-display text-[clamp(2rem,1rem+4vw,3rem)] font-extrabold leading-tight tracking-[-0.03em] text-white">
                 {effectiveDealer.name}
+                {effectiveDealer.location.town && <span className="mt-1 block text-[0.45em] font-semibold tracking-[-0.01em] text-white/75">Used vans for sale in {townLabel(effectiveDealer.location.town)}</span>}
               </h1>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[length:var(--text-sm)] text-white/65">
                 <span className="flex items-center gap-1.5">
