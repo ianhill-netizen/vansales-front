@@ -6,7 +6,8 @@ import Link from "next/link";
 import type { Listing } from "@/lib/listings/types";
 import type { FinanceTerms, PayMode } from "@/lib/finance";
 import { ListingCard } from "./listing-card";
-import { vatLabel, formatMileage, titleCase } from "@/lib/listings/format";
+import { formatMileage, titleCase } from "@/lib/listings/format";
+import { vatSlotLabel } from "@/lib/listings/vat";
 
 /* =============================================================================
    MAP SPLIT — Booking.com-style results: scrollable cards on the left, an
@@ -39,7 +40,7 @@ function popupCard(l: Listing): string {
     <div class="vs-pop-body">
       <p class="vs-pop-title">${esc(`${l.make} ${l.model}`)}</p>
       ${sub ? `<p class="vs-pop-sub">${esc(sub)}</p>` : ""}
-      <p class="vs-pop-price">${price}${l.price != null && vatLabel(l.price_type, l.vat_qualifying) !== "" ? ` <span>${esc(vatLabel(l.price_type, l.vat_qualifying))}</span>` : ""}</p>
+      <p class="vs-pop-price">${price}${vatSlotLabel(l) !== "" ? ` <span>${esc(vatSlotLabel(l))}</span>` : ""}</p>
       <p class="vs-pop-meta"><span class="vs-pop-badge${l.seller_type === "private" ? "" : " dealer"}">${l.seller_type === "private" ? "Private seller" : "Dealer"}</span>${town ? `<span>${esc(town)}</span>` : ""}</p>
     </div></a>`;
 }

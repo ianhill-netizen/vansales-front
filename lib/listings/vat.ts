@@ -58,11 +58,20 @@ export function offerPriceLd(price: number | null, status: string | null | undef
   };
 }
 
+/** The neutral line shown for a dealer advert whose VAT status is not recorded. It makes no inclusive / exclusive claim. */
+export const VAT_ASK_DEALER = "VAT status: ask dealer";
+
 /**
- * A dealer advert whose VAT status is not recorded is a data fault, and a bare price beside it reads as the price the buyer pays. So it is never shown as a card anywhere
- * (grids, search, maps, dealer pages, saved vans, sitemap): it reappears as soon as the record says ex_vat / inc_vat / no_vat. Private adverts are unaffected (a private price is final).
- * Its direct URL still renders, with an explicit "VAT status to be confirmed" warning (see the listing page).
+ * A dealer advert whose VAT status is not recorded (a feed import, a manual entry that skipped it). It is NOT hidden: it renders as a normal card everywhere (grids, search, maps, dealer pages, saved vans, sitemap)
+ * with the neutral VAT_ASK_DEALER line instead of a VAT qualifier, so a bare price is never read as "inc. VAT" or "+ VAT". Adverts WITH a status are unchanged, and a private advert's price is final (no line).
  */
-export function isVatUnconfirmedDealerAdvert(l: { seller_type: string; price_type: string; price: number | null }): boolean {
-  return l.seller_type === "dealer" && l.price_type === "unknown" && l.price != null;
+export function isVatUnconfirmedDealerAdvert(l: { seller_type?: string | null; price_type?: string | null; price?: number | null }): boolean {
+  return l.seller_type === "dealer" && (l.price_type === "unknown" || l.price_type == null) && l.price != null;
+}
+
+/** The text for the VAT slot beside / under a price: the real qualifier when the record has a status, VAT_ASK_DEALER for an unconfirmed dealer advert, "" otherwise. Null-safe. */
+export function vatSlotLabel(l: { seller_type?: string | null; price_type?: VatPriceType | string | null; vat_qualifying?: boolean | null; price?: number | null }): string {
+  if (l.price == null) return "";
+  if (isVatUnconfirmedDealerAdvert(l)) return VAT_ASK_DEALER;
+  return vatLabel((l.price_type ?? "unknown") as VatPriceType, !!l.vat_qualifying);
 }
