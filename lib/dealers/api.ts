@@ -32,7 +32,10 @@ export interface ApiDealer {
   address: string | null;
   latitude: number | null;
   longitude: number | null;
+  /** Null for every dealer except a Dealski-managed one (its real office number): a normal dealer's number is never published, calls go through the vansales number (call_listing_id). */
   phone: string | null;
+  /** The dealer's newest active advert: the masked call-intent flow hangs on an advert. Null when the dealer takes no calls through vansales (or is Dealski-managed). */
+  call_listing_id?: number | null;
   logo_url: string | null;
   /** Wide banner photo for the profile header. Optional: absent/null until the dealer uploads one. */
   cover_url?: string | null;
