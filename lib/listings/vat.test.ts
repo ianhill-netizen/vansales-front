@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { isVatUnconfirmedDealerAdvert, priceFieldsFor, vatLabel, vatState, vatOnTop, valueAddedTaxIncluded, offerPriceLd } from "./vat.ts";
+import { isVatUnconfirmedDealerAdvert, vatSlotLabel, VAT_ASK_DEALER, priceFieldsFor, vatLabel, vatState, vatOnTop, valueAddedTaxIncluded, offerPriceLd } from "./vat.ts";
 import { monthlyForListing } from "../finance.ts";
 
 const STATUSES = ["vat_qualifying", "ex_vat", "inc_vat", "no_vat", null, undefined, "", "inc", "ex", "weird"] as const;
@@ -87,10 +87,36 @@ test("finance: unchanged, the VAT uplift is vat_qualifying only; never on ex_vat
   assert.ok(monthlyForListing({ ...dealer, vat_status: "vat_qualifying" }, T) > unknown, "vat_qualifying keeps its VAT-as-deposit basis");
 });
 
-test("a dealer advert with no recorded VAT status is never a card; recorded ones and private adverts are", () => {
-  const d = (price_type: string, seller_type = "dealer", price: number | null = 74999) => ({ seller_type, price_type, price });
+test("a dealer advert with no recorded VAT status is flagged for the neutral label, never excluded; recorded ones and private adverts are not flagged", () => {
+  const d = (price_type: string | null, seller_type = "dealer", price: number | null = 74999) => ({ seller_type, price_type, price });
   assert.equal(isVatUnconfirmedDealerAdvert(d("unknown")), true);
+  assert.equal(isVatUnconfirmedDealerAdvert(d(null)), true, "a missing price_type is treated as unknown, not a crash");
   for (const t of ["ex_vat", "inc_vat", "no_vat"]) assert.equal(isVatUnconfirmedDealerAdvert(d(t)), false, t);
   assert.equal(isVatUnconfirmedDealerAdvert(d("unknown", "private")), false);
   assert.equal(isVatUnconfirmedDealerAdvert(d("unknown", "dealer", null)), false);
+});
+
+test("the VAT slot: unknown dealer advert = the neutral ask-dealer line; every recorded status keeps its real label exactly as before", () => {
+  const dealer = (vat_status: string | null, price: number | null = 11994) => ({ seller_type: "dealer", price, ...priceFieldsFor(vat_status) });
+  assert.equal(vatSlotLabel(dealer(null)), VAT_ASK_DEALER);
+  assert.equal(VAT_ASK_DEALER, "VAT status: ask dealer");
+  assert.equal(vatSlotLabel(dealer("ex_vat")), "+ VAT");
+  assert.equal(vatSlotLabel(dealer("vat_qualifying")), "+ VAT");
+  assert.equal(vatSlotLabel(dealer("inc_vat")), "inc. VAT");
+  assert.equal(vatSlotLabel(dealer("no_vat")), "No VAT");
+  assert.equal(vatSlotLabel(dealer(null, null)), "", "POA: no line at all");
+  assert.equal(vatSlotLabel({ seller_type: "private", price: 5000, ...priceFieldsFor(null) }), "", "a private price is final");
+  assert.equal(vatSlotLabel({ seller_type: "dealer", price: 5000 }), VAT_ASK_DEALER, "a listing with no VAT fields at all does not crash");
+  for (const l of [dealer(null), dealer("ex_vat"), dealer("inc_vat"), dealer("no_vat")]) assert.equal(vatSlotLabel(l) === "" || typeof vatSlotLabel(l) === "string", true);
+});
+
+test("the listing loaders never drop an advert for its VAT status (they used to: grids, search, maps, dealer pages, saved vans and the sitemap all read them)", () => {
+  const src = readFileSync(new URL("./sources/vansales.ts", import.meta.url), "utf8");
+  assert.ok(!src.includes("isVatUnconfirmedDealerAdvert"), "vansales.ts must not filter on the VAT rule");
+});
+
+test("the price we show, the schema price and the finance estimate do not change for an unknown status (no VAT line, no uplift, no crash)", () => {
+  assert.deepEqual(priceFieldsFor(null), { price_type: "unknown", vat_qualifying: false });
+  assert.equal((offerPriceLd(11994, null) as { price: number }).price, 11994);
+  assert.equal(vatOnTop(null), false);
 });

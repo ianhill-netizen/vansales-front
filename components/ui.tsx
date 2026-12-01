@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { Listing } from "@/lib/listings/types";
-import { formatPrice, vatLabel, STATUS_LABEL } from "@/lib/listings/format";
+import { formatPrice, STATUS_LABEL } from "@/lib/listings/format";
+import { vatSlotLabel, isVatUnconfirmedDealerAdvert } from "@/lib/listings/vat";
 
 /* ── Layout ─────────────────────────────────────────────────────────────────── */
 export function Container({
@@ -278,7 +279,7 @@ export function Price({
   size = "md",
   className = "",
 }: {
-  listing: Pick<Listing, "price" | "price_type" | "vat_qualifying">;
+  listing: Pick<Listing, "price" | "price_type" | "vat_qualifying"> & { seller_type?: Listing["seller_type"] };
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
@@ -294,9 +295,9 @@ export function Price({
       <span className={`font-sans font-bold leading-none tabular-nums text-ink-900 ${text}`}>
         {formatPrice(listing.price)}
       </span>
-      {!poa && vatLabel(listing.price_type, listing.vat_qualifying) !== "" && (
-        <span className="text-[length:var(--text-xs)] font-medium text-ink-500">
-          {vatLabel(listing.price_type, listing.vat_qualifying)}
+      {!poa && vatSlotLabel(listing) !== "" && (
+        <span className="text-[length:var(--text-xs)] font-medium text-ink-500" data-testid={isVatUnconfirmedDealerAdvert(listing) ? "vat-unknown" : undefined}>
+          {vatSlotLabel(listing)}
         </span>
       )}
     </div>

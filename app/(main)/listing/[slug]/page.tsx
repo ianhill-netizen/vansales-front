@@ -311,7 +311,6 @@ function ListingHeader({ listing, title, displayTown, dealskiManaged }: { listin
         {listing.ulez_compliant == null && listing.ulez && <Badge tone="brand">ULEZ ready</Badge>}
         {listing.v5_present === true && <Badge tone="success">V5 present</Badge>}
         {listing.price_type === "no_vat" && <Badge tone="neutral">No VAT</Badge>}
-        {listing.seller_type === "dealer" && listing.price_type === "unknown" && listing.price != null && <Badge tone="warning">VAT status to be confirmed: ask the dealer before relying on this price</Badge>}
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
         <h1 className="font-display text-[length:var(--text-2xl)] font-extrabold leading-tight text-ink-900">{title}</h1>
@@ -321,7 +320,6 @@ function ListingHeader({ listing, title, displayTown, dealskiManaged }: { listin
         {[listing.year > 0 ? String(listing.year) : null, displayTown, listing.colour !== "—" ? listing.colour : null, /^\d{2}$/.test(listing.plate ?? "") ? `${listing.plate} plate` : null].filter(Boolean).join(" · ")}
       </p>
       <div className="mt-3"><Price listing={listing} size="lg" /></div>
-      {listing.price != null && listing.price_type === "unknown" && <p className="mt-1 text-[length:var(--text-xs)] text-ink-500" data-testid="vat-unknown">VAT status to be confirmed</p>}
     </div>
   );
 }
