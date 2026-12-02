@@ -20,7 +20,7 @@ type State = "idle" | "submitting" | "success" | "error";
  * "Message the seller" for a private seller's advert. POST {API}/api/public/listings/{id}/enquire: the API stores it and emails the seller (Reply-To is the buyer), and tells the
  * buyer nothing about the seller. The `website` input is a honeypot: invisible to people, so a bot that fills it is ignored.
  */
-export function PrivateEnquiryForm({ listing }: { listing: Listing }) {
+export function PrivateEnquiryForm({ listing, inModal = false }: { listing: Listing; /** Inside the popup (components/enquiry-dialog.tsx): the dialog supplies the heading, so the divider line is left out. */ inModal?: boolean }) {
   const dealer = listing.dealer_contact; // a dealer portal advert: same endpoint, the enquiry lands in that dealer's portal inbox
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
@@ -70,11 +70,13 @@ export function PrivateEnquiryForm({ listing }: { listing: Listing }) {
 
   return (
     <>
+      {!inModal && (
       <div className="relative my-4 flex items-center gap-3">
         <div className="flex-1 border-t border-border" />
         <span className="text-[length:var(--text-xs)] font-semibold uppercase tracking-[var(--tracking-wide)] text-ink-400">{dealer ? "message the dealer" : "message the seller"}</span>
         <div className="flex-1 border-t border-border" />
       </div>
+      )}
 
       {state === "success" ? (
         <div role="status" className="flex items-start gap-3 rounded-[var(--radius-md)] bg-success-tint p-4">
