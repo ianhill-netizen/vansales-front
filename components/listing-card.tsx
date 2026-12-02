@@ -6,7 +6,7 @@ import { listingTitle, formatMileageDisplay, formatGearbox, titleCase, WHEELBASE
 import { isFeaturedSeller, getDealerConfigBySeller } from "@/lib/dealers/config";
 import { supplierCode } from "@/lib/listings/supplier-code";
 import { isSwissVans } from "@/lib/listings/finance-scope";
-import { monthlyForListing, type FinanceTerms, type PayMode } from "@/lib/finance";
+import { DEFAULT_TERMS, monthlyForListing, zeroDepositEstimate, type FinanceTerms, type PayMode } from "@/lib/finance";
 import { hasCardPhoto } from "@/lib/listings/photo";
 import { Price, StatusBadge, Badge } from "./ui";
 import { IconGearbox, IconRuler, IconArrow } from "./icons";
@@ -45,6 +45,11 @@ export function ListingCard({
     payMode !== "cash" && financeTerms && listing.price != null && isSwissVans(listing)
       ? Math.round(monthlyForListing(listing, financeTerms))
       : undefined;
+  // "Est. £X/mo, £0 deposit" under the cash price on every Swiss Vans card (finance scope: lib/listings/finance-scope.ts). APR and term come from the listing's own finance block when it has one; same engine as the calculator.
+  const est =
+    payMode === "cash" && listing.price != null && listing.price > 0 && listing.status !== "sold" && isSwissVans(listing)
+      ? zeroDepositEstimate(listing, { ...(financeTerms ?? DEFAULT_TERMS), ...(financeTerms ? {} : { apr: listing.finance?.apr ?? DEFAULT_TERMS.apr, termMonths: listing.finance?.default_term ?? DEFAULT_TERMS.termMonths }) })
+      : null;
   const title = listingTitle(listing);
   const sold = listing.status === "sold";
   const isPrivate = listing.seller_type === "private";
@@ -208,6 +213,7 @@ export function ListingCard({
             ) : (
               <>
                 <Price listing={listing} size="md" />
+                {est && <p className="mt-1 text-[length:var(--text-sm)] font-semibold text-brand-700" data-testid="card-est-monthly">Est. £{Math.round(est.monthly).toLocaleString("en-GB")}/mo<span className="font-medium text-ink-500">{est.vatUpfront ? ", VAT paid upfront" : ", £0 deposit"}</span></p>}
                 {payMode === "both" && monthly != null && (
                   <p className="mt-1 text-[length:var(--text-sm)] font-semibold text-brand-700">or £{monthly.toLocaleString("en-GB")}/month</p>
                 )}
