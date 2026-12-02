@@ -11,6 +11,7 @@ import { Field, NameFields, inputCls } from "./enquiry-fields";
 import { PrivateEnquiryForm } from "./private-enquiry-form";
 import { PxFields } from "./px/px-fields";
 import { OPEN_ENQUIRY_EVENT } from "./listing-actions";
+import { EnquiryDialog } from "./enquiry-dialog";
 
 type FormState = "idle" | "open" | "submitting" | "success" | "error";
 
@@ -25,37 +26,22 @@ function dealerInitials(name: string): string {
 
 
 export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; autoOpen?: boolean }) {
-  const [state, setState] = useState<FormState>(autoOpen ? "open" : "idle");
-  // "?enquire=1" opens the form and scrolls to it. Read here, in the browser, so the page itself can be cached (reading it on the server forces a render per request).
-  const [fromUrl, setFromUrl] = useState(false);
+  const [state, setState] = useState<FormState>("idle");
+  // The form is a popup (components/enquiry-dialog.tsx), not part of the page. It opens from the Enquire button in the listing's button row, from "?enquire=1" (read here, in the browser, so the page itself can be cached) and from autoOpen.
+  const [dlg, setDlg] = useState(autoOpen);
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("enquire") === "1") {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setFromUrl(true);
-      setState((s) => (s === "idle" ? "open" : s));
+      setDlg(true);
     }
   }, []);
   const [errorMsg, setErrorMsg] = useState("");
   const panelRef = useRef<HTMLDivElement>(null);
-
-  // The Enquire button in the listing's button row (components/listing-actions.tsx): open the form here, bring it into view and put the cursor in it.
   useEffect(() => {
-    const open = () => {
-      setState((s) => (s === "idle" ? "open" : s));
-      panelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => panelRef.current?.querySelector<HTMLElement>("input[name=name]")?.focus({ preventScroll: true }), 350);
-    };
+    const open = () => setDlg(true);
     window.addEventListener(OPEN_ENQUIRY_EVENT, open);
     return () => window.removeEventListener(OPEN_ENQUIRY_EVENT, open);
   }, []);
-
-  useEffect(() => {
-    if (!autoOpen && !fromUrl) return;
-    const t = setTimeout(() => {
-      panelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 120);
-    return () => clearTimeout(t);
-  }, [autoOpen, fromUrl]);
   const sold = listing.status === "sold";
   const isPrivate = listing.seller_type === "private";
   // A private seller's advert (vansales-backend) has its own form: it posts straight to the vansales API, which emails the seller. It must never use the dealer form below,
@@ -184,7 +170,14 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
       )}
 
       {privateViaVansales ? (
-        <PrivateEnquiryForm listing={listing} />
+        <>
+          <Button onClick={() => setDlg(true)} variant="primary" size="lg" className="mt-4 w-full">
+            <span>{apiDealer ? "Message the dealer" : "Message the seller"}</span><IconArrow width={16} height={16} />
+          </Button>
+          <EnquiryDialog open={dlg} onClose={() => setDlg(false)} title={apiDealer ? `Message ${displayName}` : "Message the seller"} subtitle={`About the ${listing.make} ${listing.model}`}>
+            <PrivateEnquiryForm listing={listing} inModal />
+          </EnquiryDialog>
+        </>
       ) : (
         <>
       {/* Divider */}
@@ -196,8 +189,7 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
         <div className="flex-1 border-t border-border" />
       </div>
 
-      {/* Success */}
-      {state === "success" ? (
+      {state === "success" && (
         <div className="flex items-start gap-3 rounded-[var(--radius-md)] bg-success-tint p-4">
           <IconCheck width={20} height={20} className="mt-0.5 shrink-0 text-success-600" />
           <div>
@@ -217,10 +209,10 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
             </p>
           </div>
         </div>
-      ) : state === "idle" ? (
-        /* Idle — show expand button */
+      )}
+      {state !== "success" && (
         <Button
-          onClick={() => setState("open")}
+          onClick={() => setDlg(true)}
           variant="primary"
           size="lg"
           className="w-full"
@@ -232,8 +224,29 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
             <><span>Enquire about this van</span><IconArrow width={16} height={16} /></>
           )}
         </Button>
-      ) : (
-        /* Open / submitting / error — show form */
+      )}
+      <EnquiryDialog open={dlg} onClose={() => setDlg(false)} title={isPrivate ? "Message the seller" : `Enquire to ${displayName}`} subtitle={`About the ${listing.make} ${listing.model}`}>
+        {state === "success" ? (
+        <div className="flex items-start gap-3 rounded-[var(--radius-md)] bg-success-tint p-4">
+          <IconCheck width={20} height={20} className="mt-0.5 shrink-0 text-success-600" />
+          <div>
+            <p className="font-semibold text-success-600">
+              {isPrivate ? "Message sent!" : "Enquiry sent!"}
+            </p>
+            <p className="mt-1 text-[length:var(--text-sm)] text-ink-600">
+              {isPrivate
+                ? "Your message has been sent. The seller will be in touch shortly."
+                : <>
+                    {displayName} has your details and will be in touch shortly.
+                    {dealerConfig && (
+                      <> For a faster reply, call <a href={`tel:${dealerConfig.phone.replace(/[^\d+]/g, "")}`} className="font-bold text-ink-800 underline">{dealerConfig.phone}</a>.</>
+                    )}
+                  </>
+              }
+            </p>
+          </div>
+        </div>
+        ) : (
         <form onSubmit={handleSubmit} className="space-y-3" noValidate>
           {/* Honeypot: invisible to real users */}
           <input
@@ -303,7 +316,8 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
             }
           </p>
         </form>
-      )}
+        )}
+      </EnquiryDialog>
         </>
       )}
     </div>
