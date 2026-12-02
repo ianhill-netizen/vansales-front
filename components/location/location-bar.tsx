@@ -26,6 +26,11 @@ export function LocationBar({ postcode, town, radius, lat, lng, hrefs, base }: {
     setError("");
     let resolved: Place | null = null;
     try { resolved = await loc.current!.resolve(); } catch (err) { setError((err as Error).message); return; }
+    go(resolved);
+  }
+
+  /** Search with a resolved place: the typed-postcode path (Update results) and the Near me path (straight after the browser shares its position) both end here. */
+  function go(resolved: Place | null) {
     const p = new URLSearchParams(base);
     if (resolved) {
       for (const [k, v] of Object.entries(locationParams(resolved, r as Radius))) p.set(k, v);
@@ -60,9 +65,9 @@ export function LocationBar({ postcode, town, radius, lat, lng, hrefs, base }: {
       </div>
       {open && (
         <form onSubmit={apply} className="mt-3 space-y-2">
-          <LocationInput ref={loc} postcode={pc} place={place} onChange={(v, p) => { setPc(v); setPlace(p); }} />
+          <LocationInput ref={loc} nearMeFirst onLocated={go} postcode={pc} place={place} onChange={(v, p) => { setPc(v); setPlace(p); }}
+            trailing={<button type="submit" className="h-11 shrink-0 rounded-[var(--radius-pill)] bg-ink-900 px-5 text-[length:var(--text-sm)] font-semibold text-white hover:bg-ink-800">Update results</button>} />
           {error && <p role="alert" className="text-[length:var(--text-xs)] text-red-600">{error}</p>}
-          <button type="submit" className="h-10 rounded-[var(--radius-pill)] bg-ink-900 px-5 text-[length:var(--text-sm)] font-semibold text-white hover:bg-ink-800">Update results</button>
         </form>
       )}
     </div>
