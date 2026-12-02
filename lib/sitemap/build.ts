@@ -108,6 +108,7 @@ async function buildSitemap(): Promise<{ groups: SitemapGroups; degraded: boolea
   const staticRoutes: SitemapEntry[] = [
     e("/", siteLast),
     e("/vans", siteLast),
+    e("/vans-for-sale", siteLast),
     e("/dealers"),
     e("/van-news", newestNews),
     e("/blog", newestBlog),

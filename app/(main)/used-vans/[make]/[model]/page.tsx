@@ -59,7 +59,7 @@ export default async function UsedVansModel({ params }: { params: Promise<Params
   const found = await load(params);
   if (!found) notFound();
   const { m, page } = found;
-  const stock = await getListings({ make: m.makeSlug, model: m.modelSlug, pageSize: 12 });
+  const stock = await getListings({ make: m.makeSlug, model: m.modelSlug, pageSize: 48 })   // every van of the model (was 12: a model with 14 hid the two oldest);
   const vehicle = `used ${m.make} ${m.model}`;
   // The vans listed on this page as Vehicle + Offer items, and Home > Vans for sale > {Make} vans for sale > Used {Make} {Model} for sale (the same first three crumbs as the make page).
   const itemList = { ...vehicleItemList(stock.listings, absUrl), name: usedVanH1(m), url: absUrl(usedVanPath(m)), numberOfItems: stock.total };

@@ -10,6 +10,7 @@ import { Logo } from "./brand";
 
 const BODY_TYPE_LINKS = [
   { href: "/vans", label: "All vans for sale" },
+  { href: "/vans-for-sale", label: "Vans for sale UK" },
   { href: "/used-vans/body-type/panel-van-for-sale", label: "Panel vans for sale" },
   { href: "/used-vans/body-type/luton-for-sale", label: "Luton vans for sale" },
   { href: "/used-vans/body-type/tipper-for-sale", label: "Tipper vans for sale" },
