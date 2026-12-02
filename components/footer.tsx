@@ -11,6 +11,8 @@ const COLS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Browse stock",
     links: [
+      { href: "/vans-for-sale",                          label: "Vans for sale UK" },
+      { href: "/used-vans",                              label: "Used vans for sale" },
       { href: "/used-vans/body-type/panel-van-for-sale", label: "Panel vans for sale" },
       { href: "/used-vans/body-type/luton-for-sale",     label: "Luton vans for sale" },
       { href: "/used-vans/body-type/tipper-for-sale",    label: "Tipper vans for sale" },
@@ -66,6 +68,8 @@ const CHIP_GROUPS: { title: string; links: { href: string; label: string }[] }[]
       { href: "/vans/vauxhall-vans-for-sale",      label: "Vauxhall" },
       { href: "/vans/renault-vans-for-sale",       label: "Renault" },
       { href: "/vans/citroen-vans-for-sale",       label: "Citroën" },
+      { href: "/vans/fiat-vans-for-sale",          label: "Fiat" },
+      { href: "/vans/iveco-vans-for-sale",         label: "Iveco" },
     ],
   },
   {

@@ -61,6 +61,9 @@ export function buildRedirects(): RedirectRule[] {
     ].map((r) => ({ ...r, statusCode: 301 as const }));
     // /inspection-guide never existed on this site (a dead link found by the SE Ranking audit of 2026-11-06, 404): it goes to the used-van inspection checklist, the guide it was meant for.
     const retired = [
+      // Searches with no page of their own: each goes to the page that answers it (301). /van-leasing -> the leasing page; /cheap-vans-for-sale -> the lowest-budget buying page.
+      { source: "/van-leasing", destination: "/van-lease-deals", statusCode: 301 as const },
+      { source: "/cheap-vans-for-sale", destination: "/vans-for-sale-under-5000", statusCode: 301 as const },
       { source: "/inspection-guide", destination: "/blog/used-van-inspection-checklist", statusCode: 301 as const },
       // The previous vansales.com's listing URLs, /detail/{number}: 502 of the 503 URLs Google reports as 404 (Agent 19's seo_404_feed, 2026-11-07). The numbers are not stored anywhere now, so there is no make or model
       // to send them to: they go to /used-vans, permanently (308). A removed listing of THIS site is handled by /listing/{slug} (it redirects to its model page).

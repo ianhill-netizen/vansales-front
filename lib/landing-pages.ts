@@ -237,6 +237,7 @@ const CONSOLIDATED_BLOG_REDIRECTS: Record<string, string> = {
   "ford-transit-custom-sport-finance": "/van-finance",
   "vw-transporter-finance-offers": "/van-finance",
   "short-term-business-loan": "/van-finance",
+  "van-finance-options-explained": "/van-finance",   // 2026-12-02: this post, not /van-finance, was the page Google ranked for "van finance" (pos 20.6)
   "cheap-van-leasing-no-deposit-best-deals-compared": "/van-lease-deals",
   "how-much-to-lease-a-van-per-month-a-comprehensive-guide": "/van-lease-deals",
   "top-business-van-lease-deals-for-2024-affordable-options": "/van-lease-deals",

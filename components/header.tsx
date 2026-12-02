@@ -134,6 +134,13 @@ function VansForSaleDropdown({
           >
             All vans for sale →
           </Link>
+          <Link
+            href="/vans-for-sale"
+            className="text-[length:var(--text-sm)] font-semibold text-ink-600 hover:text-brand-700"
+            onClick={onClose}
+          >
+            Vans for sale UK
+          </Link>
         </div>
         <div className="grid grid-cols-2 divide-x divide-border p-1">
           <div className="py-1.5 pr-1">
