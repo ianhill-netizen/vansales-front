@@ -3,7 +3,7 @@ export const FINANCE_APR_PCT = 11.4;
 export const FINANCE_TERMS = [12, 24, 36, 48, 60] as const;
 export const FINANCE_DEFAULT_TERM = 60;
 export const VAT_RATE = 0.2;
-export const DEPOSIT_MIN_PCT = 10;
+export const DEPOSIT_MIN_PCT = 0;
 export const DEPOSIT_MAX_PCT = 50;
 export const DEPOSIT_STEP_PCT = 5;
 /** One warranty add-on the calculator offers: from the listing API (admin-set; Swiss Vans' AutoProtect 24m / 12m and the included 3-month RTB by default). price = whole pounds, 0 = included. */

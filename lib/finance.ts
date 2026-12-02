@@ -52,6 +52,18 @@ export function monthlyForListing(l: Pick<Listing, "price" | "source" | "source_
   return financeQuote(price, t.depositPct, t.termMonths, t.warranty, t.apr).monthly;
 }
 
+/**
+ * The card's "Est. £X/mo, £0 deposit" figure: the SAME engine as the listing calculator (hp-example.ts) at a £0 deposit, with the same APR, term and default warranty as monthlyForListing, so the card and the calculator
+ * agree when the calculator is set to 0% deposit (VAT-qualifying vans: its default, extra deposit £0). A VAT-qualifying van's VAT is always paid upfront, so those cards say so (`vatUpfront`) instead of claiming £0 deposit.
+ */
+export function zeroDepositEstimate(l: Pick<Listing, "price" | "source" | "source_id" | "seller_type" | "vat_status">, t: FinanceTerms): { monthly: number; vatUpfront: boolean } {
+  const price = l.price ?? 0;
+  const dealerAdvert = l.source === "vansales" && /^\d+$/.test(l.source_id) && l.seller_type === "dealer" && price > 0;
+  if (!dealerAdvert) return { monthly: estimateMonthly(price, 0, t.termMonths, t.apr), vatUpfront: false };
+  if (vatOnTop(l.vat_status)) return { monthly: financeQuoteVat(price, 0, t.termMonths, t.warranty, t.apr).monthly, vatUpfront: true };
+  return { monthly: financeQuote(price, 0, t.termMonths, t.warranty, t.apr).monthly, vatUpfront: false };
+}
+
 /** Inverse: given max monthly payment and deposit amount, return the max affordable price. */
 export function priceFromMonthly(monthlyPounds: number, depositPounds = 0, aprPct = ANNUAL_APR, termMonths = TERM_MONTHS): number {
   const r = rate(aprPct);
