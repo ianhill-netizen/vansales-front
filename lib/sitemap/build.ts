@@ -1,4 +1,5 @@
 import { slugify } from "@/lib/listings/slug";
+import { guideHubFor } from "@/lib/listings/new-van-guide-hubs";
 import { COMING_SOON_MODELS } from "@/lib/listings/new-van-coming-soon";
 import { getNewVans, groupMakes, groupModels, newVansPath } from "@/lib/listings/new-vans";
 import { getListings, isCatalogueDegraded } from "@/lib/listings/client";
@@ -161,7 +162,7 @@ async function buildSitemap(): Promise<{ groups: SitemapGroups; degraded: boolea
   const soonRoutes: SitemapEntry[] = COMING_SOON_MODELS.filter((m) => !stocked.has(`${m.makeSlug}/${m.modelSlug}`)).map((m) => e(newVansPath(m.makeSlug, m.modelSlug), newVanLast));
   const newVanRoutes: SitemapEntry[] = newVans.length === 0 ? [] : [
     e(newVansPath(), newVanLast),
-    ...groupMakes(newVans).map((g) => e(newVansPath(g.slug), newVanLast)),
+    ...groupMakes(newVans).filter((g) => !guideHubFor(g.slug)).map((g) => e(newVansPath(g.slug), newVanLast)),   // a make with a brand hub is listed by that hub, not by its make page
     ...groupMakes(newVans).flatMap((g) => groupModels(newVans, g.slug).map((m) => e(newVansPath(g.slug, m.slug), newVanLast))),
   ];
   const listingRoutes = listings.filter((l) => l.status === "active" || l.status === "reserved").map((l) => e(listingPath(l), l.updated_at));
