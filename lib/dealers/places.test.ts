@@ -53,3 +53,20 @@ test("dealer descriptions: stock sentence only with stock, finance only where of
   assert.equal(dealerDescription({ name: "X", town: "", county: "", stock: 1, finance: false }), "X, used van dealer. 1 van in stock on Vansales — compare prices and mileage.");
   assert.ok(dealerDescription({ name: "Rhys Huish Commercials", town: "Bridgend", county: "Bridgend", stock: 12, finance: true }).length <= 160);
 });
+
+import { dealerTitle, dealerFacts } from "./places.ts";
+test("dealerTitle: name + town, 60 chars max, town kept for long names", () => {
+  assert.equal(dealerTitle("Swiss Vans", "Bridgend"), "Swiss Vans | Used Vans for Sale in Bridgend | Vansales");
+  const t = dealerTitle("Rhys Huish Commercials", "Bridgend");
+  assert.equal(t, "Rhys Huish Commercials | Used Vans in Bridgend | Vansales");
+  assert.ok(t.length <= 60);
+  assert.equal(dealerTitle("Swiss Vans", ""), "Swiss Vans | Used Vans for Sale | Vansales");
+  assert.ok(dealerTitle("A Very Long Dealer Group Of Commercial Vehicles", "Bridgend").length <= 60);
+});
+test("dealerFacts: only what is passed in", () => {
+  assert.equal(
+    dealerFacts({ name: "Swiss Vans", town: "Bridgend", county: "Mid Glamorgan", stock: 3, makes: ["Ford", "Vauxhall"], rating: 4.9, reviewCount: 368, tradingSince: null }),
+    "Swiss Vans is a van dealer based in Bridgend, Mid Glamorgan. 3 vans are listed with Swiss Vans on Vansales.com, including Ford, Vauxhall. Rated 4.9 out of 5 from 368 Google reviews.",
+  );
+  assert.equal(dealerFacts({ name: "X", town: "", county: "", stock: 0, makes: [], rating: null, reviewCount: null, tradingSince: 2015 }), "X is a van dealer. Trading since 2015.");
+});
