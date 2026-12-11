@@ -9,7 +9,7 @@ export interface SitemapEntry {
   lastModified?: Date | string | null;
 }
 
-export const GROUPS = ["pages", "vans", "used-vans", "blog", "van-news", "dealers", "listings"] as const;
+export const GROUPS = ["pages", "vans", "used-vans", "new-vans", "blog", "van-news", "dealers", "listings"] as const;
 export type GroupName = (typeof GROUPS)[number];
 
 const MIN_YEAR = 2000;
@@ -41,6 +41,7 @@ export function groupOf(pathname: string): GroupName {
   if (under("/blog")) return "blog";
   if (under("/van-news")) return "van-news";
   if (under("/used-vans")) return "used-vans";
+  if (under("/new-vans")) return "new-vans";   // /new-vans-2026 (a guide) is not under it: it stays in "pages"
   if (p === "/dealers" || under("/dealers") || under("/dealer")) return "dealers";
   if (under("/listing")) return "listings";
   if (under("/vans")) return "vans";

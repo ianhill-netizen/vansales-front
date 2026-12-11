@@ -1,3 +1,4 @@
+import { getNewVans, groupMakes, groupModels, newVansPath } from "@/lib/listings/new-vans";
 import { getListings, isCatalogueDegraded } from "@/lib/listings/client";
 import { getVanNewsArticles } from "@/lib/content/van-news";
 import { getBlogIndex } from "@/lib/content/blog";
@@ -96,6 +97,8 @@ async function buildSitemap(): Promise<{ groups: SitemapGroups; degraded: boolea
   const liveLanding = await getLiveLandingSlugs().catch(() => new Set<string>());
   const liveBodyTypes = await getLiveBodyTypeSlugs().catch(() => new Set<string>());
   const liveHubs = await getLiveMakeHubSlugs().catch(() => new Set<string>());
+  // New vans (Swiss Vans): the hub, each make and each make/model page, in their own sitemap group. NOT the per-offer listing pages (they canonicalise to swissvans.com). A failed read lists none this build rather than failing the sitemap.
+  const newVans = await getNewVans().catch(() => []);
 
   const siteLast = idx.site.lastModified ?? undefined;
   const e = (path: string, lastModified?: Date | string | null): SitemapEntry => ({ url: `${base}${path}`, lastModified });
@@ -150,11 +153,17 @@ async function buildSitemap(): Promise<{ groups: SitemapGroups; degraded: boolea
   const vanNewsRoutes = vanNews.map((a) => e(`/van-news/${a.slug}`, a.publishedAt));
   const blogRoutes = blogPosts.map((p) => e(`/blog/${p.slug}`, p.date));
   const guideRoutes = guides.filter((g) => !localBlog.has(g.slug)).slice(0, 1000).map((g) => e(`/blog/${g.slug}`, g.date));
+  const newVanLast = newestLastmod(newVans.map((l) => ({ url: "", lastModified: l.updated_at })));
+  const newVanRoutes: SitemapEntry[] = newVans.length === 0 ? [] : [
+    e(newVansPath(), newVanLast),
+    ...groupMakes(newVans).map((g) => e(newVansPath(g.slug), newVanLast)),
+    ...groupMakes(newVans).flatMap((g) => groupModels(newVans, g.slug).map((m) => e(newVansPath(g.slug, m.slug), newVanLast))),
+  ];
   const listingRoutes = listings.filter((l) => l.status === "active" || l.status === "reserved").map((l) => e(listingPath(l), l.updated_at));
 
   const all = [
     ...staticRoutes, ...bodyTypeRoutes, ...makeRoutes, ...modelRoutes, ...dealerRoutes, ...dealerTownRoutes, ...vanNewsRoutes, ...blogRoutes, ...guideRoutes,
-    ...usedVanRoutes, ...makeHubRoutes, ...usedVanBodyTypeRoutes, ...sellRoutes, ...landingRoutes, ...accessoryRoutes, ...alloyRoutes, ...insuranceRoutes, ...geoRoutes, ...listingRoutes,
+    ...usedVanRoutes, ...makeHubRoutes, ...usedVanBodyTypeRoutes, ...sellRoutes, ...landingRoutes, ...accessoryRoutes, ...alloyRoutes, ...insuranceRoutes, ...geoRoutes, ...newVanRoutes, ...listingRoutes,
   ];
   // A URL that redirects is never listed (retired pages such as /dealer/van-viking and its listings must not stay in the sitemap while the API catches up).
   const redirected = new Set(buildRedirects().filter((r) => !r.source.includes(":")).map((r) => r.source.toLowerCase()));

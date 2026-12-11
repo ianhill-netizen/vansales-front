@@ -4,7 +4,7 @@ import { Container } from "@/components/ui";
 import { absUrl } from "@/lib/site";
 import { getNewVans, groupModels, newVansPath } from "@/lib/listings/new-vans";
 import { slugify } from "@/lib/listings/slug";
-import { Disclosure, GroupGrid, OfferGrid, PageHead } from "../_shared";
+import { CollectionLd, Disclosure, GroupGrid, OfferGrid, PageHead } from "../_shared";
 
 export const revalidate = 300; // literal: Next reads segment config statically
 
@@ -28,6 +28,7 @@ export default async function NewVansMakePage({ params }: { params: Promise<{ ma
   const models = groupModels(vans, make);
   return (
     <Container className="py-8">
+      <CollectionLd name={`New ${name} vans`} vans={vans} crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { label: name }]} />
       <PageHead
         eyebrow={`New ${name} vans`}
         h1={`New ${name} vans`}

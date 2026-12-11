@@ -8,7 +8,8 @@ import { EnquiryPanel } from "@/components/enquiry-panel";
 import { SaveButton } from "@/components/save-button";
 import { HpiCard } from "@/components/hpi-card";
 import { JsonLd } from "@/components/json-ld";
-import { formatMonthly } from "@/lib/listings/new-van-format";
+import { formatMonthly, newVanAvailabilityLd, newVanSeo } from "@/lib/listings/new-van-format";
+import { getNewVans } from "@/lib/listings/new-vans";
 import { CONDITION_LABEL, detailRows, VAT_BADGE, warrantyText } from "@/lib/listings/vanDetails";
 import { offerPriceLd, vatOnTop } from "@/lib/listings/vat";
 import { IconGauge, IconFuel, IconGearbox, IconCheck, IconShield } from "@/components/icons";
@@ -56,16 +57,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     : `${title} for sale in ${listing.location.town} — ${formatPrice(listing.price)}. ${formatMileage(
     listing.mileage,
   )}, ${titleCase(listing.fuel)}, ${titleCase(listing.transmission)}. ${listing.van_spec.body_style} on ${SITE.name}.`;
-  const canonical = `/listing/${slug}`;
+  // A new van: canonical to the matching swissvans.com page, or noindex when it has none and duplicates another offer (lib/listings/new-van-format.ts newVanSeo).
+  const nv = listing.new_van ? newVanSeo(listing, await getNewVans().catch(() => []), `/listing/${slug}`) : null;
+  const canonical = nv?.canonical ?? `/listing/${slug}`;
   const ogImage = absUrl(`/api/og/${slug}`);
   return {
     title: fitTitle(title, ` · ${SITE.name}`),   // the layout appends " · Vansales"; 60 characters in total
     description,
     alternates: { canonical },
+    ...(nv?.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${title} · ${SITE.name}`,
       description,
-      url: canonical,
+      url: nv ? `/listing/${slug}` : canonical,
       type: "website",
       // Per-listing share card: the van's photo with price and name overlaid (app/api/og/[slug]); it falls back to a branded card.
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -216,9 +220,13 @@ export default async function ListingPage({
     offers: {
       "@type": "Offer",
       url: absUrl(`/listing/${slug}`),
-      ...offerPriceLd(listing.price, listing.vat_status),
-      availability:
-        listing.status === "active"
+      // A new van's price is its monthly lease price, ex VAT (no cash price exists): a UnitPriceSpecification per month, never a total price.
+      ...(listing.new_van
+        ? { priceCurrency: "GBP", ...(listing.new_van.lease_monthly_price != null ? { price: listing.new_van.lease_monthly_price, priceSpecification: { "@type": "UnitPriceSpecification", price: listing.new_van.lease_monthly_price, priceCurrency: "GBP", unitCode: "MON", valueAddedTaxIncluded: false } } : {}) }
+        : offerPriceLd(listing.price, listing.vat_status)),
+      availability: listing.new_van
+        ? newVanAvailabilityLd(listing.new_van.availability)
+        : listing.status === "active"
           ? "https://schema.org/InStock"
           : listing.status === "reserved"
             ? "https://schema.org/LimitedAvailability"

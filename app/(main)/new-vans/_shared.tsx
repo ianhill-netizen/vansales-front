@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { Container, Eyebrow } from "@/components/ui";
+import { JsonLd } from "@/components/json-ld";
+import { absUrl } from "@/lib/site";
+import { listingPath } from "@/lib/listings/slug";
+import { listingTitle } from "@/lib/listings/format";
 import { NewVanCard } from "@/components/new-van-card";
 import { LEASE_DISCLOSURE, formatMonthly, newVansPath, type NewVanGroup, type NewVanModelGroup } from "@/lib/listings/new-vans";
 import type { Listing } from "@/lib/listings/types";
@@ -61,3 +65,15 @@ export function Empty({ what }: { what: string }) {
 }
 
 export { Container };
+
+/** BreadcrumbList + an ItemList of the offers on the page (names and URLs only: no price claims in the list schema; the listing pages carry the Offer). */
+export function CollectionLd({ crumbs, vans, name }: { crumbs: { href?: string; label: string }[]; vans: Listing[]; name: string }) {
+  return (
+    <JsonLd
+      data={[
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: absUrl(c.href) } : {}) })) },
+        { "@context": "https://schema.org", "@type": "ItemList", name, numberOfItems: vans.length, itemListElement: vans.slice(0, 50).map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `New ${listingTitle(l)}`, url: absUrl(listingPath(l)) })) },
+      ]}
+    />
+  );
+}
