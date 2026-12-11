@@ -42,3 +42,11 @@ test("no partial-word matches, and linking is idempotent and skips an excluded p
   assert.equal(autoLink(once), once);
   assert.ok(!autoLink("<p>Toyota Hilux.</p>", ["/used-vans/toyota/hilux-for-sale"]).includes("hilux-for-sale"));
 });
+
+test("Kia PV5 mentions link to the new-van pages; PV5 Cargo wins over PV5; later mentions stay plain", () => {
+  const out = autoLink("<p>The Kia PV5 Cargo is a van. The Kia PV5 is also a van. A PV5 again.</p>");
+  const l = links(out);
+  assert.ok(l.some(([h, t]) => h === "/new-vans/kia/pv5-cargo" && t === "Kia PV5 Cargo"));
+  assert.ok(l.some(([h, t]) => h === "/new-vans/kia/pv5" && t === "Kia PV5"));
+  assert.equal(l.filter(([h]) => h.startsWith("/new-vans/")).length, 2);
+});
