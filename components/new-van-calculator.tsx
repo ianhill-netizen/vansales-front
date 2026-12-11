@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FinanceDisclosureText } from "@/components/finance/finance-disclosure-text";
 
 /**
@@ -12,6 +12,10 @@ import { FinanceDisclosureText } from "@/components/finance/finance-disclosure-t
 const API = (process.env.NEXT_PUBLIC_VANSALES_API_URL || "https://api.vansales.com").replace(/\/$/, "");
 const DEPOSITS = [1000, 2000, 3000, 4000, 5000];
 const UNLOCK_KEY = "vs:new-van-payment-unlocked";
+/** Read once from localStorage on the client (false on the server and in private mode). */
+function useStoredUnlock(): boolean {
+  return useSyncExternalStore(() => () => {}, () => { try { return localStorage.getItem(UNLOCK_KEY) === "1"; } catch { return false; } }, () => false);
+}
 const gbp = (n: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(n);
 const gbp2 = (n: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(n);
 
@@ -25,30 +29,32 @@ export function NewVanCalculator({ productSlug, listingId, title, make }: { prod
   const [term, setTerm] = useState(Math.min(48, terms[terms.length - 1]));
   const [mileage, setMileage] = useState(10000);
   const [balloon, setBalloon] = useState<"yes" | "no">("no");
-  const [calc, setCalc] = useState<Calc | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [unlocked, setUnlocked] = useState(false);
+  // The latest answer, tagged with the settings it priced: "loading" is simply "the answer is for older settings", so no state is set synchronously inside the effect.
+  const [res, setRes] = useState<{ key: string; calc: Calc | null; err: string | null } | null>(null);
+  const key = `${productSlug}|${deposit}|${term}|${mileage}|${balloon}`;
+  const loading = res?.key !== key;
+  const calc = res?.calc ?? null;
+  const err = res && res.key === key ? res.err : null;
+  const [unlockedNow, setUnlocked] = useState(false);
+  const storedUnlock = useStoredUnlock();
+  const unlocked = unlockedNow || storedUnlock;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => { try { setUnlocked(localStorage.getItem(UNLOCK_KEY) === "1"); } catch { /* private mode */ } }, []);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   useEffect(() => {
     const ctl = new AbortController();
-    setLoading(true); setErr(null);
     const q = new URLSearchParams({ deposit: String(deposit), term: String(term), mileage: String(mileage), balloon });
     fetch(`/api/new-van-pricing/${productSlug}?${q}`, { signal: ctl.signal })
       .then(async (r) => {
         const j = await r.json().catch(() => ({}));
         if (r.status === 429) throw new Error("Too many requests: please pause and try again.");
         if (!r.ok || !j.status) throw new Error("Pricing unavailable: please call us.");
-        setCalc(j.calculation as Calc);
+        setRes({ key, calc: j.calculation as Calc, err: null });
       })
-      .catch((e: Error) => { if (e.name !== "AbortError") { setCalc(null); setErr(e.message); } })
-      .finally(() => { if (!ctl.signal.aborted) setLoading(false); });
+      .catch((e: Error) => { if (e.name !== "AbortError") setRes({ key, calc: null, err: e.message }); });
     return () => ctl.abort();
-  }, [productSlug, deposit, term, mileage, balloon]);
+  }, [key, productSlug, deposit, term, mileage, balloon]);
 
   const onDepositText = (v: string) => {
     setDepositText(v.replace(/[^\d]/g, ""));

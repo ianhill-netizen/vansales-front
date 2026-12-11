@@ -4,6 +4,7 @@ import { Container } from "@/components/ui";
 import { absUrl } from "@/lib/site";
 import { getNewVans, newVansPath, formatMonthly } from "@/lib/listings/new-vans";
 import { slugify } from "@/lib/listings/slug";
+import { newVanTitles } from "@/lib/listings/new-van-search";
 import { CollectionLd, Disclosure, OfferGrid, PageHead } from "../../_shared";
 
 export const revalidate = 300; // literal: Next reads segment config statically
@@ -16,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   if (vans.length === 0) return { robots: { index: false, follow: true } };
   const name = `${vans[0].make} ${vans[0].model}`;
   const from = vans.map((l) => l.new_van?.lease_monthly_price ?? null).filter((p): p is number => p != null);
-  const title = `New ${name} for Lease | Vansales.com`;
-  const description = `New ${name} from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
+  const { title } = newVanTitles.model(vans[0].make, vans[0].model);
+  const description = `New ${name} for sale from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
 }
 
@@ -31,8 +32,8 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
     <Container className="py-8">
       <CollectionLd name={`New ${name}`} vans={vans} crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]} />
       <PageHead
-        eyebrow={`New ${name}`}
-        h1={`New ${name}`}
+        eyebrow={`New ${name} for sale`}
+        h1={newVanTitles.model(vans[0].make, vans[0].model).h1}
         intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${units.toLocaleString("en-GB")} vans available, in stock and on order. Prices are the monthly lease price, ex VAT.`}
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]}
       />
