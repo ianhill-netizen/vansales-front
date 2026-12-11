@@ -1,3 +1,4 @@
+import { canonicalNewVanMake } from "./new-van-format.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { quoteQuery, filterNewVans, filterQuery, hasNarrowing, newVanTitles, paginate, parseNewVanFilters, searchOptions } from "./new-van-search.ts";
@@ -49,4 +50,12 @@ test("keyword title patterns", () => {
   assert.equal(newVanTitles.make("Volkswagen").title, "New Volkswagen Vans for Sale | Vansales");
   assert.equal(newVanTitles.model("Ford", "Transit Custom").title, "New Ford Transit Custom for Sale | Vansales");
   assert.equal(newVanTitles.model("Ford", "Transit Custom").h1, "New Ford Transit Custom for sale");
+});
+
+test("make spellings merge: VW is Volkswagen, Mercedes is Mercedes-Benz", () => {
+  assert.equal(canonicalNewVanMake("VW"), "Volkswagen");
+  assert.equal(canonicalNewVanMake("Volkswagen"), "Volkswagen");
+  assert.equal(canonicalNewVanMake("Mercedes"), "Mercedes-Benz");
+  assert.equal(canonicalNewVanMake("Mercedes-Benz"), "Mercedes-Benz");
+  assert.equal(canonicalNewVanMake("Ford"), "Ford");
 });

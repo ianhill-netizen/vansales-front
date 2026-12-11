@@ -1,3 +1,4 @@
+import { canonicalNewVanMake } from "../new-van-format";
 import type { VanDetails } from "@/lib/listings/vanDetails";
 import type { DealerContact, HpiCheckPublic, Listing, ListingImage } from "../types";
 import { titleCase } from "../format";
@@ -99,7 +100,7 @@ function toListing(c: ApiCard | ApiDetail): Listing {
     seller_type: dealerAdvert ? "dealer" : "private",
     slug: `${dealerAdvert ? DEALER_SLUG_PREFIX : PRIVATE_SLUG_PREFIX}${c.slug}`,
     status: "active",
-    make: c.make,
+    make: c.is_new === true ? canonicalNewVanMake(c.make) : c.make,
     model: c.model,
     // A new-van offer is a model/spec ("Ford Transit Custom 170 DCIV Hornet"): its advert title, less the make and model it begins with, is the derivative that tells offers of one model apart.
     derivative: c.is_new === true ? c.title.replace(new RegExp(`^\\s*${c.make.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+${c.model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "").trim() : (c.variant ?? ""),
