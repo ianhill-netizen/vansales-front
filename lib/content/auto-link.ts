@@ -6,6 +6,7 @@
  */
 import { USED_VAN_MODELS, type UsedVanModel, usedVanPath } from "../used-vans/models.ts";
 import { makeVansPath } from "../seo/make-url.ts";
+import { NEW_VAN_INLINE } from "./new-van-links.ts";
 
 const MAKES: ReadonlyArray<{ slug: string; names: readonly string[] }> = [
   { slug: "citroen", names: ["Citroën", "Citroen"] },
@@ -39,7 +40,9 @@ function targets(): Target[] {
       return { key: `model:${m.makeSlug}/${m.modelSlug}`, href: usedVanPath(m), re: new RegExp(`${lead}(?<![\\w-])(${esc(m.model)})(?![\\w-])`) };
     });
   const makes: Target[] = MAKES.map((mk) => ({ key: `make:${mk.slug}`, href: makeVansPath(mk.slug), re: new RegExp(`(?<![\\w-])(${[...mk.names].sort((a, b) => b.length - a.length).map(esc).join("|")})(?![\\w-])`) }));
-  return [...models, ...makes];
+  // Kia PV5 / PV5 Cargo: no used-van page claims these words, so the first mention goes to the new-van page. Before the make/model targets so "PV5 Cargo" wins over "PV5".
+  const newVans: Target[] = NEW_VAN_INLINE.map((t) => ({ key: `newvan:${t.key}`, href: t.href, re: new RegExp(`(${t.mention.source})`, t.mention.flags.replace("i", "")) }));
+  return [...newVans, ...models, ...makes];
 }
 
 let TARGETS: Target[] | null = null;

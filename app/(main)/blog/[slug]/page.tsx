@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { autoLink } from "@/lib/content/auto-link";
+import { NewVanArticleLinks } from "@/components/new-van-article-links";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -200,6 +201,7 @@ export default async function BlogPostPage({ params }: Props) {
       <Container className="py-10">
         <div className="mx-auto max-w-[var(--content-max)]">
           <article dangerouslySetInnerHTML={{ __html: demoteH1(autoLink(post.html)) }} />
+          <NewVanArticleLinks html={`${post.title} ${post.html}`} />
 
           <aside className="mt-10 rounded-[var(--radius-xl)] border border-border bg-surface-1 p-5">
             <p className="font-display text-[length:var(--text-base)] font-bold text-ink-900">Selling a van instead?</p>
