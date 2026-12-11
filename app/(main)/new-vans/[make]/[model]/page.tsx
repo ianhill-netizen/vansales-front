@@ -6,7 +6,7 @@ import { absUrl } from "@/lib/site";
 import { getNewVans, newVansPath, formatMonthly } from "@/lib/listings/new-vans";
 import { slugify } from "@/lib/listings/slug";
 import { newVanTitles } from "@/lib/listings/new-van-search";
-import { comingSoonFor } from "@/lib/listings/new-van-coming-soon";
+import { comingSoonFor, usedPageFor } from "@/lib/listings/new-van-coming-soon";
 import { NewVanRegisterInterest } from "@/components/new-van-register-interest";
 import { CollectionLd, Disclosure, OfferGrid, PageHead } from "../../_shared";
 
@@ -44,6 +44,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
           <h2 id="ri" className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Register your interest</h2>
           <div className="mt-4"><NewVanRegisterInterest model={`${soon.make} ${soon.model}`} path={newVansPath(make, model)} /></div>
         </section>
+        {usedPageFor(make, model) && <p className="mt-6 text-[length:var(--text-sm)] text-ink-600">Also see <Link href={usedPageFor(make, model)!} className="font-semibold text-brand-700 underline">used {soon.make} {soon.model} for sale</Link>.</p>}
         <p className="mt-6 text-[length:var(--text-sm)] text-ink-600">Looking for something available now? <Link href={newVansPath()} className="font-semibold text-brand-700 underline">Browse all new vans from Swiss Vans</Link>.</p>
       </Container>
     );
@@ -61,6 +62,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]}
       />
       <OfferGrid vans={vans} />
+      {usedPageFor(make, model) && <p className="mt-8 text-[length:var(--text-sm)] text-ink-600">Also see <Link href={usedPageFor(make, model)!} className="font-semibold text-brand-700 underline">used {vans[0].make} {vans[0].model} for sale</Link> on Vansales.</p>}
       <Disclosure />
     </Container>
   );
