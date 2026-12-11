@@ -10,6 +10,9 @@ import { HpiCard } from "@/components/hpi-card";
 import { JsonLd } from "@/components/json-ld";
 import { formatMonthly, newVanAvailabilityLd, newVanSeo } from "@/lib/listings/new-van-format";
 import { getNewVans } from "@/lib/listings/new-vans";
+import { NewVanCalculator } from "@/components/new-van-calculator";
+import { fetchSwissProduct, productSlugFromUrl } from "@/lib/listings/swiss-product";
+import { availabilityLabel } from "@/lib/listings/new-van-format";
 import { CONDITION_LABEL, detailRows, VAT_BADGE, warrantyText } from "@/lib/listings/vanDetails";
 import { offerPriceLd, vatOnTop } from "@/lib/listings/vat";
 import { IconGauge, IconFuel, IconGearbox, IconCheck, IconShield } from "@/components/icons";
@@ -107,8 +110,16 @@ export default async function ListingPage({
   const ogImage = listingImageUrl(listing);
   const specRows = detailRows(listing.details);
 
+  // A new van: the swissvans.com product behind it (description, specification), the same source swissvans.com's own product page reads. Absent = the page renders without it.
+  const nvSlug = listing.new_van ? productSlugFromUrl(listing.new_van.source_url) : null;
+  const swiss = nvSlug ? await fetchSwissProduct(nvSlug) : null;
   const engine = listing.engine_cc ? `${(listing.engine_cc / 1000).toFixed(1)}L` : "—";
-  const stats = [
+  const stats = listing.new_van ? [
+    { icon: <IconCheck width={14} height={14} />, label: "Availability", value: availabilityLabel(listing) },
+    { icon: <IconFuel width={14} height={14} />, label: "Fuel", value: listing.fuel && listing.fuel !== "—" ? titleCase(listing.fuel) : "Ask us" },
+    { icon: <IconShield width={14} height={14} />, label: "Condition", value: "Brand new" },
+    { icon: <IconGearbox width={14} height={14} />, label: "Supplied by", value: "Swiss Vans" },
+  ] : [
     { icon: <IconGauge width={14} height={14} />, label: "Mileage", value: formatMileageDisplay(listing.mileage, listing.condition) },
     { icon: <IconFuel width={14} height={14} />, label: "Fuel", value: titleCase(listing.fuel) || "—" },
     { icon: <IconGearbox width={14} height={14} />, label: "Engine", value: engine },
@@ -118,7 +129,29 @@ export default async function ListingPage({
   const short = overview.length > 320 ? `${overview.slice(0, 320).replace(/\s+\S*$/, "")}…` : overview;
   const featureTiles = [...(listing.extras ?? []).map((f) => f.label), ...listing.features];
   const hasHistory = !!(listing.mot_expiry || listing.last_mot_mileage != null || listing.hpi_check || listing.hpi_checked);
-  const tabs: ListingTab[] = [
+  const newVanTabs: ListingTab[] = listing.new_van ? [
+    {
+      id: "overview", label: "Overview", content: (
+        <div className="space-y-4">
+          {swiss?.descriptionHtml
+            ? <div className="max-w-2xl space-y-3 text-[length:var(--text-md)] leading-relaxed text-ink-600 [&_a]:text-brand-700 [&_a]:underline" dangerouslySetInnerHTML={{ __html: swiss.descriptionHtml }} />
+            : <p className="max-w-2xl text-[length:var(--text-md)] leading-relaxed text-ink-600">New {title} from Swiss Vans, {listing.new_van.availability === "in_stock" ? `${listing.new_van.stock_count} in stock now` : "available to order"}. Choose your initial rental, term and mileage in the calculator, or ask Swiss Vans for a quote.</p>}
+          {swiss?.rating != null && <p className="text-[length:var(--text-sm)] text-ink-600">Customer rating {swiss.rating}/5 from {swiss.reviewCount} {swiss.reviewCount === 1 ? "review" : "reviews"} on swissvans.com.</p>}
+          {listing.new_van.source_url && <p className="text-[length:var(--text-sm)]"><a href={listing.new_van.source_url} rel="noopener" className="font-semibold text-brand-700 underline">See this van on swissvans.com</a>, where you can also <a href="https://www.swissvans.com/configurator" rel="noopener" className="font-semibold text-brand-700 underline">build your own to order</a>.</p>}
+        </div>
+      ),
+    },
+    ...(swiss && swiss.specs.length > 0 ? [{
+      id: "spec", label: "Specification", content: (
+        <dl className="divide-y divide-border rounded-[var(--radius-lg)] border border-border bg-card" aria-label="Specification">
+          {swiss.specs.map((r) => (
+            <div key={r.label} className="flex items-baseline justify-between gap-4 px-4 py-2.5"><dt className="text-[length:var(--text-sm)] text-ink-500">{r.label}</dt><dd className="text-right font-medium text-ink-900">{r.value}</dd></div>
+          ))}
+        </dl>
+      ),
+    }] : []),
+  ] : [];
+  const tabs: ListingTab[] = listing.new_van ? newVanTabs : [
     {
       id: "overview", label: "Overview", content: (
         <div className="space-y-6">
@@ -287,6 +320,7 @@ export default async function ListingPage({
             {isVansalesAdvert && isSwissVans(listing) && listing.price != null && listing.price > 0 && (
               <FinanceCalculator price={listing.price} applyHref={actionLinks.financeHref ?? "/hire-purchase-vans"} warranties={listing.warranty_addons ?? []} finance={listing.finance ?? null} vatQualifying={vatOnTop(listing.vat_status)} />
             )}
+            {listing.new_van && nvSlug && isVansalesAdvert && <NewVanCalculator productSlug={nvSlug} listingId={listing.source_id} title={title} make={listing.make} />}
             {dealerFinanceLine(listing) && <p className="text-[length:var(--text-sm)] text-ink-600" data-testid="dealer-finance-line">{dealerFinanceLine(listing)}</p>}
           </aside>
 
