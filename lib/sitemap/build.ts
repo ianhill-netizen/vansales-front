@@ -1,3 +1,5 @@
+import { slugify } from "@/lib/listings/slug";
+import { COMING_SOON_MODELS } from "@/lib/listings/new-van-coming-soon";
 import { getNewVans, groupMakes, groupModels, newVansPath } from "@/lib/listings/new-vans";
 import { getListings, isCatalogueDegraded } from "@/lib/listings/client";
 import { getVanNewsArticles } from "@/lib/content/van-news";
@@ -154,6 +156,9 @@ async function buildSitemap(): Promise<{ groups: SitemapGroups; degraded: boolea
   const blogRoutes = blogPosts.map((p) => e(`/blog/${p.slug}`, p.date));
   const guideRoutes = guides.filter((g) => !localBlog.has(g.slug)).slice(0, 1000).map((g) => e(`/blog/${g.slug}`, g.date));
   const newVanLast = newestLastmod(newVans.map((l) => ({ url: "", lastModified: l.updated_at })));
+  // Coming-soon model pages (no stock yet) are indexable demand-capture pages; once a van arrives the same URL is listed by the stock rows below, so skip those.
+  const stocked = new Set(newVans.flatMap((l) => [`${slugify(l.make)}/${slugify(l.model)}`]));
+  const soonRoutes: SitemapEntry[] = COMING_SOON_MODELS.filter((m) => !stocked.has(`${m.makeSlug}/${m.modelSlug}`)).map((m) => e(newVansPath(m.makeSlug, m.modelSlug), newVanLast));
   const newVanRoutes: SitemapEntry[] = newVans.length === 0 ? [] : [
     e(newVansPath(), newVanLast),
     ...groupMakes(newVans).map((g) => e(newVansPath(g.slug), newVanLast)),
@@ -163,7 +168,7 @@ async function buildSitemap(): Promise<{ groups: SitemapGroups; degraded: boolea
 
   const all = [
     ...staticRoutes, ...bodyTypeRoutes, ...makeRoutes, ...modelRoutes, ...dealerRoutes, ...dealerTownRoutes, ...vanNewsRoutes, ...blogRoutes, ...guideRoutes,
-    ...usedVanRoutes, ...makeHubRoutes, ...usedVanBodyTypeRoutes, ...sellRoutes, ...landingRoutes, ...accessoryRoutes, ...alloyRoutes, ...insuranceRoutes, ...geoRoutes, ...newVanRoutes, ...listingRoutes,
+    ...usedVanRoutes, ...makeHubRoutes, ...usedVanBodyTypeRoutes, ...sellRoutes, ...landingRoutes, ...accessoryRoutes, ...alloyRoutes, ...insuranceRoutes, ...geoRoutes, ...newVanRoutes, ...soonRoutes, ...listingRoutes,
   ];
   // A URL that redirects is never listed (retired pages such as /dealer/van-viking and its listings must not stay in the sitemap while the API catches up).
   const redirected = new Set(buildRedirects().filter((r) => !r.source.includes(":")).map((r) => r.source.toLowerCase()));
