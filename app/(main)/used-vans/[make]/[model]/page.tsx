@@ -8,6 +8,7 @@ import { ListingCard } from "@/components/listing-card";
 import { ModelEnquiryForm } from "@/components/used-vans/model-enquiry-form";
 import { getModelPage } from "@/lib/content/model-pages";
 import { ContentLinks } from "@/components/content-links";
+import { newPageFor } from "@/lib/listings/new-van-coming-soon";
 import { getModelContentLinks } from "@/lib/content/make-related";
 import { getListings } from "@/lib/listings/client";
 import { makeBreadcrumbList, vehicleItemList } from "@/lib/seo/make-models";
@@ -124,6 +125,9 @@ export default async function UsedVansModel({ params }: { params: Promise<Params
           <p className="mt-2 text-[length:var(--text-sm)] text-ink-600">Leave your details and what you need, and we will come back to you.</p>
           <div className="mt-4"><ModelEnquiryForm vehicle={vehicle} path={usedVanPath(m)} /></div>
         </section>
+        {newPageFor(m.makeSlug, m.modelSlug) && (
+          <p className="text-[length:var(--text-md)] text-ink-700">Buying new instead? <Link href={`/new-vans/${m.makeSlug}/${m.modelSlug}`} className="font-semibold text-brand-700 underline">See new {m.make} {m.model} from Swiss Vans</Link>.</p>
+        )}
         {siblings.length > 0 && (
           <section>
             <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">More used {m.make} vans</h2>
