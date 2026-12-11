@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     qualities: [70],
     remotePatterns: [{ protocol: "https", hostname: "vansales-images-781856667851-eu-west-2.s3.eu-west-2.amazonaws.com" }],
   },
-  // /new-vans was retired: every guide has a 301 to its nearest stock page, the index goes to /van-news (statusCode, not permanent, so it is a 301 and not Next's 308).
+  // /new-vans is a live section again (app/(main)/new-vans): its old retire-time 301s (index -> /van-news, guides -> /vans/...) are gone. Redirects here are 301s via statusCode, not Next's 308.
   async redirects() {
     return [WWW_TO_APEX_REDIRECT, ...buildRedirects()];
   },

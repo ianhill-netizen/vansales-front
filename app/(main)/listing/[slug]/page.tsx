@@ -8,6 +8,7 @@ import { EnquiryPanel } from "@/components/enquiry-panel";
 import { SaveButton } from "@/components/save-button";
 import { HpiCard } from "@/components/hpi-card";
 import { JsonLd } from "@/components/json-ld";
+import { formatMonthly } from "@/lib/listings/new-van-format";
 import { CONDITION_LABEL, detailRows, VAT_BADGE, warrantyText } from "@/lib/listings/vanDetails";
 import { offerPriceLd, vatOnTop } from "@/lib/listings/vat";
 import { IconGauge, IconFuel, IconGearbox, IconCheck, IconShield } from "@/components/icons";
@@ -50,7 +51,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { listing } = await getListingBySlug(slug);
   if (!listing) return { title: "Van not found" };
   const title = `${listingTitle(listing)}${listing.year > 0 ? ` (${listing.year})` : ""}`;
-  const description = `${title} for sale in ${listing.location.town} — ${formatPrice(listing.price)}. ${formatMileage(
+  const description = listing.new_van
+    ? `New ${listingTitle(listing)} from Swiss Vans: ${formatMonthly(listing.new_van.lease_monthly_price).toLowerCase()} ex VAT, ${listing.new_van.availability === "in_stock" ? `${listing.new_van.stock_count} in stock` : "available to order"}. ${listing.van_spec.body_style} on ${SITE.name}.`
+    : `${title} for sale in ${listing.location.town} — ${formatPrice(listing.price)}. ${formatMileage(
     listing.mileage,
   )}, ${titleCase(listing.fuel)}, ${titleCase(listing.transmission)}. ${listing.van_spec.body_style} on ${SITE.name}.`;
   const canonical = `/listing/${slug}`;

@@ -9,6 +9,7 @@ import { SELL_SIGNUP_URL } from "@/lib/site";
 import { Logo } from "./brand";
 
 const BODY_TYPE_LINKS = [
+  { href: "/new-vans", label: "New vans" },
   { href: "/vans", label: "All vans for sale" },
   { href: "/vans-for-sale", label: "Vans for sale UK" },
   { href: "/used-vans/body-type/panel-van-for-sale", label: "Panel vans for sale" },

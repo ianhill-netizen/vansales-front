@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { Listing } from "@/lib/listings/types";
 import { formatPrice, STATUS_LABEL } from "@/lib/listings/format";
+import { formatMonthly } from "@/lib/listings/new-van-format";
 import { vatSlotLabel, isVatUnconfirmedDealerAdvert } from "@/lib/listings/vat";
 
 /* ── Layout ─────────────────────────────────────────────────────────────────── */
@@ -279,7 +280,7 @@ export function Price({
   size = "md",
   className = "",
 }: {
-  listing: Pick<Listing, "price" | "price_type" | "vat_qualifying"> & { seller_type?: Listing["seller_type"] };
+  listing: Pick<Listing, "price" | "price_type" | "vat_qualifying"> & { seller_type?: Listing["seller_type"]; new_van?: Listing["new_van"] };
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
@@ -289,6 +290,15 @@ export function Price({
       : size === "sm"
         ? "text-[length:var(--text-lg)]"
         : "text-[length:var(--text-2xl)]";
+  // A new van has no cash price: "From £X/month" (the monthly lease price, ex VAT).
+  if (listing.new_van) {
+    return (
+      <div className={`flex items-baseline gap-2 ${className}`}>
+        <span className={`font-sans font-bold leading-none tabular-nums text-ink-900 ${text}`}>{formatMonthly(listing.new_van.lease_monthly_price)}</span>
+        {listing.new_van.lease_monthly_price != null && <span className="text-[length:var(--text-xs)] font-medium text-ink-500">ex VAT</span>}
+      </div>
+    );
+  }
   const poa = listing.price == null;
   return (
     <div className={`flex items-baseline gap-2 ${className}`}>

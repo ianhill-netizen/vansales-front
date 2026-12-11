@@ -188,7 +188,7 @@ export const LANDING_PAGES: readonly LandingDef[] = [
     h1: "Van News",
     title: "Van News UK: Latest Commercial Van News | Vansales.com",
     description: "UK van news hub: new launches, electric van rules, ULEZ and clean air zones, fuel costs, van theft and DVLA changes, and what they mean for buying and selling.",
-    related: [FINANCE, { href: "/van-news", label: "Latest van news articles" }, { href: "/van-reviews", label: "Van reviews" }, { href: "/new-vans-2026", label: "New vans 2026" }, { href: "/used-vans", label: "Used vans for sale" }],
+    related: [FINANCE, { href: "/van-news", label: "Latest van news articles" }, { href: "/van-reviews", label: "Van reviews" }, { href: "/new-vans", label: "New vans from Swiss Vans" }, { href: "/new-vans-2026", label: "New vans 2026" }, { href: "/used-vans", label: "Used vans for sale" }],
   },
   {
     key: "new-vans-2026", backendSlug: "new-vans-2026", path: "/new-vans-2026", kind: "guide", eyebrow: "New vans",
