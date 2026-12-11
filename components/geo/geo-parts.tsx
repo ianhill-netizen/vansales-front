@@ -70,6 +70,7 @@ export function RelatedPages({ vans, liveModels }: { vans: Listing[]; liveModels
         {models.map((m) => <li key={m.pageSlug}><Link href={usedVanPath(m)} className="text-brand-700 hover:underline">Used {m.make} {m.model}</Link></li>)}
         <li><Link href="/vans" className="text-brand-700 hover:underline">All vans for sale</Link></li>
       </ul>
+      <p className="mt-3 text-[length:var(--text-sm)] text-ink-600">Looking further afield? <Link href="/" className="text-brand-700 hover:underline">Browse van sales</Link> across the whole of the UK.</p>
     </section>
   );
 }

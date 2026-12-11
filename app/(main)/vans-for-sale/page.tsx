@@ -50,7 +50,7 @@ export default async function VansForSaleHub() {
           <Eyebrow>Vans for sale</Eyebrow>
           <h1 className="mt-2 font-display text-[length:var(--text-3xl)] font-extrabold leading-tight text-ink-900">Vans For Sale UK</h1>
           <p className="mt-3 max-w-2xl text-[length:var(--text-md)] leading-relaxed text-ink-600">
-            <span className="font-mono text-brand-700">{stock.total}</span> used {stock.total === 1 ? "van" : "vans"} for sale from dealers right now. The newest are below; filter everything by price, year and fuel in the full search.
+            <span className="font-mono text-brand-700">{stock.total}</span> used {stock.total === 1 ? "van" : "vans"} for sale from dealers right now. The newest are below; filter everything by price, year and fuel in the full search. Prefer the front page? <Link href="/" className="font-semibold text-brand-700 hover:underline">Used vans for sale UK</Link>-wide, guides and news are all there.
           </p>
           <div className="mt-6 flex flex-wrap gap-3"><Button href="/vans" variant="primary" size="lg">Search all vans for sale</Button></div>
         </Container>

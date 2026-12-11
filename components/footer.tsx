@@ -38,6 +38,7 @@ const COLS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Vansales",
     links: [
+      { href: "/",                  label: "Van sales UK" },
       { href: "/sell",              label: "Advertise your van" },
       { href: "/sell-my-van",       label: "Sell my van" },
       { href: "/van-finance",       label: "Van finance" },
