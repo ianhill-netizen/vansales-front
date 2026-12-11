@@ -9,6 +9,14 @@ export type ListingSource = "dealski" | "native" | "vansales";
 export type SellerType = "dealer" | "private";
 export type ListingStatus = "active" | "reserved" | "sold" | "removed";
 export type Condition = "used" | "new";
+
+/** One new-van offer (a model/spec, not a single van): how many are available, whether in stock or on order, the monthly lease price (the only price published) and the matching swissvans.com page. */
+export interface NewVanOffer {
+  availability: "in_stock" | "on_order";
+  stock_count: number;
+  lease_monthly_price: number | null;
+  source_url: string | null;
+}
 /** inc_vat = price includes VAT; ex_vat = "+ VAT"; no_vat; unknown = the record does not say (shown with NO qualifier). */
 export type PriceType = "inc_vat" | "ex_vat" | "no_vat" | "unknown";
 export type Wheelbase = "swb" | "mwb" | "lwb" | "xlwb";
@@ -143,6 +151,8 @@ export interface Listing {
   ulez_compliant?: boolean | null;
   /** The seller's own rating of the van (excellent / good / fair / project). Not the new/used `condition`. */
   vehicle_condition?: import("./vanDetails").Condition | null;
+  /** New vans only (Swiss Vans): the offer. A new van has NO cash price (`price` is null); its price is the monthly lease price. Absent on every used van. */
+  new_van?: NewVanOffer;
   v5_present?: boolean | null;
   /** The HP calculator's warranty add-on tiers for a dealer advert (vansales-backend: admin Settings > Prices; Swiss Vans' tiers). Absent / empty = no warranty block. Price in whole pounds, 0 = included. */
   /** The calculator's representative APR (%), terms and default term for a dealer advert (admin Settings > Prices). Absent = the built-in Swiss Vans values. */

@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Container } from "@/components/ui";
+import { absUrl } from "@/lib/site";
+import { getNewVans, groupModels, newVansPath } from "@/lib/listings/new-vans";
+import { slugify } from "@/lib/listings/slug";
+import { Disclosure, GroupGrid, OfferGrid, PageHead } from "../_shared";
+
+export const revalidate = 300; // literal: Next reads segment config statically
+
+const forMake = async (make: string) => (await getNewVans()).filter((l) => slugify(l.make) === make);
+
+export async function generateMetadata({ params }: { params: Promise<{ make: string }> }): Promise<Metadata> {
+  const { make } = await params;
+  const vans = await forMake(make);
+  if (vans.length === 0) return { robots: { index: false, follow: true } };
+  const name = vans[0].make;
+  const title = `New ${name} Vans for Lease | Vansales.com`;
+  const description = `New ${name} vans from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order, with the monthly lease price. Ex VAT.`;
+  return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make)) }, openGraph: { title, description, url: absUrl(newVansPath(make)), type: "website" } };
+}
+
+export default async function NewVansMakePage({ params }: { params: Promise<{ make: string }> }) {
+  const { make } = await params;
+  const vans = await forMake(make);
+  if (vans.length === 0) notFound();   // an unknown make (or an old /new-vans/{guide} URL) is a real 404, never a redirect
+  const name = vans[0].make;
+  const models = groupModels(vans, make);
+  return (
+    <Container className="py-8">
+      <PageHead
+        eyebrow={`New ${name} vans`}
+        h1={`New ${name} vans`}
+        intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans across ${models.length} ${models.length === 1 ? "model" : "models"}. Prices are the monthly lease price, ex VAT.`}
+        crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { label: name }]}
+      />
+      <GroupGrid groups={models} hrefOf={(g) => newVansPath(make, g.slug)} nameOf={(g) => `New ${g.make} ${"model" in g ? g.model : ""}`.trim()} />
+      <h2 className="mt-12 font-display text-[length:var(--text-2xl)] font-extrabold text-ink-900">All new {name} offers</h2>
+      <OfferGrid vans={vans} />
+      <Disclosure />
+    </Container>
+  );
+}

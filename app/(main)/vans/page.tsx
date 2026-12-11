@@ -1,3 +1,4 @@
+import { permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui";
@@ -157,6 +158,7 @@ export default async function VansPage({
   searchParams: Promise<Search>;
 }) {
   const sp = await searchParams;
+  if (one(sp.condition) === "new") permanentRedirect("/new-vans");   // new vans are their own section (the used catalogue never holds one)
   const nearParam = (one(sp.near) || "").trim();
   const rawPostcode = (one(sp.postcode) || (/\d/.test(nearParam) ? nearParam : "") || "").trim();
   // "Near me" sends coordinates directly (?lat&lng&loc); a typed postcode / ?near= is geocoded.

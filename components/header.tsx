@@ -208,6 +208,7 @@ export function Header() {
         {/* Primary nav (desktop) */}
         <nav className="ml-4 hidden h-full items-stretch md:flex" aria-label="Main">
           <VansForSaleDropdown open={openMenu === "used"} onToggle={() => toggle("used")} onClose={close} />
+          <Link href="/new-vans" className={NAV_LINK_CLS} onClick={close}>New vans</Link>
           <Link href="/vans?view=map" className={NAV_LINK_CLS} onClick={close}>Map</Link>
           <Link href="/dealers" className={NAV_LINK_CLS} onClick={close}>Dealers</Link>
           <NavDropdown id="finance" label="Finance" items={FINANCE_ITEMS} open={openMenu === "finance"} onToggle={() => toggle("finance")} onClose={close} />

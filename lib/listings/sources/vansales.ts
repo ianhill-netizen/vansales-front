@@ -47,6 +47,7 @@ interface ApiCard {
   seller_type?: "dealer" | "private";
   /** Present on dealer adverts (and legacy dealer stock); has_call_booking is true only for dealer portal adverts. */
   dealer?: { name: string; slug: string; logo_url?: string | null; town?: string | null; has_whatsapp?: boolean; has_phone?: boolean; finance_url?: string | null; fca_frn?: string | null; has_call_booking?: boolean; google_rating?: number | null; google_review_count?: number | null } | null;
+  is_new?: boolean; new_van?: { availability: "in_stock" | "on_order"; stock_count: number | null; lease_monthly_price: number | null; source_url: string | null };
   ulez_compliant?: boolean | null; vehicle_condition?: "excellent" | "good" | "fair" | "project" | null; v5_present?: boolean | null; vat_status?: "vat_qualifying" | "ex_vat" | "inc_vat" | "no_vat" | null; features?: { slug: string; label: string }[]; hpi_checked?: boolean;
 }
 interface ApiDetail extends ApiCard {
@@ -100,11 +101,12 @@ function toListing(c: ApiCard | ApiDetail): Listing {
     status: "active",
     make: c.make,
     model: c.model,
-    derivative: c.variant ?? "",
-    condition: "used",
+    // A new-van offer is a model/spec ("Ford Transit Custom 170 DCIV Hornet"): its advert title, less the make and model it begins with, is the derivative that tells offers of one model apart.
+    derivative: c.is_new === true ? c.title.replace(new RegExp(`^\\s*${c.make.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+${c.model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "").trim() : (c.variant ?? ""),
+    condition: c.is_new === true ? "new" : "used",
     year,
     plate: year ? String(year).slice(-2) : "",
-    price: c.price > 0 ? c.price : null,
+    price: c.price > 0 && c.is_new !== true ? c.price : null,   // a new van has no cash price: only its monthly lease price (new_van) is published
     // The record's VAT status drives the qualifier beside the price: "+ VAT" (ex_vat / vat_qualifying), "inc. VAT" (inc_vat only), "No VAT", and NO qualifier when it is not recorded. Never a default.
     ...priceFieldsFor(c.vat_status),
     mileage: c.mileage,
@@ -151,6 +153,9 @@ function toListing(c: ApiCard | ApiDetail): Listing {
     warranty_addons: detail?.warranty_addons ?? [],
     finance: detail?.finance ?? null,
     hpi_checked_at: detail?.hpi_checked_at ?? null,
+    ...(c.is_new === true && c.new_van
+      ? { new_van: { availability: c.new_van.availability === "in_stock" ? "in_stock" : "on_order", stock_count: Math.max(0, c.new_van.stock_count ?? 0), lease_monthly_price: c.new_van.lease_monthly_price && c.new_van.lease_monthly_price > 0 ? c.new_van.lease_monthly_price : null, source_url: c.new_van.source_url ?? null } }
+      : {}),
     published_at: c.created_at,
     updated_at: c.created_at,
   };
@@ -172,7 +177,7 @@ async function getListJson<T>(path: string, tags: string[]): Promise<T> {
 export async function fetchPrivateSellerListings(): Promise<Listing[]> {
   const out: Listing[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?seller_type=private&page=${page}`, ["vansales-private"]);
+    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?seller_type=private&condition=used&page=${page}`, ["vansales-private"]);
     out.push(...body.data.map(toListing));
     if (page >= body.last_page) break;
   }
@@ -224,7 +229,7 @@ export function dealerAdvertCardToListing(card: unknown): Listing | null {
 export async function fetchDealerPortalListings(): Promise<Listing[]> {
   const out: Listing[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?seller_type=dealer&page=${page}`, ["vansales-dealer"]);
+    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?seller_type=dealer&condition=used&page=${page}`, ["vansales-dealer"]);
     for (const c of body.data) if (isDealerAdvert(c)) out.push(toListing(c));
     if (page >= body.last_page) break;
   }
@@ -238,4 +243,15 @@ export async function fetchDealerPortalListingBySlug(slug: string): Promise<List
   if (!/^[a-z0-9-]{1,200}$/.test(backendSlug)) return null;
   const body = await getJson<{ data: ApiDetail }>(`/api/public/listings/${backendSlug}`, ["vansales-dealer"]);
   return body && isDealerAdvert(body.data) ? toListing(body.data) : null;
+}
+
+/** Every active NEW van offer (Swiss Vans only; one per product, see vansales-backend SwissVansNewSync). A SEPARATE fetch from the used catalogue (loadAll never sees these). A failed page throws, as for the used feeds. */
+export async function fetchNewVanListings(): Promise<Listing[]> {
+  const out: Listing[] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?condition=new&page=${page}`, ["vansales-new"]);
+    for (const c of body.data) if (c.is_new === true && isDealerAdvert(c)) out.push(toListing(c));
+    if (page >= body.last_page) break;
+  }
+  return out;
 }
