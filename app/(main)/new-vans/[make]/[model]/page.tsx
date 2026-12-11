@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui";
 import { absUrl } from "@/lib/site";
 import { getNewVans, newVansPath, formatMonthly } from "@/lib/listings/new-vans";
 import { slugify } from "@/lib/listings/slug";
 import { newVanTitles } from "@/lib/listings/new-van-search";
+import { comingSoonFor } from "@/lib/listings/new-van-coming-soon";
+import { NewVanRegisterInterest } from "@/components/new-van-register-interest";
 import { CollectionLd, Disclosure, OfferGrid, PageHead } from "../../_shared";
 
 export const revalidate = 300; // literal: Next reads segment config statically
@@ -14,10 +17,15 @@ const forModel = async (make: string, model: string) => (await getNewVans()).fil
 export async function generateMetadata({ params }: { params: Promise<{ make: string; model: string }> }): Promise<Metadata> {
   const { make, model } = await params;
   const vans = await forModel(make, model);
+  const soon = comingSoonFor(make, model);
+  if (vans.length === 0 && soon) {
+    const description = `${soon.blurb} Swiss Vans does not hold one yet: register your interest and we will tell you when a new ${soon.make} ${soon.model} is available.`;
+    return { title: { absolute: soon.title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title: soon.title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
+  }
   if (vans.length === 0) return { robots: { index: false, follow: true } };
   const name = `${vans[0].make} ${vans[0].model}`;
   const from = vans.map((l) => l.new_van?.lease_monthly_price ?? null).filter((p): p is number => p != null);
-  const { title } = newVanTitles.model(vans[0].make, vans[0].model);
+  const title = soon?.title ?? newVanTitles.model(vans[0].make, vans[0].model).title;
   const description = `New ${name} for sale from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
 }
@@ -25,6 +33,21 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
 export default async function NewVansModelPage({ params }: { params: Promise<{ make: string; model: string }> }) {
   const { make, model } = await params;
   const vans = await forModel(make, model);
+  const soon = comingSoonFor(make, model);
+  if (vans.length === 0 && soon) {
+    const crumbs = [{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { label: `${soon.make} ${soon.model}` }];
+    return (
+      <Container className="py-8">
+        <PageHead eyebrow={`New ${soon.make} ${soon.model}`} h1={soon.h1}
+          intro={`${soon.blurb} Swiss Vans does not have one in stock or on order yet. Leave your details and they will tell you as soon as a new ${soon.make} ${soon.model} is available.`} crumbs={crumbs} />
+        <section aria-labelledby="ri" className="mt-8 max-w-2xl rounded-[var(--radius-lg)] border border-border bg-white p-5 shadow-[var(--shadow-sm)]">
+          <h2 id="ri" className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Register your interest</h2>
+          <div className="mt-4"><NewVanRegisterInterest model={`${soon.make} ${soon.model}`} path={newVansPath(make, model)} /></div>
+        </section>
+        <p className="mt-6 text-[length:var(--text-sm)] text-ink-600">Looking for something available now? <Link href={newVansPath()} className="font-semibold text-brand-700 underline">Browse all new vans from Swiss Vans</Link>.</p>
+      </Container>
+    );
+  }
   if (vans.length === 0) notFound();
   const name = `${vans[0].make} ${vans[0].model}`;
   const units = vans.reduce((n, l) => n + (l.new_van?.stock_count ?? 0), 0);
@@ -33,7 +56,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
       <CollectionLd name={`New ${name}`} vans={vans} crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]} />
       <PageHead
         eyebrow={`New ${name} for sale`}
-        h1={newVanTitles.model(vans[0].make, vans[0].model).h1}
+        h1={soon?.h1 ?? newVanTitles.model(vans[0].make, vans[0].model).h1}
         intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${units.toLocaleString("en-GB")} vans available, in stock and on order. Prices are the monthly lease price, ex VAT.`}
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]}
       />
