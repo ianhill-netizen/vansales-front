@@ -61,7 +61,7 @@ export default async function BlogIndexPage() {
             Van guides &amp; news
           </h1>
           <p className="mt-3 max-w-2xl text-[length:var(--text-md)] text-ink-600">
-            Buying guides, dimensions, finance tips, reviews and industry news for UK van buyers and fleet operators.
+            Buying guides, dimensions, finance tips, reviews and industry news for UK van buyers and fleet operators. Ready to buy? See <Link href="/" className="font-semibold text-brand-700 hover:underline">van sales across the UK</Link>.
           </p>
         </Container>
       </section>
