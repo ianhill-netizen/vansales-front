@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui";
 import { absUrl } from "@/lib/site";
 import { getNewVans, groupMakes, newVansPath } from "@/lib/listings/new-vans";
-import { filterNewVans, hasNarrowing, newVanTitles, paginate, parseNewVanFilters, searchOptions } from "@/lib/listings/new-van-search";
-import { NewVanSearch, Pager } from "@/components/new-van-search";
-import { CollectionLd, Disclosure, Empty, GroupGrid, OfferGrid, PageHead } from "./_shared";
+import { hasNarrowing, newVanTitles, parseNewVanFilters, toOfferRow } from "@/lib/listings/new-van-search";
+import { NewVanFinder } from "@/components/new-van-finder";
+import { CollectionLd, Disclosure, Empty, GroupGrid, PageHead } from "./_shared";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -30,12 +30,11 @@ export default async function NewVansHubPage({ searchParams }: { searchParams: S
   const f = parseNewVanFilters(await searchParams);
   const makes = groupMakes(vans);
   const units = vans.reduce((n, l) => n + (l.new_van?.stock_count ?? 0), 0);
-  const matches = filterNewVans(vans, f);
-  const pg = paginate(matches, f.page);
+  const rows = vans.map(toOfferRow);
   const searching = hasNarrowing(f);
   return (
     <Container className="py-8">
-      {vans.length > 0 && <CollectionLd name="New van sales from Swiss Vans" vans={pg.items} crumbs={[{ href: "/", label: "Home" }, { label: "New vans" }]} />}
+      {vans.length > 0 && <CollectionLd name="New van sales from Swiss Vans" vans={vans.slice(0, 24)} crumbs={[{ href: "/", label: "Home" }, { label: "New vans" }]} />}
       <PageHead
         eyebrow="New van sales"
         h1={newVanTitles.hub().h1}
@@ -44,11 +43,8 @@ export default async function NewVansHubPage({ searchParams }: { searchParams: S
       />
       {makes.length === 0 ? <Empty what="new vans" /> : (
         <>
-          <NewVanSearch filters={f} options={searchOptions(vans, f)} total={matches.length} />
-          {!searching && f.page === 1 && <GroupGrid groups={makes} hrefOf={(g) => newVansPath(g.slug)} nameOf={(g) => `New ${g.make} vans for sale`} />}
-          <h2 className="mt-12 font-display text-[length:var(--text-2xl)] font-extrabold text-ink-900">{searching ? `${matches.length} new ${matches.length === 1 ? "van" : "vans"} found` : "All new van offers"}</h2>
-          {pg.items.length === 0 ? <Empty what="new vans matching your search" /> : <OfferGrid vans={pg.items} />}
-          <Pager filters={f} page={pg.page} pages={pg.pages} />
+          <NewVanFinder rows={rows} initial={f} />
+          {!searching && <GroupGrid groups={makes} hrefOf={(g) => newVansPath(g.slug)} nameOf={(g) => `New ${g.make} vans for sale`} />}
         </>
       )}
       <Disclosure />

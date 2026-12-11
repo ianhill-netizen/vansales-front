@@ -39,6 +39,20 @@ export function NewVanCalculator({ productSlug, listingId, title, make }: { prod
   const storedUnlock = useStoredUnlock();
   const unlocked = unlockedNow || storedUnlock;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [fleet, setFleet] = useState(1);
+
+  // Quote settings carried from the /new-vans search (?mileage=&term=&fleet=): applied once on arrival, only when they are values this calculator offers.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const q = new URLSearchParams(window.location.search);
+      const m = Number(q.get("mileage")), tm = Number(q.get("term")), fl = Math.floor(Number(q.get("fleet")));
+      if (m >= 5000 && m <= 30000 && m % 5000 === 0) setMileage(m);
+      if (terms.includes(tm)) setTerm(tm);
+      if (fl >= 2 && fl <= 20) setFleet(fl);
+    }, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
@@ -62,7 +76,7 @@ export function NewVanCalculator({ productSlug, listingId, title, make }: { prod
     timer.current = setTimeout(() => { const n = Math.round(Number(v.replace(/[^\d]/g, ""))); if (Number.isFinite(n)) setDeposit(Math.min(n, 200000)); }, 300);
   };
   const chip = (on: boolean) => `rounded-[var(--radius-md)] border px-3 py-1.5 text-[length:var(--text-sm)] font-semibold transition-colors ${on ? "border-brand-600 bg-brand-600 text-white" : "border-border bg-white text-ink-700 hover:border-ink-400"}`;
-  const summary = `Finance Lease quote: ${gbp(deposit)} initial rental + VAT, ${term} months, ${mileage.toLocaleString("en-GB")} miles a year, ${balloon === "yes" ? "with" : "no"} final payment option.`;
+  const summary = `Finance Lease quote: ${gbp(deposit)} initial rental + VAT, ${term} months, ${mileage.toLocaleString("en-GB")} miles a year, ${balloon === "yes" ? "with" : "no"} final payment option.${fleet > 1 ? ` Fleet enquiry: ${fleet} vans.` : ""}`;
 
   return (
     <section className="rounded-[var(--radius-lg)] border border-border bg-white p-4" aria-labelledby="nv-calc-h" data-testid="new-van-calculator">
