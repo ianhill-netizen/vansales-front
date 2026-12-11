@@ -34,6 +34,13 @@ export function buildRedirects(): RedirectRule[] {
     // /vans/{category} for the eight body types -> its /used-vans body-type page (all eight are published with a guide). The other categories (ulez, used, new) and /vans/electric (-> /electric-vans) are handled elsewhere.
     const categories301 = MOVED_CATEGORY_SLUGS.map((slug) => ({ source: `/vans/${slug}`, destination: categoryPath(slug), statusCode: 301 as const }));
     // The ID. Buzz Cargo model URL now follows the stock slug (id-buzz-cargo); the old content-slug URLs go to it in one hop.
+    // New-van make spellings that were briefly their own hubs (/new-vans/vw, /new-vans/mercedes) now live under the canonical make (one hop).
+    const newVanMakes = [
+      { source: "/new-vans/vw", destination: "/new-vans/volkswagen", statusCode: 301 as const },
+      { source: "/new-vans/vw/:model", destination: "/new-vans/volkswagen/:model", statusCode: 301 as const },
+      { source: "/new-vans/mercedes", destination: "/new-vans/mercedes-benz", statusCode: 301 as const },
+      { source: "/new-vans/mercedes/:model", destination: "/new-vans/mercedes-benz/:model", statusCode: 301 as const },
+    ];
     const idBuzz = [
       { source: "/used-vans/volkswagen/idbuzz-cargo-for-sale", destination: "/used-vans/volkswagen/id-buzz-cargo-for-sale", statusCode: 301 as const },
       { source: "/used-vans/volkswagen/idbuzz-cargo", destination: "/used-vans/volkswagen/id-buzz-cargo-for-sale", statusCode: 301 as const },
@@ -72,6 +79,6 @@ export function buildRedirects(): RedirectRule[] {
       { source: "/vans/citro-n", destination: "/vans/citroen-vans-for-sale", statusCode: 301 as const },
       { source: "/vans/citro-n-vans-for-sale", destination: "/vans/citroen-vans-for-sale", statusCode: 301 as const },
     ];
-    const all = [...landing, ...retired, ...RETIRED_TEST_DEALER_REDIRECTS.map((r) => ({ ...r })), ...BACKLINK_REDIRECTS.map((r) => ({ ...r })), ...categories301, ...idBuzz, ...forSale, ...makePages, ...wordpress, ...rootBlogRedirects()];
+    const all = [...landing, ...retired, ...RETIRED_TEST_DEALER_REDIRECTS.map((r) => ({ ...r })), ...BACKLINK_REDIRECTS.map((r) => ({ ...r })), ...categories301, ...newVanMakes, ...idBuzz, ...forSale, ...makePages, ...wordpress, ...rootBlogRedirects()];
     return all.map((r) => ({ ...r, destination: canonicalDestination(r.destination) }));
 }

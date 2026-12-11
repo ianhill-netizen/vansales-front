@@ -63,3 +63,7 @@ export function newVanSeo(l: Listing, all: Listing[], selfPath: string): { canon
 
 /** schema.org availability for an offer: in stock, or orderable (not yet in stock). */
 export const newVanAvailabilityLd = (a: "in_stock" | "on_order") => (a === "in_stock" ? "https://schema.org/InStock" : "https://schema.org/BackOrder");
+
+/** The Swiss Vans catalogue spells a few makes two ways ("VW" and "Volkswagen", "Mercedes" and "Mercedes-Benz"): one make, so one hub with its true combined stock. Display layer only: the source rows are not changed. */
+const MAKE_CANONICAL: Record<string, string> = { vw: "Volkswagen", volkswagen: "Volkswagen", mercedes: "Mercedes-Benz", "mercedes-benz": "Mercedes-Benz", "mercedes benz": "Mercedes-Benz" };
+export const canonicalNewVanMake = (make: string): string => MAKE_CANONICAL[make.trim().toLowerCase()] ?? make;
