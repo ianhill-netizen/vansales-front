@@ -6,6 +6,7 @@ import { absUrl } from "@/lib/site";
 import { getNewVans, newVansPath, formatMonthly } from "@/lib/listings/new-vans";
 import { slugify } from "@/lib/listings/slug";
 import { newVanTitles } from "@/lib/listings/new-van-search";
+import { guideHubFor } from "@/lib/listings/new-van-guide-hubs";
 import { comingSoonFor, usedPageFor } from "@/lib/listings/new-van-coming-soon";
 import { NewVanRegisterInterest } from "@/components/new-van-register-interest";
 import { CollectionLd, Disclosure, OfferGrid, PageHead } from "../../_shared";
@@ -62,6 +63,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]}
       />
       <OfferGrid vans={vans} />
+      {guideHubFor(make) && <p className="mt-8 text-[length:var(--text-sm)] text-ink-600">More about the brand: <Link href={guideHubFor(make)!.href} className="font-semibold text-brand-700 underline">{guideHubFor(make)!.label}</Link>.</p>}
       {usedPageFor(make, model) && <p className="mt-8 text-[length:var(--text-sm)] text-ink-600">Also see <Link href={usedPageFor(make, model)!} className="font-semibold text-brand-700 underline">used {vans[0].make} {vans[0].model} for sale</Link> on Vansales.</p>}
       <Disclosure />
     </Container>
