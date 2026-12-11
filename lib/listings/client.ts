@@ -135,6 +135,9 @@ async function loadAllUncached(): Promise<{
   if (source === "live") {
     // Real stock only: an empty catalogue is an honest answer, never a reason to show fixture vans.
     const extras = await extrasP;
+    // Feed down AND no last-good copy (cold instance): rendering now would bake an EMPTY 200 page ("0 vans", indexable) into ISR / serve it to Googlebot. Fail the render instead: ISR keeps the previous good page and retries,
+    // and a dynamic page answers 5xx, which Google treats as temporary and does not drop from the index.
+    if (extras.degraded && extras.listings.length === 0) throw new Error("stock feed unavailable and no last-good catalogue: refusing to render an empty page");
     // Validity, not just "has a URL": a lead image must really resolve to a 200 image that is not a placeholder (a "no photo" frame is a valid 200). Done once here, so every grid, count, facet and the sitemap agree.
     const merged = await validateLeadImages([...extras.listings, ...demo], leadImageChecker);
     return { listings: merged, servedBy: "vansales", live: true, feedTotal: merged.length, degraded: extras.degraded };
