@@ -72,7 +72,7 @@ export async function getPickerData(): Promise<PickerData> {
 
   const byName = (a: PickerPill, b: PickerPill) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
   return {
-    makes: [...makes.values()].sort((a, b) => b.count - a.count || byName(a, b)),
+    makes: [...makes.values()].sort(byName),   // alphabetical; the count badges stay as they are
     models: Object.fromEntries([...models.entries()].map(([k, g]) => [k, [...g.values()].sort((a, b) => b.count - a.count || byName(a, b))])),
     bodyTypes: BODY_TYPES.map((t) => ({ ...t, count: body.get(t.slug) ?? 0 })),
     fuels: FUELS.map((t) => ({ ...t, count: fuel.get(t.slug) ?? 0 })),
