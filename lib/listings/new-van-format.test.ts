@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { availabilityLabel, formatMonthly, groupMakes, groupModels, newVansPath } from "./new-van-format.ts";
+import { newVanAvailabilityLd, newVanSeo, availabilityLabel, formatMonthly, groupMakes, groupModels, newVansPath } from "./new-van-format.ts";
 import type { Listing } from "./types.ts";
 
 const van = (make: string, model: string, monthly: number | null, availability: "in_stock" | "on_order", n: number) =>
@@ -32,4 +32,27 @@ test("models of one make, and the URL shapes", () => {
   assert.equal(newVansPath(), "/new-vans");
   assert.equal(newVansPath("ford"), "/new-vans/ford");
   assert.equal(newVansPath("ford", "transit-custom"), "/new-vans/ford/transit-custom");
+});
+
+const offer = (id: number, derivative: string, url: string | null) =>
+  ({ id, make: "Ford", model: "Transit Custom", derivative, new_van: { availability: "in_stock", stock_count: 1, lease_monthly_price: 400, source_url: url } }) as unknown as Listing;
+
+test("a listing with a swissvans.com page canonicalises to it and stays indexable", () => {
+  const a = offer(1, "170 Hornet", "https://www.swissvans.com/product/ford-transit-custom-170-hornet");
+  assert.deepEqual(newVanSeo(a, [a], "/listing/dealer-s-1"), { canonical: "https://www.swissvans.com/product/ford-transit-custom-170-hornet", noindex: false });
+});
+
+test("no swissvans.com page: self canonical, noindex only for a later near-duplicate of the same spec", () => {
+  const first = offer(1, "170 Hornet", null), second = offer(2, "170 Hornet", null), other = offer(3, "320 Limited", null);
+  const all = [first, second, other];
+  assert.deepEqual(newVanSeo(first, all, "/listing/a"), { canonical: "/listing/a", noindex: false });
+  assert.deepEqual(newVanSeo(second, all, "/listing/b"), { canonical: "/listing/b", noindex: true });
+  assert.deepEqual(newVanSeo(other, all, "/listing/c"), { canonical: "/listing/c", noindex: false });
+  const foreign = offer(4, "x", "https://evil.example/p");   // only a swissvans.com URL is ever a canonical
+  assert.equal(newVanSeo(foreign, [foreign], "/listing/d").canonical, "/listing/d");
+});
+
+test("offer availability schema", () => {
+  assert.equal(newVanAvailabilityLd("in_stock"), "https://schema.org/InStock");
+  assert.equal(newVanAvailabilityLd("on_order"), "https://schema.org/BackOrder");
 });

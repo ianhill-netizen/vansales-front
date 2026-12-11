@@ -61,3 +61,11 @@ test("town dealer pages are in the dealers sitemap group", () => {
   assert.equal(groupOf("/dealer/swiss-vans"), "dealers");
   assert.equal(groupOf("/dealers"), "dealers");
 });
+
+test("new vans have their own sitemap group; the /new-vans-2026 guide is not in it", () => {
+  assert.equal(groupOf("/new-vans"), "new-vans");
+  assert.equal(groupOf("/new-vans/ford"), "new-vans");
+  assert.equal(groupOf("/new-vans/ford/transit-custom"), "new-vans");
+  assert.equal(groupOf("/new-vans-2026"), "pages");
+  assert.equal(groupOf("/listing/dealer-s-1"), "listings");
+});

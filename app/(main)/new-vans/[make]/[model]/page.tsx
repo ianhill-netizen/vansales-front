@@ -4,7 +4,7 @@ import { Container } from "@/components/ui";
 import { absUrl } from "@/lib/site";
 import { getNewVans, newVansPath, formatMonthly } from "@/lib/listings/new-vans";
 import { slugify } from "@/lib/listings/slug";
-import { Disclosure, OfferGrid, PageHead } from "../../_shared";
+import { CollectionLd, Disclosure, OfferGrid, PageHead } from "../../_shared";
 
 export const revalidate = 300; // literal: Next reads segment config statically
 
@@ -29,6 +29,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
   const units = vans.reduce((n, l) => n + (l.new_van?.stock_count ?? 0), 0);
   return (
     <Container className="py-8">
+      <CollectionLd name={`New ${name}`} vans={vans} crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]} />
       <PageHead
         eyebrow={`New ${name}`}
         h1={`New ${name}`}

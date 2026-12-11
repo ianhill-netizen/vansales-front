@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui";
 import { absUrl } from "@/lib/site";
 import { getNewVans, groupMakes, newVansPath } from "@/lib/listings/new-vans";
-import { Disclosure, Empty, GroupGrid, OfferGrid, PageHead } from "./_shared";
+import { CollectionLd, Disclosure, Empty, GroupGrid, OfferGrid, PageHead } from "./_shared";
 
 export const revalidate = 300; // literal: Next reads segment config statically
 
@@ -24,6 +24,7 @@ export default async function NewVansHubPage() {
   const units = vans.reduce((n, l) => n + (l.new_van?.stock_count ?? 0), 0);
   return (
     <Container className="py-8">
+      {vans.length > 0 && <CollectionLd name="New vans from Swiss Vans" vans={vans} crumbs={[{ href: "/", label: "Home" }, { label: "New vans" }]} />}
       <PageHead
         eyebrow="New vans"
         h1="New vans from Swiss Vans"
