@@ -25,6 +25,12 @@ function dealerInitials(name: string): string {
 }
 
 
+/** The seller's logo (or initials) is a link to the dealer's page when there is one: a real internal link, not a decorative image. */
+function SellerLogoLink({ slug, name, children }: { slug?: string; name: string; children: React.ReactNode }) {
+  if (!slug) return <>{children}</>;
+  return <Link href={`/dealer/${slug}`} aria-label={`${name} dealer page`} className="shrink-0">{children}</Link>;
+}
+
 export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; autoOpen?: boolean }) {
   const [state, setState] = useState<FormState>("idle");
   // The form is a popup (components/enquiry-dialog.tsx), not part of the page. It opens from the Enquire button in the listing's button row, from "?enquire=1" (read here, in the browser, so the page itself can be cached) and from autoOpen.
@@ -117,6 +123,7 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
     <div ref={panelRef} id="enquire" className="rounded-[var(--radius-xl)] border border-border bg-card p-5 shadow-[var(--shadow-sm)]">
       {/* Seller */}
       <div className="flex items-center gap-3">
+        <SellerLogoLink slug={(apiDealer ?? dealerConfig)?.slug} name={displayName}>
         {apiDealer?.logo_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={apiDealer.logo_url} alt={`${displayName} logo`} width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-[var(--radius-md)] border border-border bg-white object-contain" />
@@ -125,6 +132,7 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
             {dealerInitials(displayName)}
           </span>
         )}
+        </SellerLogoLink>
         <div className="min-w-0">
           <p className="truncate font-display text-[length:var(--text-base)] font-bold text-ink-900">
             {dealerConfig || apiDealer ? (
@@ -145,6 +153,9 @@ export function EnquiryPanel({ listing, autoOpen = false }: { listing: Listing; 
         <IconShield width={15} height={15} className="text-brand-600" />
         {displayLocation}
       </p>
+      {(apiDealer ?? dealerConfig) && !isPrivate && (
+        <p className="mt-2 text-[length:var(--text-sm)]"><Link href={`/dealer/${(apiDealer ?? dealerConfig)!.slug}`} className="font-semibold text-brand-700 hover:underline">More vans from {displayName}</Link></p>
+      )}
 
       {/* Google rating: only the dealer's stored rating, shown only when they have one (no placeholder, nothing fabricated) */}
       {apiDealer?.google_rating != null && apiDealer.google_rating > 0 && (apiDealer.google_review_count ?? 0) > 0 && (

@@ -1,7 +1,6 @@
-import { fitTitle } from "@/lib/seo/title";
 import { DealerLogo } from "@/components/dealer-logo";
 import { dealerDisplayName } from "@/lib/dealers/display-name";
-import { dealerDescription, dealerIndexable, nearestDealers, regionPageFor, townLabel, townSlug } from "@/lib/dealers/places";
+import { dealerDescription, dealerFacts, dealerTitle, dealerIndexable, nearestDealers, regionPageFor, townLabel, townSlug } from "@/lib/dealers/places";
 import { getDealerDirectory } from "@/lib/dealers/directory";
 import { EmptyState } from "@/components/empty/empty-state";
 import type { Metadata } from "next";
@@ -43,10 +42,10 @@ export const revalidate = 300;
 
 type Params = { slug: string };
 
-/** Title "{name} | Used Van Dealer in {town} | Vansales" (60 characters at most, cut at a word); description with the stock count when there is any; noindex,follow unless the page has stock or an about text. */
+/** Title "{name} | Used Vans for Sale in {town} | Vansales" (60 characters at most, see dealerTitle); description with the stock count when there is any; noindex,follow unless the page has stock or an about text. */
 function dealerMetadata(o: { slug: string; name: string; town: string; county: string; stock: number; finance: boolean; hasAbout: boolean; configured: boolean; logoUrl?: string | null }): Metadata {
   const town = o.town ? townLabel(o.town) : "";
-  const title = `${fitTitle(`${o.name} | Used Van Dealer${town ? ` in ${town}` : ""}`, " | Vansales")} | Vansales`;
+  const title = dealerTitle(o.name, town);
   const description = dealerDescription({ name: o.name, town: o.town, county: o.county, stock: o.stock, finance: o.finance });
   const url = `/dealer/${o.slug}`;
   return {
@@ -314,6 +313,14 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
   const directory = await getDealerDirectory().catch(() => []);
   const nearby = nearestDealers({ slug, lat: mapLat, lng: mapLng }, directory.filter((x) => x.vanCount > 0 || x.configured || x.hasAbout), 3);
   const townDealerCount = town ? directory.filter((x) => townSlug(x.town) === townSlug(town)).length : 0;
+  const makeCounts = new Map<string, number>();
+  for (const l of listings) if (l.make) makeCounts.set(l.make, (makeCounts.get(l.make) ?? 0) + 1);
+  const aboutFacts = dealerFacts({
+    name: effectiveDealer.name, town: effectiveDealer.location.town, county: effectiveDealer.location.county,
+    stock: apiDealer ? Math.max(apiDealer.stock_count, listings.length) : listings.length,
+    makes: [...makeCounts.entries()].sort((a, b) => b[1] - a[1]).map(([m]) => m),
+    rating: effectiveDealer.googleRating ?? null, reviewCount: effectiveDealer.googleReviewCount ?? null, tradingSince: effectiveDealer.tradingSince ?? null,
+  });
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -335,6 +342,8 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
     ...(effectiveDealer.aboutText ? { description: effectiveDealer.aboutText.slice(0, 500) } : {}),
     ...(effectiveDealer.logoUrl ? { logo: effectiveDealer.logoUrl, image: effectiveDealer.logoUrl } : {}),
     ...(socialUrls.length > 0 ? { sameAs: socialUrls } : {}),
+    ...(effectiveDealer.tradingSince ? { foundingDate: String(effectiveDealer.tradingSince) } : {}),
+    ...(effectiveDealer.directionsUrl ? { hasMap: effectiveDealer.directionsUrl } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: effectiveDealer.location.line1,
@@ -369,6 +378,18 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
             ratingValue: effectiveDealer.googleRating,
             reviewCount: effectiveDealer.googleReviewCount,
           },
+          // The real Google reviews shown on the page (author, stars, text); a date only when it parses.
+          ...(effectiveDealer.reviews && effectiveDealer.reviews.length > 0
+            ? {
+                review: effectiveDealer.reviews.filter((r) => r.rating > 0).map((r) => ({
+                  "@type": "Review",
+                  author: { "@type": "Person", name: r.author || "Google user" },
+                  reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+                  ...(r.text ? { reviewBody: r.text } : {}),
+                  ...(r.time && !Number.isNaN(Date.parse(r.time)) ? { datePublished: new Date(r.time).toISOString().slice(0, 10) } : {}),
+                })),
+              }
+            : {}),
         }
       : {}),
   };
@@ -456,11 +477,11 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
               <p className="mt-4 max-w-2xl text-[length:var(--text-md)] leading-relaxed text-ink-600">
                 {effectiveDealer.about}
               </p>
+              {/* Facts we hold, as plain text: location, stock, makes in stock, Google rating, trading since. No invented copy. */}
+              <p className="mt-3 max-w-2xl text-[length:var(--text-md)] leading-relaxed text-ink-600">{aboutFacts}</p>
               {effectiveDealer.dealskiTenant === "swissvans" && /financ/i.test(effectiveDealer.about) && <FinanceDisclosure className="mt-4 max-w-2xl" />}
-              {(effectiveDealer.tradingSince || effectiveDealer.companiesHouseNumber) && (
-                <p className="mt-3 text-[length:var(--text-sm)] text-ink-500">
-                  {[effectiveDealer.tradingSince ? `Trading since ${effectiveDealer.tradingSince}` : "", effectiveDealer.companiesHouseNumber ? `Registered company ${effectiveDealer.companiesHouseNumber}` : ""].filter(Boolean).join(" · ")}
-                </p>
+              {effectiveDealer.companiesHouseNumber && (
+                <p className="mt-3 text-[length:var(--text-sm)] text-ink-500">Registered company {effectiveDealer.companiesHouseNumber}</p>
               )}
               {effectiveDealer.specialisms && effectiveDealer.specialisms.length > 0 && (
                 <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Specialisms">
