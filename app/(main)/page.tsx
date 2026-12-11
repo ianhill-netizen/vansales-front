@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui";
 import { HomeSearch } from "@/components/home-search";
+import { HomeMapPanel } from "@/components/home-map-panel";
 import Image from "next/image";
 import { WhyVansales } from "@/components/home/why-vansales";
 import { UsedVanSalesCopy } from "@/components/home/used-van-sales-copy";
@@ -113,8 +114,12 @@ export default async function HomePage() {
             {all.total > 1000 ? "Thousands of used vans" : "Used vans"} from UK dealers and private sellers. Real photos, honest listings, and an HPI badge on every van that has been checked.
           </p>
 
-          <div className="mt-5">
-            <HomeSearch total={total} picker={picker} />
+          {/* Two halves: the search (unchanged) and a map preview. Stacked on mobile, side by side from lg. */}
+          <div className="mt-5 grid gap-4 lg:grid-cols-2 lg:items-stretch">
+            <div className="min-w-0">
+              <HomeSearch total={total} picker={picker} />
+            </div>
+            <HomeMapPanel className="h-64 sm:h-80 lg:h-auto lg:min-h-[320px]" />
           </div>
 
           {/* Trust row */}
