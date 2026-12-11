@@ -16,6 +16,12 @@ export const BACKLINK_REDIRECTS: ReadonlyArray<{ source: string; destination: st
   { source: "/blog/2014/2015-transporter-concept-real", destination: "/used-vans/volkswagen/transporter-for-sale" },
   { source: "/themes/swissvehiclecontracts/img/logo.jpeg", destination: "/" },
   { source: "/uploads/vans/Toyota_hilux_invincible_.jpg", destination: "/used-vans/toyota/hilux-invincible-for-sale" },
+  // Backlink rescue 2026-12 (SE Ranking: legacy .html/.php paths still carrying external links, 404 before this). One hop each, to a live 200 page.
+  { source: "/used-vans-for-sale.html", destination: "/used-vans/volkswagen/transporter-for-sale" },
+  { source: "/van-contract-hire.html", destination: "/van-lease-deals" },   // the site HAS a leasing page (/van-contract-hire -> /van-lease-deals): the old .html URL goes where the extensionless one does
+  { source: "/guaranteed-van-finance.html", destination: "/bad-credit-van-finance" },
+  // /finance.php is denied by a Vercel firewall rule BEFORE redirects run (see the header), so this only takes effect if that rule is lifted.
+  { source: "/finance.php", destination: "/van-finance" },
   // "VW" was the old make slug.
   { source: "/used-vans/VW", destination: "/used-vans/volkswagen" },
   { source: "/used-vans/VW/Transporter", destination: "/used-vans/volkswagen/transporter-for-sale" },
