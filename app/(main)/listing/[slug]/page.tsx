@@ -291,7 +291,7 @@ export default async function ListingPage({
           <span className="truncate font-medium text-ink-700">{title}</span>
         </nav>
 
-        {/* Mobile order: gallery, header + price, buttons, stats, calculator, tabs, dealer card + form. Desktop: gallery + tabs + form on the left, the sticky column (header, buttons, stats, calculator) on the right. */}
+        {/* Mobile order: gallery, header + price, buttons, calculator, stats, tabs, dealer card + form. Desktop: gallery + tabs + form on the left, the sticky column (header, buttons, calculator, stats) on the right. */}
         <div className="mt-5 grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <Gallery listing={listing} />
@@ -309,6 +309,11 @@ export default async function ListingPage({
             ) : (
               <ListingActions links={actionLinks} sold={listing.status === "sold"} />
             )}
+            {isVansalesAdvert && isSwissVans(listing) && listing.price != null && listing.price > 0 && (
+              <FinanceCalculator price={listing.price} applyHref={actionLinks.financeHref ?? "/hire-purchase-vans"} warranties={listing.warranty_addons ?? []} finance={listing.finance ?? null} vatQualifying={vatOnTop(listing.vat_status)} />
+            )}
+            {listing.new_van && nvSlug && isVansalesAdvert && <NewVanCalculator productSlug={nvSlug} listingId={listing.source_id} title={title} make={listing.make} />}
+            {dealerFinanceLine(listing) && <p className="text-[length:var(--text-sm)] text-ink-600" data-testid="dealer-finance-line">{dealerFinanceLine(listing)}</p>}
             <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2" data-testid="key-stats">
               {stats.map((t) => (
                 <div key={t.label} className="rounded-[var(--radius-lg)] border border-border bg-card px-3 py-2.5">
@@ -317,11 +322,6 @@ export default async function ListingPage({
                 </div>
               ))}
             </dl>
-            {isVansalesAdvert && isSwissVans(listing) && listing.price != null && listing.price > 0 && (
-              <FinanceCalculator price={listing.price} applyHref={actionLinks.financeHref ?? "/hire-purchase-vans"} warranties={listing.warranty_addons ?? []} finance={listing.finance ?? null} vatQualifying={vatOnTop(listing.vat_status)} />
-            )}
-            {listing.new_van && nvSlug && isVansalesAdvert && <NewVanCalculator productSlug={nvSlug} listingId={listing.source_id} title={title} make={listing.make} />}
-            {dealerFinanceLine(listing) && <p className="text-[length:var(--text-sm)] text-ink-600" data-testid="dealer-finance-line">{dealerFinanceLine(listing)}</p>}
           </aside>
 
           <div className="min-w-0 lg:col-start-1 lg:row-start-2">
