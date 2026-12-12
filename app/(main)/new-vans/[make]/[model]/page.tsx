@@ -41,6 +41,25 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
       <Container className="py-8">
         <PageHead eyebrow={`New ${soon.make} ${soon.model}`} h1={soon.h1}
           intro={`${soon.blurb} Swiss Vans does not have one in stock or on order yet. Leave your details and they will tell you as soon as a new ${soon.make} ${soon.model} is available.`} crumbs={crumbs} />
+        {soon.specs && soon.specs.length > 0 && (
+          <section aria-labelledby="specs" className="mt-8 max-w-2xl" data-testid="soon-specs">
+            <h2 id="specs" className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Specifications</h2>
+            {[...new Set(soon.specs.map((x) => x.group))].map((g) => (
+              <div key={g} className="mt-4">
+                <h3 className="font-display text-[length:var(--text-base)] font-bold text-ink-800">{g}</h3>
+                <dl className="mt-2 divide-y divide-border rounded-[var(--radius-lg)] border border-border bg-white text-[length:var(--text-sm)]">
+                  {soon.specs!.filter((x) => x.group === g).map((x) => (
+                    <div key={x.label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-2.5">
+                      <dt className="text-ink-500">{x.label}</dt>
+                      <dd className="font-medium text-ink-900">{x.value} <a href={x.sourceUrl} rel="noopener" className="ml-1 text-[length:var(--text-xs)] font-normal text-brand-700 underline">Source: Maxus UK</a></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+            {soon.specsNote && <p className="mt-3 text-[length:var(--text-xs)] text-ink-500">{soon.specsNote}</p>}
+          </section>
+        )}
         <section aria-labelledby="ri" className="mt-8 max-w-2xl rounded-[var(--radius-lg)] border border-border bg-white p-5 shadow-[var(--shadow-sm)]">
           <h2 id="ri" className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Register your interest</h2>
           <div className="mt-4"><NewVanRegisterInterest model={`${soon.make} ${soon.model}`} path={newVansPath(make, model)} /></div>
