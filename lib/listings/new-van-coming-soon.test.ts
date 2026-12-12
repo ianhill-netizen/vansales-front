@@ -18,8 +18,12 @@ test("Tier 1 model pages carry the new-vans title pattern, and ID. Buzz Cargo cr
   assert.equal(newPageFor("volkswagen", "id-buzz-cargo")?.modelSlug, "id-buzz-cargo");
 });
 
-test("Maxus Deliver 9 carries the agreed keyword title and states no specs", () => {
+test("Maxus Deliver 9 carries the agreed keyword title", () => {
+  assert.equal(comingSoonFor("maxus", "deliver-9")?.title, "Maxus Deliver 9 for sale | New Vans | Vansales");
+});
+
+test("every spec line is sourced to a Maxus UK page", () => {
   const m = comingSoonFor("maxus", "deliver-9");
-  assert.equal(m?.title, "Maxus Deliver 9 for sale | New Vans | Vansales");
-  assert.ok(!/\d/.test(m!.blurb.replace("Deliver 9", "")), "no unsourced figures in the blurb");
+  assert.ok(m?.specs && m.specs.length > 0);
+  for (const sp of m!.specs!) assert.match(sp.sourceUrl, /^https:\/\/www\.saicmaxus\.co\.uk\//, sp.label);
 });
