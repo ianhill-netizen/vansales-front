@@ -22,6 +22,9 @@ export const COMING_SOON_MODELS: ComingSoonModel[] = [
     blurb: "The Peugeot Expert is a mid-size panel van, a common choice for trades and fleets." },
   { make: "Volkswagen", makeSlug: "volkswagen", model: "ID. Buzz Cargo", modelSlug: "id-buzz-cargo", title: "New Volkswagen ID. Buzz Cargo for sale | New Vans | Vansales", h1: "New Volkswagen ID. Buzz Cargo for sale",
     blurb: "The Volkswagen ID. Buzz Cargo is VW's all-electric panel van." },
+  // Only what is certain: no specs, prices or dates are stated until they are sourced from Maxus UK or Swiss Vans' own brief.
+  { make: "Maxus", makeSlug: "maxus", model: "Deliver 9", modelSlug: "deliver-9", title: "Maxus Deliver 9 for sale | New Vans | Vansales", h1: "Maxus Deliver 9 for sale",
+    blurb: "The Maxus Deliver 9 is a van from Maxus." },
 ];
 
 export const comingSoonFor = (makeSlug: string, modelSlug: string): ComingSoonModel | undefined => COMING_SOON_MODELS.find((m) => m.makeSlug === makeSlug && m.modelSlug === modelSlug);

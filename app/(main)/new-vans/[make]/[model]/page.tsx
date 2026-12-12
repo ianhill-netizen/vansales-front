@@ -46,6 +46,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
           <div className="mt-4"><NewVanRegisterInterest model={`${soon.make} ${soon.model}`} path={newVansPath(make, model)} /></div>
         </section>
         {usedPageFor(make, model) && <p className="mt-6 text-[length:var(--text-sm)] text-ink-600">Also see <Link href={usedPageFor(make, model)!} className="font-semibold text-brand-700 underline">used {soon.make} {soon.model} for sale</Link>.</p>}
+        {guideHubFor(make) && <p className="mt-6 text-[length:var(--text-sm)] text-ink-600">More about the brand: <Link href={guideHubFor(make)!.href} className="font-semibold text-brand-700 underline">{guideHubFor(make)!.label}</Link>.</p>}
         <p className="mt-6 text-[length:var(--text-sm)] text-ink-600">Looking for something available now? <Link href={newVansPath()} className="font-semibold text-brand-700 underline">Browse all new vans from Swiss Vans</Link>.</p>
       </Container>
     );
