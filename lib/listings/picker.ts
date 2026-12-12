@@ -1,6 +1,7 @@
 import { loadCatalogue } from "@/lib/seo/catalogue";
 import { resolveModelSlug } from "@/lib/models/image";
 import { slugify } from "@/lib/listings/slug";
+import { displayName } from "@/lib/listings/display-name";
 import { getMakeByName, getModelBySlug } from "@/lib/taxonomy/van-makes";
 
 /* =============================================================================
@@ -58,7 +59,7 @@ export async function getPickerData(): Promise<PickerData> {
     const modelSlug = r && r.makeSlug === makeSlug ? r.modelSlug : "";
     if (modelSlug) {
       const group = models.get(makeSlug) ?? new Map<string, PickerPill>();
-      const p = group.get(modelSlug) ?? { slug: modelSlug, name: getModelBySlug(makeSlug, modelSlug)?.name ?? modelSlug, count: 0 };
+      const p = group.get(modelSlug) ?? { slug: modelSlug, name: getModelBySlug(makeSlug, modelSlug)?.name ?? displayName(modelSlug), count: 0 };
       p.count++;
       group.set(modelSlug, p);
       models.set(makeSlug, group);
