@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   // Advert photos and dealer images are in one S3 bucket: next/image resizes them to what the screen needs and serves AVIF / WebP (components/photo.tsx).
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [70],
+    qualities: [70, 85],
     remotePatterns: [{ protocol: "https", hostname: "vansales-images-781856667851-eu-west-2.s3.eu-west-2.amazonaws.com" }],
   },
   // /new-vans is a live section again (app/(main)/new-vans): its old retire-time 301s (index -> /van-news, guides -> /vans/...) are gone. Redirects here are 301s via statusCode, not Next's 308.
