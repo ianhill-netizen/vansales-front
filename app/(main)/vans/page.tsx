@@ -205,8 +205,8 @@ export default async function VansPage({
             Used Vans for Sale
           </h1>
           <p className="mt-2 text-[length:var(--text-md)] text-ink-500">
-            <span className="font-display font-bold text-brand-600">{facets.total.toLocaleString()}</span>{" "}
-            {facets.total === 1 ? "van" : "vans"} available
+            <span className="font-display font-bold text-brand-600">{total.toLocaleString()}</span>{" "}
+            {total === 1 ? "van" : "vans"} available
           </p>
           <p className="mt-2 max-w-3xl text-[length:var(--text-sm)] text-ink-500">
             Browse used vans for sale across the UK from dealers and private sellers. Filter by make, body type, payload, ULEZ and mileage to find the right van. New here? Start with <Link href="/" className="font-semibold text-brand-700 hover:underline">van sales</Link> on our homepage.
