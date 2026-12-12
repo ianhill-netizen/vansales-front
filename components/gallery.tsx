@@ -111,7 +111,7 @@ export function Gallery({ listing }: { listing: Listing }) {
         <div ref={rail} onScroll={onScroll} className="flex aspect-[16/10] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-testid="gallery-rail" aria-label="Vehicle photos" role="region">
           {shots.map((shot, i) => (
             <button key={i} type="button" onClick={() => setZoom(true)} aria-label={`Open photo ${i + 1} of ${n} full screen`} className="relative block size-full shrink-0 basis-full snap-center cursor-zoom-in">
-              <Photo src={shot.url} alt={shot.alt} sizes="(min-width: 1024px) 62vw, 100vw" first={i === 0} className="object-cover" draggable={false} />
+              <Photo src={shot.url} alt={shot.alt} sizes="(min-width: 1024px) 62vw, 100vw" first={i === 0} quality={85} className="object-cover" draggable={false} />
             </button>
           ))}
         </div>
