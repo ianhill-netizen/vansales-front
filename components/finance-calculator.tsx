@@ -3,6 +3,7 @@
 import { FinanceDisclosureText } from "@/components/finance/finance-disclosure-text";
 import { useId, useState } from "react";
 import { IconChevron } from "./icons";
+import { UnlockForm, useStoredUnlock } from "@/components/finance/lead-unlock";
 import { DEPOSIT_MAX_PCT, DEPOSIT_MIN_PCT, DEPOSIT_STEP_PCT, FINANCE_APR_PCT, FINANCE_DEFAULT_TERM, FINANCE_TERMS, financeQuote, financeQuoteVat, type WarrantyAddon } from "@/lib/hp-example";
 
 const gbp = (n: number) => `£${n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -12,7 +13,9 @@ export interface FinanceConfig { apr: number; terms: number[]; default_term: num
 
 /** The HP "Finance calculator" under the dealer card: collapsible (open by default), representative APR and terms from the listing API (Swiss Vans' 11.4%, 12-60 months, default 60; admin Settings > Prices), UK CCA compound method (lib/hp-example.ts).
  *  VAT-qualifying vans (`price` ex VAT): the VAT is a locked upfront deposit plus an optional extra deposit; other vans keep the % slider. An illustration, not an offer. */
-export function FinanceCalculator({ price, applyHref, warranties = [], finance, vatQualifying = false, embedded = false }: { embedded?: boolean; price: number; applyHref: string; warranties?: WarrantyAddon[]; finance?: FinanceConfig | null; vatQualifying?: boolean }) {
+const UNLOCK_KEY = "vs:hp-payment-unlocked";
+
+export function FinanceCalculator({ price, applyHref, warranties = [], finance, vatQualifying = false, embedded = false, gate }: { embedded?: boolean; /** Listing context: when given (and not embedded), the monthly figure and what derives from it stay blurred until the buyer sends the lead form. */ gate?: { listingId: string; title: string }; price: number; applyHref: string; warranties?: WarrantyAddon[]; finance?: FinanceConfig | null; vatQualifying?: boolean }) {
   const apr = finance?.apr ?? FINANCE_APR_PCT;
   const terms: readonly number[] = finance?.terms?.length ? finance.terms : FINANCE_TERMS;
   const [extraRaw, setExtraRaw] = useState("");
@@ -23,6 +26,9 @@ export function FinanceCalculator({ price, applyHref, warranties = [], finance, 
   const [wIdx, setWIdx] = useState(() => Math.max(0, warranties.reduce((best, w, i) => (w.months > (warranties[best]?.months ?? -1) ? i : best), 0)));
   const warranty = warranties[wIdx]?.price ?? 0;
   const id = useId();
+  const [unlockedNow, setUnlocked] = useState(false);
+  const storedUnlock = useStoredUnlock(UNLOCK_KEY);
+  const locked = !!gate && !embedded && !(unlockedNow || storedUnlock);
   const extra = Number(extraRaw.replace(/[^\d.]/g, "")) || 0;
   const q = vatQualifying ? financeQuoteVat(price, extra, term, warranty, apr) : financeQuote(price, pct, term, warranty, apr);
   const vat = vatQualifying ? (q as ReturnType<typeof financeQuoteVat>).vat : 0;
@@ -33,7 +39,7 @@ export function FinanceCalculator({ price, applyHref, warranties = [], finance, 
           <span className="flex min-w-0 flex-col">
             <span>Finance calculator</span>
             <span className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
-              <span className="font-display text-[length:var(--text-2xl)] font-extrabold text-ink-900" data-testid="fin-headline">{gbp0(q.monthly)}/mo</span>
+              <span className="font-display text-[length:var(--text-2xl)] font-extrabold text-ink-900" data-testid="fin-headline">{locked ? <span aria-hidden style={{ filter: "blur(5px)", userSelect: "none" }}>£888/mo</span> : `${gbp0(q.monthly)}/mo`}</span>
               <span className="text-[length:var(--text-xs)] font-normal text-ink-500">Representative example: {q.apr.toFixed(1)}% APR</span>
             </span>
           </span>
@@ -95,15 +101,28 @@ export function FinanceCalculator({ price, applyHref, warranties = [], finance, 
               {([
                 [vatQualifying ? "Deposit (VAT" + (q.deposit > vat ? " + extra)" : ")") : "Deposit", gbp(q.deposit)],
                 ...(warranties.length > 0 ? [["Warranty", warranty > 0 ? gbp(warranty) : "Included"] as const] : []),
-                ["Amount financed", gbp(q.credit)],
-                ["APR (representative)", `${q.apr.toFixed(1)}%`],
-                ["Total amount payable", gbp(q.totalPayable)],
-                ["Total charge for credit", gbp(q.charge)],
+                ...(locked ? [] : [
+                  ["Amount financed", gbp(q.credit)] as const,
+                  ["APR (representative)", `${q.apr.toFixed(1)}%`] as const,
+                  ["Total amount payable", gbp(q.totalPayable)] as const,
+                  ["Total charge for credit", gbp(q.charge)] as const,
+                ]),
               ] as const).map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-3"><dt className="text-ink-500">{k}</dt><dd className="font-medium text-ink-900">{v}</dd></div>
               ))}
             </dl>
-            <p className="mt-3 font-display text-[length:var(--text-2xl)] font-extrabold leading-tight text-ink-900" data-testid="fin-monthly">{term} × {gbp(q.monthly)}</p>
+            {locked && gate ? (
+              <div className="mt-3" data-testid="fin-locked">
+                {/* Dummy digits, not the real figure: blurred real digits would still be in the page. */}
+                <p className="font-display text-[length:var(--text-2xl)] font-extrabold leading-tight text-ink-900">{term} × <span aria-hidden style={{ filter: "blur(5px)", userSelect: "none" }}>£888.88</span></p>
+                <div className="mt-3 rounded-[var(--radius-lg)] bg-ink-900 p-4 text-white">
+                  <p className="text-[length:var(--text-xs)] opacity-80">Free · 20 seconds</p>
+                  <UnlockForm listingId={gate.listingId} title={gate.title} intro="HP finance payment quote requested for" summary={`HP quote: ${term} months, ${vatQualifying ? `£${extra} extra deposit plus VAT upfront` : `${pct}% deposit`}${warranty > 0 ? `, ${warranties[wIdx]?.name} warranty` : ""}.`} onDone={() => { try { localStorage.setItem(UNLOCK_KEY, "1"); } catch { /* ignore */ } setUnlocked(true); }} />
+                </div>
+              </div>
+            ) : (
+              <p className="mt-3 font-display text-[length:var(--text-2xl)] font-extrabold leading-tight text-ink-900" data-testid="fin-monthly">{term} × {gbp(q.monthly)}</p>
+            )}
           </div>
 
           <div className="space-y-1.5">

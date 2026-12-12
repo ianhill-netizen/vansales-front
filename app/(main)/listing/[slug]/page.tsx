@@ -310,7 +310,7 @@ export default async function ListingPage({
               <ListingActions links={actionLinks} sold={listing.status === "sold"} />
             )}
             {isVansalesAdvert && isSwissVans(listing) && listing.price != null && listing.price > 0 && (
-              <FinanceCalculator price={listing.price} applyHref={actionLinks.financeHref ?? "/hire-purchase-vans"} warranties={listing.warranty_addons ?? []} finance={listing.finance ?? null} vatQualifying={vatOnTop(listing.vat_status)} />
+              <FinanceCalculator gate={{ listingId: listing.source_id, title }} price={listing.price} applyHref={actionLinks.financeHref ?? "/hire-purchase-vans"} warranties={listing.warranty_addons ?? []} finance={listing.finance ?? null} vatQualifying={vatOnTop(listing.vat_status)} />
             )}
             {listing.new_van && nvSlug && isVansalesAdvert && <NewVanCalculator productSlug={nvSlug} listingId={listing.source_id} title={title} make={listing.make} />}
             {dealerFinanceLine(listing) && <p className="text-[length:var(--text-sm)] text-ink-600" data-testid="dealer-finance-line">{dealerFinanceLine(listing)}</p>}
