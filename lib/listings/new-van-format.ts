@@ -41,7 +41,7 @@ export function formatMonthly(v: number | null): string {
   return v == null ? "Ask for a quote" : `From £${Math.round(v).toLocaleString("en-GB")}/month`;
 }
 
-export const LEASE_DISCLOSURE = "Monthly lease price, excluding VAT, subject to status, a written quote and the lease terms. No cash price is advertised for new vans. Vans are supplied by Swiss Vans.";
+export const LEASE_DISCLOSURE = "Monthly finance lease price on a 48 month term, 10,000 miles a year and a £5,000 deposit, excluding VAT, subject to status, a written quote and the lease terms. No cash price is advertised for new vans. Vans are supplied by Swiss Vans.";
 
 export function availabilityLabel(l: { new_van?: { availability: string; stock_count: number } }): string {
   const n = l.new_van?.stock_count ?? 0;

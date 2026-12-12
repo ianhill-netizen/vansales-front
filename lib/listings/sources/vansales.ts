@@ -1,4 +1,5 @@
 import { canonicalNewVanMake } from "../new-van-format";
+import { fetchFinanceLeasePrices } from "../dealski-finance-lease";
 import type { VanDetails } from "@/lib/listings/vanDetails";
 import type { DealerContact, HpiCheckPublic, Listing, ListingImage } from "../types";
 import { titleCase } from "../format";
@@ -48,7 +49,7 @@ interface ApiCard {
   seller_type?: "dealer" | "private";
   /** Present on dealer adverts (and legacy dealer stock); has_call_booking is true only for dealer portal adverts. */
   dealer?: { name: string; slug: string; logo_url?: string | null; town?: string | null; has_whatsapp?: boolean; has_phone?: boolean; finance_url?: string | null; fca_frn?: string | null; has_call_booking?: boolean; google_rating?: number | null; google_review_count?: number | null } | null;
-  is_new?: boolean; new_van?: { availability: "in_stock" | "on_order"; stock_count: number | null; lease_monthly_price: number | null; source_url: string | null };
+  is_new?: boolean; new_van?: { availability: "in_stock" | "on_order"; stock_count: number | null; lease_monthly_price: number | null; hpi_derivative?: string | null; vehicle_value_ex_vat?: number | null; make?: string | null; source_url: string | null };
   ulez_compliant?: boolean | null; vehicle_condition?: "excellent" | "good" | "fair" | "project" | null; v5_present?: boolean | null; vat_status?: "vat_qualifying" | "ex_vat" | "inc_vat" | "no_vat" | null; features?: { slug: string; label: string }[]; hpi_checked?: boolean;
 }
 interface ApiDetail extends ApiCard {
@@ -155,7 +156,7 @@ function toListing(c: ApiCard | ApiDetail): Listing {
     finance: detail?.finance ?? null,
     hpi_checked_at: detail?.hpi_checked_at ?? null,
     ...(c.is_new === true && c.new_van
-      ? { new_van: { availability: c.new_van.availability === "in_stock" ? "in_stock" : "on_order", stock_count: Math.max(0, c.new_van.stock_count ?? 0), lease_monthly_price: c.new_van.lease_monthly_price && c.new_van.lease_monthly_price > 0 ? c.new_van.lease_monthly_price : null, source_url: c.new_van.source_url ?? null } }
+      ? { new_van: { availability: c.new_van.availability === "in_stock" ? "in_stock" : "on_order", stock_count: Math.max(0, c.new_van.stock_count ?? 0), lease_monthly_price: null /* priced from Dealski in fetchNewVanListings, never from the product snapshot */, source_url: c.new_van.source_url ?? null } }
       : {}),
     published_at: c.created_at,
     updated_at: c.created_at,
@@ -249,10 +250,14 @@ export async function fetchDealerPortalListingBySlug(slug: string): Promise<List
 /** Every active NEW van offer (Swiss Vans only; one per product, see vansales-backend SwissVansNewSync). A SEPARATE fetch from the used catalogue (loadAll never sees these). A failed page throws, as for the used feeds. */
 export async function fetchNewVanListings(): Promise<Listing[]> {
   const out: Listing[] = [];
+  const cards: ApiCard[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?condition=new&page=${page}`, ["vansales-new"]);
-    for (const c of body.data) if (c.is_new === true && isDealerAdvert(c)) out.push(toListing(c));
+    for (const c of body.data) if (c.is_new === true && isDealerAdvert(c)) { out.push(toListing(c)); cards.push(c); }
     if (page >= body.last_page) break;
   }
+  // Monthly prices: Dealski finance lease (48 months, 10,000 miles, GBP 5,000 deposit, ex VAT), one batch. No price = "Ask for a quote".
+  const prices = await fetchFinanceLeasePrices(cards.map((c) => ({ derivative: String(c.new_van?.hpi_derivative ?? ""), vehicleValueExVat: Number(c.new_van?.vehicle_value_ex_vat ?? 0), make: c.new_van?.make ?? c.make })));
+  out.forEach((l, i) => { if (l.new_van) l.new_van = { ...l.new_van, lease_monthly_price: prices[i] }; });
   return out;
 }
