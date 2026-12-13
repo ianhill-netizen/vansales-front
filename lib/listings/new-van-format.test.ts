@@ -8,11 +8,12 @@ const van = (make: string, model: string, monthly: number | null, availability: 
 
 const vans = [van("Ford", "Transit Custom", 449, "in_stock", 3), van("Ford", "Transit Custom", 399.5, "on_order", 0), van("Ford", "Ranger", 520, "in_stock", 1), van("Volkswagen", "Transporter", null, "on_order", 0)];
 
-test("monthly price is whole pounds, labelled From, and never invented", () => {
-  assert.equal(formatMonthly(449), "From £449/month");
-  assert.equal(formatMonthly(399.5), "From £400/month");
-  assert.equal(formatMonthly(1234), "From £1,234/month");
-  assert.equal(formatMonthly(null), "Ask for a quote");
+test("monthly price keeps the pence Dealski states, is labelled From, and is never invented", () => {
+  assert.equal(formatMonthly(449), "From £449.00/month");
+  assert.equal(formatMonthly(399.5), "From £399.50/month");
+  assert.equal(formatMonthly(436.52), "From £436.52/month");
+  assert.equal(formatMonthly(1234), "From £1,234.00/month");
+  assert.equal(formatMonthly(null), "Call for price");
 });
 
 test("availability label: in stock (with count) or on order", () => {

@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!listing) return { title: "Van not found" };
   const title = `${listingTitle(listing)}${listing.year > 0 ? ` (${listing.year})` : ""}`;
   const description = listing.new_van
-    ? `New ${listingTitle(listing)} from Swiss Vans: ${formatMonthly(listing.new_van.lease_monthly_price).toLowerCase()} ex VAT, ${listing.new_van.availability === "in_stock" ? `${listing.new_van.stock_count} in stock` : "available to order"}. ${listing.van_spec.body_style} on ${SITE.name}.`
+    ? `New ${listingTitle(listing)} from Swiss Vans: ${listing.new_van.lease_monthly_price != null ? `${formatMonthly(listing.new_van.lease_monthly_price).toLowerCase()} ex VAT` : "call for price"}, ${listing.new_van.availability === "in_stock" ? `${listing.new_van.stock_count} in stock` : "available to order"}. ${listing.van_spec.body_style} on ${SITE.name}.`
     : `${title} for sale in ${listing.location.town} — ${formatPrice(listing.price)}. ${formatMileage(
     listing.mileage,
   )}, ${titleCase(listing.fuel)}, ${titleCase(listing.transmission)}. ${listing.van_spec.body_style} on ${SITE.name}.`;

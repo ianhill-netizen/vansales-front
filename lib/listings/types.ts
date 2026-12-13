@@ -10,11 +10,14 @@ export type SellerType = "dealer" | "private";
 export type ListingStatus = "active" | "reserved" | "sold" | "removed";
 export type Condition = "used" | "new";
 
-/** One new-van offer (a model/spec, not a single van): how many are available, whether in stock or on order, the monthly lease price (the only price published) and the matching swissvans.com page. */
+/** One new-van offer (a model/spec, not a single van): how many are available, whether in stock or on order, the monthly price (the only price published) and the matching swissvans.com page. */
 export interface NewVanOffer {
   availability: "in_stock" | "on_order";
   stock_count: number;
+  /** £ per month ex VAT from Dealski's best_basis (lib/listings/dealski-best-price.ts); null = "Call for price". The old swissvans.com V1 monthly is never used. */
   lease_monthly_price: number | null;
+  /** The basis that price is on ("48 months · 5,000 miles · 12 upfront · factory order"); null with no price. */
+  basis_detail: string | null;
   source_url: string | null;
 }
 /** inc_vat = price includes VAT; ex_vat = "+ VAT"; no_vat; unknown = the record does not say (shown with NO qualifier). */

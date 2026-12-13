@@ -23,7 +23,8 @@ export function NewVanOfferCard({ row, href, priority = false }: { row: OfferRow
           <Link href={href} className="after:absolute after:inset-0">{row.title}</Link>
         </h3>
         <p className="font-sans text-[length:var(--text-xl)] font-bold tabular-nums text-ink-900">{formatMonthly(row.monthly)}</p>
-        <p className="text-[length:var(--text-xs)] text-ink-500">ex VAT · {inStock ? `${row.stock} available now` : "available to order"}</p>
+        <p className="text-[length:var(--text-xs)] text-ink-500">{row.monthly != null && "ex VAT · "}{inStock ? `${row.stock} available now` : "available to order"}</p>
+        {row.monthly != null && row.basis && <p className="text-[length:var(--text-xs)] text-ink-500" data-testid="new-van-basis">{row.basis}</p>}
       </div>
     </article>
   );

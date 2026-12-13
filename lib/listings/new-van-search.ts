@@ -12,12 +12,12 @@ export type NewVanSort = "price-asc" | "price-desc" | "stock";
 export type Delivery = "" | "in_stock" | "on_order";
 
 /** The slim, serialisable shape the client search works on (a Listing is far too big to ship for ~340 offers). */
-export interface OfferRow { id: string; slug: string; title: string; make: string; model: string; body: string; monthly: number | null; availability: "in_stock" | "on_order"; stock: number; image: string; alt: string }
+export interface OfferRow { id: string; slug: string; title: string; make: string; model: string; body: string; monthly: number | null; basis: string | null; availability: "in_stock" | "on_order"; stock: number; image: string; alt: string }
 
 export function toOfferRow(l: Listing): OfferRow {
   return {
     id: l.id, slug: l.slug, title: [l.make, l.model, l.derivative].filter(Boolean).join(" ").trim(), make: l.make, model: l.model, body: l.van_spec.body_style || "",
-    monthly: l.new_van?.lease_monthly_price ?? null, availability: l.new_van?.availability ?? "on_order", stock: l.new_van?.stock_count ?? 0,
+    monthly: l.new_van?.lease_monthly_price ?? null, basis: l.new_van?.basis_detail ?? null, availability: l.new_van?.availability ?? "on_order", stock: l.new_van?.stock_count ?? 0,
     image: l.images[0]?.url ?? "", alt: l.images[0]?.alt ?? `${l.make} ${l.model}`,
   };
 }
