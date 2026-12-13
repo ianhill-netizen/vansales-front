@@ -293,9 +293,10 @@ export function Price({
   // A new van has no cash price: "From £X/month" (the monthly lease price, ex VAT).
   if (listing.new_van) {
     return (
-      <div className={`flex items-baseline gap-2 ${className}`}>
+      <div className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 ${className}`}>
         <span className={`font-sans font-bold leading-none tabular-nums text-ink-900 ${text}`}>{formatMonthly(listing.new_van.lease_monthly_price)}</span>
         {listing.new_van.lease_monthly_price != null && <span className="text-[length:var(--text-xs)] font-medium text-ink-500">ex VAT</span>}
+        {listing.new_van.lease_monthly_price != null && listing.new_van.basis_detail && <span className="basis-full text-[length:var(--text-xs)] font-medium text-ink-500" data-testid="new-van-basis">{listing.new_van.basis_detail}</span>}
       </div>
     );
   }

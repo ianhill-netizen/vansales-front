@@ -5,6 +5,7 @@ import { titleCase } from "../format";
 import { priceFieldsFor } from "../vat";
 import { withoutPlaceholderImages } from "../photo";
 import { apiHeaders } from "@/lib/api-headers";
+import { fetchBestPrices, productSlug } from "../dealski-best-price";
 
 /* =============================================================================
    PRIVATE SELLERS' ADVERTS — vansales-backend public feed
@@ -48,7 +49,7 @@ interface ApiCard {
   seller_type?: "dealer" | "private";
   /** Present on dealer adverts (and legacy dealer stock); has_call_booking is true only for dealer portal adverts. */
   dealer?: { name: string; slug: string; logo_url?: string | null; town?: string | null; has_whatsapp?: boolean; has_phone?: boolean; finance_url?: string | null; fca_frn?: string | null; has_call_booking?: boolean; google_rating?: number | null; google_review_count?: number | null } | null;
-  is_new?: boolean; new_van?: { availability: "in_stock" | "on_order"; stock_count: number | null; lease_monthly_price: number | null; source_url: string | null };
+  is_new?: boolean; new_van?: { availability: "in_stock" | "on_order"; stock_count: number | null; lease_monthly_price: number | null; source_url: string | null };   // lease_monthly_price is the old V1 monthly: read but never shown
   ulez_compliant?: boolean | null; vehicle_condition?: "excellent" | "good" | "fair" | "project" | null; v5_present?: boolean | null; vat_status?: "vat_qualifying" | "ex_vat" | "inc_vat" | "no_vat" | null; features?: { slug: string; label: string }[]; hpi_checked?: boolean;
 }
 interface ApiDetail extends ApiCard {
@@ -154,8 +155,9 @@ function toListing(c: ApiCard | ApiDetail): Listing {
     warranty_addons: detail?.warranty_addons ?? [],
     finance: detail?.finance ?? null,
     hpi_checked_at: detail?.hpi_checked_at ?? null,
+    // A new van's price is NEVER the API's lease_monthly_price (the old swissvans.com V1 monthly): it is set from Dealski's best_basis by withBestBasis(); until then it is "Call for price".
     ...(c.is_new === true && c.new_van
-      ? { new_van: { availability: c.new_van.availability === "in_stock" ? "in_stock" : "on_order", stock_count: Math.max(0, c.new_van.stock_count ?? 0), lease_monthly_price: c.new_van.lease_monthly_price && c.new_van.lease_monthly_price > 0 ? c.new_van.lease_monthly_price : null, source_url: c.new_van.source_url ?? null } }
+      ? { new_van: { availability: c.new_van.availability === "in_stock" ? "in_stock" : "on_order", stock_count: Math.max(0, c.new_van.stock_count ?? 0), lease_monthly_price: null, basis_detail: null, source_url: c.new_van.source_url ?? null } }
       : {}),
     published_at: c.created_at,
     updated_at: c.created_at,
@@ -243,7 +245,22 @@ export async function fetchDealerPortalListingBySlug(slug: string): Promise<List
   const backendSlug = slug.slice(DEALER_SLUG_PREFIX.length);
   if (!/^[a-z0-9-]{1,200}$/.test(backendSlug)) return null;
   const body = await getJson<{ data: ApiDetail }>(`/api/public/listings/${backendSlug}`, ["vansales-dealer"]);
-  return body && isDealerAdvert(body.data) ? toListing(body.data) : null;
+  if (!body || !isDealerAdvert(body.data)) return null;
+  const listing = toListing(body.data);
+  return listing.new_van ? (await withBestBasis([listing]))[0] : listing;   // a failed price read throws: the page then fails and ISR keeps its last good copy
+}
+
+/** Sets each new van's monthly price and basis from Dealski's best_basis (one batched read per 40 products). "Call for price" (null) where Dealski has no exact match. THROWS if the read fails. */
+export async function withBestBasis(listings: Listing[]): Promise<Listing[]> {
+  const slugs = listings.map((l) => productSlug(l.new_van?.source_url)).filter((s): s is string => s !== null);
+  if (slugs.length === 0) return listings;
+  const prices = await fetchBestPrices(slugs);
+  return listings.map((l) => {
+    if (!l.new_van) return l;
+    const slug = productSlug(l.new_van.source_url);
+    const p = slug ? prices.get(slug) ?? null : null;
+    return { ...l, new_van: { ...l.new_van, lease_monthly_price: p ? p.monthly : null, basis_detail: p ? p.basisDetail : null } };
+  });
 }
 
 /** Every active NEW van offer (Swiss Vans only; one per product, see vansales-backend SwissVansNewSync). A SEPARATE fetch from the used catalogue (loadAll never sees these). A failed page throws, as for the used feeds. */
@@ -254,5 +271,5 @@ export async function fetchNewVanListings(): Promise<Listing[]> {
     for (const c of body.data) if (c.is_new === true && isDealerAdvert(c)) out.push(toListing(c));
     if (page >= body.last_page) break;
   }
-  return out;
+  return withBestBasis(out);
 }

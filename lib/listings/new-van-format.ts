@@ -36,12 +36,12 @@ export function groupModels(vans: Listing[], makeSlug: string): NewVanModelGroup
 export const newVansPath = (makeSlug?: string, modelSlug?: string) => `/new-vans${makeSlug ? `/${makeSlug}${modelSlug ? `/${modelSlug}` : ""}` : ""}`;
 
 
-/** "From £449/month" (whole pounds, no VAT claim: the lease price is what swissvans.com advertises). */
+/** "From £436.52/month": the exact figure Dealski states (pence kept, so it is the same number swissvans.com and contracthire.tv show), or "Call for price" when Dealski has no exact price. Never a rounded or invented figure. */
 export function formatMonthly(v: number | null): string {
-  return v == null ? "Ask for a quote" : `From £${Math.round(v).toLocaleString("en-GB")}/month`;
+  return v == null ? "Call for price" : `From £${v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/month`;
 }
 
-export const LEASE_DISCLOSURE = "Monthly lease price, excluding VAT, subject to status, a written quote and the lease terms. No cash price is advertised for new vans. Vans are supplied by Swiss Vans.";
+export const LEASE_DISCLOSURE = "Monthly contract hire price, excluding VAT, on the term, mileage and initial rental stated for each van, subject to status, a written quote and the agreement terms. Call for price where none is shown. No cash price is advertised for new vans. Vans are supplied by Swiss Vans.";
 
 export function availabilityLabel(l: { new_van?: { availability: string; stock_count: number } }): string {
   const n = l.new_van?.stock_count ?? 0;
