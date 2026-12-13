@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const vans = await getNewVans();
   const f = parseNewVanFilters(await searchParams);
   const { title } = newVanTitles.hub();
-  const description = "New van sales from Swiss Vans: new Ford, Volkswagen, Peugeot and more, in stock and on order. Search by make, model, body type and price, with the monthly lease price and how many are available. Ex VAT.";
+  const description = "New van sales from Swiss Vans: new Ford, Volkswagen, Peugeot and more, in stock and on order. Search by make, model, body type and price, with the monthly price and how many are available. Ex VAT.";
   // A filtered, sorted or later page is a search result, not a landing page: noindex,follow, canonical to the hub. The unfiltered hub is indexed unless there is nothing to list.
   const searchy = hasNarrowing(f) || f.sort !== "price-asc" || f.page > 1;
   return {
@@ -38,7 +38,7 @@ export default async function NewVansHubPage({ searchParams }: { searchParams: S
       <PageHead
         eyebrow="New van sales"
         h1={newVanTitles.hub().h1}
-        intro={`${vans.length} new van offers, ${units.toLocaleString("en-GB")} vans available across ${makes.length} makes, in stock and on order. Prices are the monthly lease price, ex VAT.`}
+        intro={`${vans.length} new van offers, ${units.toLocaleString("en-GB")} vans available across ${makes.length} makes, in stock and on order. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
         crumbs={[{ href: "/", label: "Home" }, { label: "New vans" }]}
       />
       {makes.length === 0 ? <Empty what="new vans" /> : (

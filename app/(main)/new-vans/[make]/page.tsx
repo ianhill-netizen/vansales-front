@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   const name = vans[0].make;
   if (guideHubFor(make)) return { title: { absolute: newVanTitles.make(name).title }, robots: { index: false, follow: true }, alternates: { canonical: absUrl(newVansPath(make)) } };   // the brand hub carries this make's rankings
   const { title } = newVanTitles.make(name);
-  const description = `New ${name} vans from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order, with the monthly lease price. Ex VAT.`;
+  const description = `New ${name} vans from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order, with the monthly price. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make)) }, openGraph: { title, description, url: absUrl(newVansPath(make)), type: "website" } };
 }
 
@@ -36,7 +36,7 @@ export default async function NewVansMakePage({ params }: { params: Promise<{ ma
       <PageHead
         eyebrow={`New ${name} vans`}
         h1={newVanTitles.make(name).h1}
-        intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans across ${models.length} ${models.length === 1 ? "model" : "models"}. Prices are the monthly lease price, ex VAT.`}
+        intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans across ${models.length} ${models.length === 1 ? "model" : "models"}. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { label: name }]}
       />
       {guideHubFor(make) && <p className="mt-4 text-[length:var(--text-sm)] text-ink-600">Read the <Link href={guideHubFor(make)!.href} className="font-semibold text-brand-700 underline">{guideHubFor(make)!.label}</Link>.</p>}
