@@ -79,7 +79,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
       <PageHead
         eyebrow={`New ${name} for sale`}
         h1={soon?.h1 ?? newVanTitles.model(vans[0].make, vans[0].model).h1}
-        intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${units.toLocaleString("en-GB")} vans available, in stock and on order. Prices are the monthly lease price, ex VAT.`}
+        intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${units.toLocaleString("en-GB")} vans available, in stock and on order. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]}
       />
       <OfferGrid vans={vans} />

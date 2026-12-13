@@ -292,9 +292,11 @@ export function Price({
         : "text-[length:var(--text-2xl)]";
   // A new van has no cash price: "From £X/month" (the monthly lease price, ex VAT).
   if (listing.new_van) {
+    // "From £620.26/month" is long (pence are kept): one size down from a cash price so it never clips in the narrow detail column.
+    const nvText = size === "lg" ? "text-[length:var(--text-xl)]" : size === "sm" ? "text-[length:var(--text-md)]" : "text-[length:var(--text-lg)]";
     return (
       <div className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 ${className}`}>
-        <span className={`font-sans font-bold leading-none tabular-nums text-ink-900 ${text}`}>{formatMonthly(listing.new_van.lease_monthly_price)}</span>
+        <span className={`font-sans font-bold leading-none tabular-nums text-ink-900 ${nvText}`}>{formatMonthly(listing.new_van.lease_monthly_price)}</span>
         {listing.new_van.lease_monthly_price != null && <span className="text-[length:var(--text-xs)] font-medium text-ink-500">ex VAT</span>}
         {listing.new_van.lease_monthly_price != null && listing.new_van.basis_detail && <span className="basis-full text-[length:var(--text-xs)] font-medium text-ink-500" data-testid="new-van-basis">{listing.new_van.basis_detail}</span>}
       </div>

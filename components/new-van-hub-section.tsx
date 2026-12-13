@@ -11,7 +11,7 @@ export async function NewVanHubSection({ makeSlug, make }: { makeSlug: string; m
     <section aria-labelledby="new-vans-heading" className="border-t border-border">
       <Container className="py-10">
         <h2 id="new-vans-heading" className="font-display text-[length:var(--text-2xl)] font-extrabold text-ink-900">New {make} vans from Swiss Vans</h2>
-        <p className="mt-2 max-w-2xl text-[length:var(--text-md)] text-ink-600">Swiss Vans supplies new {make} vans on lease. Prices are the monthly lease price, ex VAT.</p>
+        <p className="mt-2 max-w-2xl text-[length:var(--text-md)] text-ink-600">Swiss Vans supplies new {make} vans on lease. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {models.map((m) => (
             <li key={m.slug}>
