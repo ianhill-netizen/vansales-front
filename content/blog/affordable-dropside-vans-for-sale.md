@@ -19,7 +19,7 @@ New dropside vans, such as the Ford Transit 350 L4 Dropside EcoBlue Leader and t
 
 ### New Dropside Van Pricing
 
-Pricing for new dropside vans varies based on specifications and models. For instance, the Ford Transit Dropside starts from £29,495 + VAT and Road Fund Licence, which includes free mainland UK delivery. This model also comes with a comprehensive 3-year manufacturer’s warranty and 1-year breakdown cover, ensuring additional value for the investment. See all tipper vans for sale
+Pricing for new dropside vans varies based on specifications and models. See all tipper vans for sale
 
 ### New Dropside Van Availability
 
@@ -47,7 +47,7 @@ Leasing a dropside van offers a versatile solution for businesses, combining the
 
 ### Lease Dropside Van Pricing
 
-The lease pricing for dropside vans varies depending on the model and specifications. For example, the Citroen Relay models are available starting from £365.00 Excl VAT per month, while the Ford Transit One-stop ranges from £369.00 to £583.25 Excl VAT per month. On the higher end, the Mercedes Sprinter and Iveco Daily models can be leased for £747.68 and £751.46 Excl VAT per month, respectively. These prices reflect the diversity in the levels of customization and capacity offered by each model.
+The lease pricing for dropside vans varies depending on the model and specifications.
 
 ### Lease Dropside Van Availability
 

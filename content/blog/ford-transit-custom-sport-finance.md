@@ -28,7 +28,7 @@ Leasing a Ford Transit Custom Sport offers distinct advantages, particularly for
 
 ### Manufacturer Incentives
 
-Manufacturer incentives can significantly reduce the purchase price of a vehicle. Some vans, including models like the Ford Transit Custom Sport, may be available at a discount of up to 35%, with additional grants available for low-emission and high-efficiency vehicles. For instance, eligible small vans can receive discounts up to £2,500, while larger vans can benefit from up to £5,000 off, provided they meet specific emissions and weight criteria. These incentives not only lower the initial cost but also promote environmentally friendly choices in vehicle selection. See new van deals
+Manufacturer incentives can significantly reduce the purchase price of a vehicle. Some vans, including models like the Ford Transit Custom Sport, may be available at a discount of up to 35%, with additional grants available for low-emission and high-efficiency vehicles. See new van deals
 
 By understanding these financing options—each with its specific benefits and considerations—prospective buyers can better navigate their choices and align them with their financial and operational goals. Whether opting for a loan with an ownership perspective or choosing leasing for cost efficiency and flexibility, each option offers unique advantages tailored to different needs and preferences.
 

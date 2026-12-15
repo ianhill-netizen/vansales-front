@@ -19,7 +19,7 @@ The Transit Custom is available in several configurations, catering to a variety
 
 ### Ford Transit Custom Pricing
 
-Starting from £32,495 or £289 per month excluding VAT, the Ford Transit Custom offers competitive pricing which varies depending on the chosen model and specifications. Businesses can benefit from fixed monthly payments, with options to tailor the initial rental payment, contract length, and annual mileage to suit specific financial and operational needs.
+Businesses can benefit from fixed monthly payments, with options to tailor the initial rental payment, contract length, and annual mileage to suit specific financial and operational needs.
 
 ### Ford Transit Custom Fuel Efficiency
 
@@ -111,7 +111,6 @@ In recognizing the significance of these van leasing deals, businesses are urged
 Yes, leasing a van for business purposes allows you to deduct 100% of the lease payments as a business expense. This is because you are renting the van rather than owning it, making it a deductible ongoing expense, provided you meet all the necessary criteria.
 
 **2\. How much does it cost to lease a van?**  
-You can find competitive van leasing deals typically ranging from £150 to £250 per month. This makes it a cost-effective way to drive a van that suits your needs without the high upfront cost of purchasing.
 
 **3\. Is leasing a van a sensible choice?**  
 Leasing a van can be a wise financial decision, particularly for businesses. It usually offers lower monthly payments compared to purchasing a van outright, which can help maintain better cash flow. Essentially, you pay for the van’s use in manageable instalments over time.

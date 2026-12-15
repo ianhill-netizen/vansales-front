@@ -99,4 +99,4 @@ The anticipated starting price for the 2025 Volkswagen ID. Buzz is around $50,00
 The ID. Buzz Cargo is equipped with a 77 kWh battery, enabling it to travel up to 256 miles before needing a recharge.
 
 **How much does it cost to charge the VW ID Buzz Cargo in the UK?**  
-Charging the Volkswagen ID. Buzz Cargo at home typically costs about £22.96 using average UK electricity rates. However, this cost can be reduced to as low as £6.15 by switching to an electric vehicle (EV)-friendly tariff. Additionally, using a smart charger with an EV-friendly tariff could save you up to £682.91 annually.
+Charging the Volkswagen ID.

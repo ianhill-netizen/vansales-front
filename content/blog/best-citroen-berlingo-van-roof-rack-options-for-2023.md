@@ -54,7 +54,7 @@ Installation is straightforward, with pre-assembled fittings provided for quick 
 
 ### Rhino KammBar Pricing
 
-The Rhino KammBar Roof Bars are priced competitively, with costs varying depending on the vendor. Prices typically range from £185.63 (excluding VAT) to £222.76 (including VAT), reflecting the quality and comprehensive features of this roofing system.
+The Rhino KammBar Roof Bars are priced competitively, with costs varying depending on the vendor.
 
 These roof bars are ideal for professionals needing to transport ladders, pipe tubes, or other long materials, offering a combination of strength, aerodynamics, and ease of use that sets them apart in the market.
 

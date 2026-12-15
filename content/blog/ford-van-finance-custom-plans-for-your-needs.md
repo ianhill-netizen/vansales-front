@@ -50,7 +50,7 @@ Applying for Ford Van Finance is streamlined to ensure that both individual and 
 
 ### Eligibility Criteria
 
-To qualify for Ford Van Finance, applicants must meet certain criteria, which include a minimum credit line of £75,000 for businesses seeking a Commercial Line of Credit. This is particularly suitable for Limited Companies and Partnerships with four or more partners. Individuals and businesses must ensure they have a good credit standing to facilitate approval.
+Individuals and businesses must ensure they have a good credit standing to facilitate approval.
 
 ### Required Documentation
 
@@ -68,7 +68,7 @@ By adhering to these steps, customers can efficiently navigate the application p
 
 ### Hidden Charges
 
-When engaging with Ford Van Finance, it is crucial to be aware of potential hidden charges that could impact the total cost. Charges such as processing fees, which are typically around £249 plus VAT, are often applied. Additionally, exceeding the agreed mileage limit can result in significant excess mileage charges, typically ranging from 3-24p per mile. To avoid these unexpected costs, customers should thoroughly review their contract details and discuss all possible fees upfront with their finance provider.
+When engaging with Ford Van Finance, it is crucial to be aware of potential hidden charges that could impact the total cost. Additionally, exceeding the agreed mileage limit can result in significant excess mileage charges, typically ranging from 3-24p per mile. To avoid these unexpected costs, customers should thoroughly review their contract details and discuss all possible fees upfront with their finance provider.
 
 ### Credit Score Impact
 

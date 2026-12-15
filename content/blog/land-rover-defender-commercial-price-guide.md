@@ -61,9 +61,7 @@ The Land Rover Defender Commercial offers a range of pricing options to suit var
 
 ### 90 Hard Top Pricing
 
-The entry-level Defender 90 Hard Top starts at £35,820 on-the-road, excluding VAT. This base price provides businesses with a robust and capable commercial vehicle that combines the iconic Defender design with practical utility. However, it’s important to note that the final cost can increase significantly depending on the chosen options and specifications.
-
-For instance, a well-equipped Defender 90 Commercial with additional features and options can reach around £50,000 to £55,000. This price range includes various enhancements such as upgraded alloy wheels, heated seats, privacy glass, and advanced technology packages.
+However, it’s important to note that the final cost can increase significantly depending on the chosen options and specifications.
 
 !Land Rover Defender Commercial Price Guide
 
@@ -71,9 +69,7 @@ Land Rover Defender Commercial Price Guide
 
 ### 110 Hard Top Pricing
 
-The long-wheelbase Defender 110 Hard Top commands a higher starting price, beginning at £43,012 on-the-road, excluding VAT. This larger model offers increased cargo capacity and versatility, making it suitable for businesses with more demanding transportation needs.
-
-Similar to the 90 Hard Top, the price of the 110 Hard Top can escalate considerably with added features and higher trim levels. A fully-loaded Defender 110 Commercial can exceed £50,000, depending on the chosen specifications and optional extras.
+Similar to the 90 Hard Top, the price of the 110 Hard Top can escalate considerably with added features and higher trim levels.
 
 ### Factors AffectingLand Rover Defender Commercial Price
 
@@ -185,7 +181,6 @@ To sum up, the Defender Commercial’s blend of ruggedness, practicality, and mo
 ## FAQs Land Rover Defender Commercial Price Guide
 
 **1\. What is the starting price for a commercial Land Rover Defender?**  
-The base model of the Defender 90 Hard Top is priced from £65,820, which includes on-the-road costs but excludes VAT. For the Defender 110 Hard Top, prices start at £83,012 under the same conditions.
 
 **2\. Does the Land Rover Defender qualify as a commercial vehicle?**  
 Since 2011, all classic Defender models have been categorized as “Commercial” vehicles. This classification means they are subject to commercial road tax with the DVLA. Generally, only the hard top and pickup versions of the Defender are recognized as commercial vehicles.

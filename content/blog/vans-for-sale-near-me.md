@@ -21,9 +21,9 @@ When searching for vans for sale near me, buyers encounter a diverse range of op
 
 ### Small Vans
 
-Small vans are ideal for urban environments and businesses with limited cargo requirements. These compact vehicles offer excellent manoeuvrability and fuel efficiency. The Ford Transit Courier, starting from £13,270, is the smallest Transit model, perfect for city users who need an affordable van that’s easy to park. Another option is the Fiat Fiorino Cargo, priced from £14,715, which is available with two or five seats.
+Small vans are ideal for urban environments and businesses with limited cargo requirements. These compact vehicles offer excellent manoeuvrability and fuel efficiency.
 
-For those seeking a more premium badge on a tight budget, the Mercedes-Benz Citan, starting at £16,950, could be the answer. It shares many components with the Renault Kangoo, offering a touch of luxury in the small van segment. See all Crew Cab Lease Deals
+See all Crew Cab Lease Deals
 
 ### Medium Vans
 
@@ -37,7 +37,7 @@ Large vans provide maximum cargo space and payload capacity, making them suitabl
 
 ### Electric Vans Vans for Sale Near Me Today
 
-As environmental concerns grow and technology advances, electric vans have become an increasingly popular option. These vans run on electricity supplied from home or dedicated charging points, making them incredibly cheap to run. On average, a full charge on a medium-sized electric van takes 2-4 hours, costing around £7, which is up to 80% less than running costs for diesel vans.
+As environmental concerns grow and technology advances, electric vans have become an increasingly popular option. These vans run on electricity supplied from home or dedicated charging points, making them incredibly cheap to run.
 
 The Nissan E-NV200 is a common sight on UK roads, covering up to 187 miles on a full charge and rapidly charging in around 40 minutes. It offers up to 2.8m of load length and can carry up to 705kg of payload. Another great option is the Renault Kangoo ZE, which covers up to 190 miles on a full charge and takes about 6 hours to fully charge. Its connected services allow users to check remaining miles, locate the nearest charging point, and determine the best time to charge for the best price, all from a smartphone app.
 

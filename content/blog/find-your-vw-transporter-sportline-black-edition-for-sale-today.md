@@ -79,7 +79,7 @@ The Sportline Black Edition distinguishes itself with several exclusive features
 
 ### Price Comparison
 
-Pricing reflects the premium features and exclusivity of the Sportline Black Edition. The standard T6.1 Sportline starts at £42,940, while the Black Edition commands a starting price of £45,140 for the panel van variant. Kombi models begin at £46,450 for the standard and escalate to £49,450 for the Black Edition. Notably, the Sportline is available in both short-wheelbase (SWB) and long-wheelbase (LWB) configurations, but the Black Edition is offered only in SWB. These prices exclude VAT and on-the-road (OTR) costs, emphasizing the premium nature of the Black Edition.
+Pricing reflects the premium features and exclusivity of the Sportline Black Edition. Notably, the Sportline is available in both short-wheelbase (SWB) and long-wheelbase (LWB) configurations, but the Black Edition is offered only in SWB. These prices exclude VAT and on-the-road (OTR) costs, emphasizing the premium nature of the Black Edition.
 
 ### Added Benefits
 
@@ -135,7 +135,6 @@ In the broader scope of commercial vehicles, the VW Transporter Sportline Black 
 The VW Sportline package features premium amenities such as satellite navigation, DAB radio, quilted leather seats, 18-inch alloy wheels, and a rear roof spoiler, representing the most luxurious version of the Transporter.
 
 **What is the price range of the VW T6.1 Sportline?**  
-The VW T6.1 Sportline starts at £42,940 for the standard version and £45,140 for the Black Edition. The Kombi variants are priced at £46,450 and £49,450 respectively.
 
 **How does the Sportline model differ from the Highline model?**  
 The Highline model includes features like adaptive speed limiter cruise control, automatic headlights and wipers, a heated windscreen, and parking sensors on both the front and rear. In contrast, the Sportline model is exclusively equipped with a 204hp BiTDi engine and DSG (automatic) transmission.

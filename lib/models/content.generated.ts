@@ -41,7 +41,6 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "transporter-kombi",
     "title": "Volkswagen Transporter Kombi",
     "intro": [
-      "The pricing spans from £299 monthly for the e-Transporter Panel Van to £478.46 (VAT included) for T30 SWB diesel models. Your VW Transporter Kombi lease agreement needs an original rental payment that ranges between £1,000 and £2,691 based on your contract terms.",
       "The VW Transporter Kombi lease becomes even more appealing with its 37% residual value after three years. This strong value retention shapes your long-term lease deals and helps you save money. The vehicle offers impressive utility with payload capacities up to 1304kg, which makes it a smart business investment.",
       "This piece will show you the exact payments, savings, and unexpected costs you might face after six months with your leased Transporter. We’ve studied countless contracts to give you the real picture of VW Transporter lease deals in 2025.",
       "The new seventh-generation VW Transporter Kombi brings a complete range of specifications that affect your lease costs. VW partnered with Ford Transit Custom to develop this crew van that lives up to Volkswagen’s reputation of mixing practicality with performance."
@@ -60,8 +59,8 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "intro": [
       "The versatile van delivers great value with its 711kg payload capacity and fuel economy reaching 61.4 mpg. Our extensive research into VW Caddy lease deals shows why leasing could be a smarter financial choice for your business or family in 2025. Let us compare the costs, walk through your options, and help you decide if a lease fits your needs better.",
       "The numbers tell a compelling story about why leasing a VW Caddy makes financial sense. Business Contract Hire lets you get these commercial vehicles without putting down a huge amount of money upfront.",
-      "Business Contract Hire costs nowhere near as much to start with compared to buying outright. The Caddy Cargo Commerce needs just £1,854 as your original rental, instead of the full £25,415 on-the-road price (excluding VAT). Your monthly payments stay fixed – usually around £309 for a 3-year, 10,000-mile annual agreement. This makes your budget planning and financial forecasting much easier.",
-      "The lease deals often come with great manufacturer discounts and fixed-price servicing plans. To cite an instance, you can add two services for just £199 (excluding VAT), making your agreement more economical."
+      "Business Contract Hire costs nowhere near as much to start with compared to buying outright.",
+      "The lease deals often come with great manufacturer discounts and fixed-price servicing plans."
     ],
     "hero": "/media/models/volkswagen-caddy.webp",
     "heroAlt": "VW Caddy For Sale",
@@ -77,7 +76,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "intro": [
       "The standard VW Crafter Lease gives you a massive 4,300mm load length with 14.4 cubic meters of space while still carrying up to 1,200kg depending on your engine choice. Your business needs even more room? The LWB Maxi version with super high roof delivers an enormous 18.4 cubic meters of capacity.",
       "What makes this van special is how it balances size with efficiency. The Crafter achieves combined fuel consumption as low as 34mpg with CO2 outputs from just 217g/km. These numbers matter when you’re running a business and watching every penny on fuel costs.",
-      "VW offers 8 different Crafter models to choose from. Monthly lease payments start at £359.96 for the Crafter Cr35 Lwb Fwd and go up to £436.35 for the Crafter Cr35 Lwb 4Motion. The mid-range Commerce Plus high roof panel van starts at £44,500 with monthly rentals of £559.",
+      "VW offers 8 different Crafter models to choose from.",
       "The Crafter’s versatility shows in the details. You can fit four to six Euro pallets depending on the wheelbase you choose. Euro 6 compliant 2.0L diesel engines power every model, giving you the clean emissions standards that matter for city access."
     ],
     "hero": "/media/models/volkswagen-crafter.webp",
@@ -92,10 +91,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "amarok",
     "title": "Volkswagen Amarok",
     "intro": [
-      "I tested models of all trim levels – Life, Style, PanAmericana, and Aventura. The truck’s 5-star NCAP safety rating and 90% child occupant protection score really stood out. Monthly lease payments start at £232.58, but I managed to get an even better deal.",
-      "Let me show you how I saved £4,500 on my Amarok lease using some hidden tactics and perfect timing. These tips could help you save money whether you want the 170hp diesel engine or the beefier 240 PS version.",
-      "The hunt for the perfect VW Amarok lease deal needed patience, but it paid off big time. After looking through countless offers, I found that there was a hidden deal that saved me £4,500 – here’s the full story of how it happened.",
-      "The first VW Amarok lease quotes I received lined up with what everyone else was paying in the market. Most dealers offered the Amarok Life at £399 per month on a 48-month contract hire agreement with 10,000 miles each year and an original rental of £3,591. Other quotes ranged from £365.83 excluding VAT monthly to £386.43 per month for business leases."
+      "I tested models of all trim levels – Life, Style, PanAmericana, and Aventura. The truck’s 5-star NCAP safety rating and 90% child occupant protection score really stood out."
     ],
     "hero": "/media/models/volkswagen-amarok.webp",
     "heroAlt": "VW Amarok For Sale",
@@ -129,7 +125,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
       "Looking at a Ford Transit lease price requires understanding costs beyond the advertised monthly payments. The real cost breakdown shows why the advertised price rarely matches your final payment.",
       "Ford Transit lease offers showcase attractive monthly payments that represent only a portion of your total financial commitment. These monthly figures show the vehicle’s depreciation over your lease term plus interest.",
       "The original Ford Transit lease price calculation takes the difference between the vehicle’s current value and its expected lease-end value (residual value). This amount gets divided by your contract months. The final amount includes interest charges (or “lease factors”).",
-      "The total lease cost includes many more elements like original rental payments (usually 3-12 months upfront), servicing packages, and various fees. A Transit advertised at £223 monthly could cost you over £15,000 through a typical 48-month contract."
+      "The total lease cost includes many more elements like original rental payments (usually 3-12 months upfront), servicing packages, and various fees."
     ],
     "hero": "/media/models/ford-transit.webp",
     "heroAlt": "Ford Transit Vans For Sale",
@@ -229,7 +225,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
       "Our team spent six months testing both diesel and electric models during regular business operations. This hands-on experience helped us verify the claimed 54.3 mpg efficiency and 176-mile electric range. The diesel model caught our attention on urban routes with its 1.5-litre Euro 6d engine that produces 95 hp.",
       "This compact Mercedes proved its worth as we tested its expandable 1806 mm load length and measured actual fuel consumption under real-life conditions. Our detailed review will help you choose between the Progressive trim and Premium variant when you’re ready to lease a Mercedes Citan that fits your business needs.",
       "The Mercedes Citan caught our eye right away as we looked at small vans for our business fleet. It’s the smallest commercial vehicle in Mercedes-Benz’s range, fitting nicely below the mid-sized Vito and larger Sprinter.",
-      "We thought long and hard before leasing a Mercedes Citan. The price tag was about £1,000 more than similar vans like the Renault Kangoo and Nissan Townstar. But several key features made this investment worth every penny for our business:"
+      "We thought long and hard before leasing a Mercedes Citan. Several key features made this investment worth every penny for our business:"
     ],
     "hero": "/media/models/mercedes-benz-citan.webp",
     "heroAlt": "Mercedes Citan Lease",
@@ -327,7 +323,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "title": "Renault Kangoo",
     "intro": [
       "Our six-month test period has shown why this vehicle attracts so much attention. The Kangoo’s payload capacity reaches up to 1000kg and load volumes extend to 4.2m³. These numbers make it a strong contender in its class. The vehicle comes with three powertrain choices – petrol, diesel, and an E-Tech electric version that runs for 186 miles on a single charge.",
-      "Monthly payments start from £200.79 according to the brochure. Our long-term testing reveals the actual ownership costs and important details you should know. The real-life results from our testing will help you make a better decision if you’re thinking over a Kangoo for your business.",
+      "Our long-term testing reveals the actual ownership costs and important details you should know. The real-life results from our testing will help you make a better decision if you’re thinking over a Kangoo for your business.",
       "Our Renault Kangoo lease van arrived, and we started a detailed 6-month evaluation. The van’s interior quality left a positive first impression that put it ahead of rivals like the Citroen Berlingo.",
       "The driver’s seat felt comfortable right away, though you can only adjust the steering wheel’s height. The 90hp 1.5-litre diesel engine packs enough punch for daily use, and you get maximum torque of 200Nm at 1750rpm. The five-speed manual gearbox responds well and shifts smoothly in city traffic."
     ],
@@ -360,10 +356,10 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "dispatch",
     "title": "Citroën Dispatch",
     "intro": [
-      "The van’s capabilities justify its competitive pricing. Diesel variants start at £283.60 monthly, while the e-Despatch costs £393.96 per month. The vehicle’s robust payload capacity reaches 1,446 kg and offers a generous maximum load volume of 6.6 m³. These features make it ideal for demanding business operations.",
+      "The van’s capabilities justify its competitive pricing. The vehicle’s robust payload capacity reaches 1,446 kg and offers a generous maximum load volume of 6.6 m³. These features make it ideal for demanding business operations.",
       "Six months of rigorous business testing helped us evaluate the Despatch’s real-world performance. Our team conducted comprehensive assessments that included daily loading operations and fuel economy measurements. The results paint a clear picture of this versatile commercial vehicle’s capabilities.",
       "The Citroen Despatch Enterprise trim arrived, and its professional look caught my eye right away. The black front bumper, door handles and side protection strips gave it a clean, business-like appeal that our clients would love.",
-      "Our new business lease setup turned out to be surprisingly easy. The handover came with complete documentation about the vehicle specs and lease terms. I worried about dealing with complex paperwork, but we finished everything in under an hour. The dealer walked me through our standard 36-month contract with our chosen 10,000 annual mileage allowance at £409 monthly (excluding VAT). On top of that, they explained the first payment of £2,454 and pointed out that road tax was included."
+      "Our new business lease setup turned out to be surprisingly easy. The handover came with complete documentation about the vehicle specs and lease terms. I worried about dealing with complex paperwork, but we finished everything in under an hour."
     ],
     "hero": "/media/models/citroen-dispatch.webp",
     "heroAlt": "Citroen Dispatch For Sale",
@@ -394,7 +390,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "ducato",
     "title": "Fiat Ducato",
     "intro": [
-      "The Ducato’s pricing structure makes it available to most businesses, with monthly lease payments starting at £554.81 for the Ducato 35 Maxi L2. Businesses looking at lease options will appreciate the impressive payload capacity that ranges from 800kg to 2100kg. Lease deals come in many forms, from diesel models that deliver 36.2mpg to the all-electric E-Ducato that runs up to 175 miles on a single charge. My daily experience over six months has revealed some hidden costs and unexpected savings that you should know about. These vital details will help you make a smart decision before committing to a financial lease. See all vans for sale",
+      "Businesses looking at lease options will appreciate the impressive payload capacity that ranges from 800kg to 2100kg. Lease deals come in many forms, from diesel models that deliver 36.2mpg to the all-electric E-Ducato that runs up to 175 miles on a single charge. My daily experience over six months has revealed some hidden costs and unexpected savings that you should know about. These vital details will help you make a smart decision before committing to a financial lease. See all vans for sale",
       "The Fiat Ducato serves as the life-blood of the commercial vehicle market. People celebrate it for its exceptional adaptability to business needs of all sizes. The original launch in 1981 marked the beginning of this flagship model that grew into Europe’s best-selling commercial vehicle. Its reputation stems from 40 years of state-of-the-art refinements. Businesses can think over more than 10,000 customization options while leasing their next vehicle. See all van leasing deals",
       "Delivery services benefit most from the Ducato’s squared load compartment design that streamlines parcel and goods transport. The van’s impressive carrying capacity makes it an attractive leasing option. Load volumes range from 10m³ up to 17m³ with payloads reaching up to 2.2 tons. Trade professionals appreciate the cabin’s comfortable workspace features such as: See all Fiat vans for sale",
       "The Ducato has become the preferred base for motorhome conversions. European manufacturers build all but one of these motorhomes on this platform. Many businesses choose Fiat Ducato financial lease arrangements over purchases because they can configure vehicles to match their exact operational needs. See all Fiat van leasing"
@@ -430,8 +426,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "intro": [
       "The Scudo lease deals come with both diesel and electric options. The diesel models run efficiently at 44.8 mpg, while the E-Scudo can travel 205 miles on a single charge. This makes it perfect for different business needs. The vehicle’s two length options of 4,950 mm and 5,300 mm, combined with its ‘Magic Cargo’ system, extend the loading area to 3.67 m. These features make the Scudo an excellent choice for businesses that need flexibility without stretching their budget.",
       "Businesses face a huge financial challenge when buying vans outright. A **Fiat Scudo lease** offers a better way that cuts down your original capital spending.",
-      "A **fiat van lease** gives you the biggest advantage in upfront costs. Buying a new Fiat Scudo outright costs between £27,000 and £35,000 based on specifications. **Fiat scudo lease deals** need only an original rental payment that equals 3, 6, or 9 monthly payments.",
-      "You can get a brand-new Fiat Scudo with just £778.98 as your first payment (based on a 3-month original rental). The money you save can go back into your core business operations and potentially earn more than what you spend on lease financing."
+      "A **fiat van lease** gives you the biggest advantage in upfront costs. **Fiat scudo lease deals** need only an original rental payment that equals 3, 6, or 9 monthly payments."
     ],
     "hero": "/media/models/fiat-scudo.webp",
     "heroAlt": "Fiat Scudo For Sale",
@@ -445,7 +440,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "expert",
     "title": "Peugeot Expert",
     "intro": [
-      "A Peugeot van lease agreement needs careful thought, especially regarding usage beyond 20,000 miles. The monthly payment is just one factor to think over. The e-Expert’s two battery choices, various trim levels, and a £5,000 government grant make the decision more complex.",
+      "A Peugeot van lease agreement needs careful thought, especially regarding usage beyond 20,000 miles. The monthly payment is just one factor to think over.",
       "Our 2025 analysis gives you a full picture of what it costs to lease a Peugeot Expert and where you can save money. This helps your business make the right choice.",
       "The Peugeot Expert 2025 lets you choose from several leasing options that match your business needs. A clear understanding of what comes with **peugeot expert lease deals** will help you make better financial decisions for your company.",
       "The 2025 Expert comes with two trim options – Professional and Asphalt. The Professional trim has simple features like black plastic bumpers, steel wheels, air conditioning, rear parking sensors, and the i-Cockpit infotainment system with digital instrument cluster. The Asphalt trim steps up with body-coloured bumpers and exterior trim. It also adds a reversing camera with separate digital rear-view mirror, blind spot monitoring and satellite navigation."
@@ -494,7 +489,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "proace",
     "title": "Toyota Proace",
     "intro": [
-      "Toyota Proace van leasing starts at £325.96 monthly and puts you behind the wheel of a feature-rich commercial vehicle. The van comes equipped with a 10-inch multimedia touchscreen and cutting-edge safety systems. More than 3,130 leasing offers are currently available. The electric model boasts an impressive 205-mile range. The Proace adapts to various business requirements while keeping operational costs in check.",
+      "The van comes equipped with a 10-inch multimedia touchscreen and cutting-edge safety systems. More than 3,130 leasing offers are currently available. The electric model boasts an impressive 205-mile range. The Proace adapts to various business requirements while keeping operational costs in check.",
       "Ready to upgrade your commercial vehicle? Let’s take a closer look at what makes the Proace a smart investment and break down the actual costs of these lease deals.",
       "A **toyota proace lease** comes with two basic financing options. You can choose a full payout lease that runs between 24-60 months with fixed monthly payments. Balloon leases run for 24-48 months and let you push some of the cost to the end of the agreement, which reduces your monthly payments.",
       "Businesses can get great advantages from leasing beyond just convenience. VAT-registered companies using Business Contract Hire (BCH) can reclaim 50% of the VAT on monthly payments if they use the van for both business and personal trips. The VAT becomes 100% reclaimable if the vehicle serves only business purposes."
@@ -528,10 +523,10 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "hilux",
     "title": "Toyota Hilux",
     "intro": [
-      "Monthly lease payments start from £331.85 and go up to £537.40 – an attractive range that catches many eyes. The vehicle packs quite a punch with its mighty 3.5-tonne towing capacity and can carry over 1,000kg. This workhorse delivers impressive value for your investment.",
+      "The vehicle packs quite a punch with its mighty 3.5-tonne towing capacity and can carry over 1,000kg. This workhorse delivers impressive value for your investment.",
       "My experience analysing countless lease deals tells me there’s more to the story than advertised prices. Let me help you discover the hidden costs, potential savings, and everything in leasing a Hilux that most drivers miss.",
       "The advertised monthly rate isn’t the whole story when you look at a Toyota Hilux lease agreement. Your actual payments throughout the contract term depend on several cost components.",
-      "The 2025 Toyota Hilux comes in different trim levels with varying monthly payments. A 4-year contract with 10,000 annual miles starts at £331.85 per month for the Active trim. The Icon trim costs about £382.45 monthly. The premium models cost more – Invincible runs £473.19 while Invincible X tops out at £537.40."
+      "The 2025 Toyota Hilux comes in different trim levels with varying monthly payments."
     ],
     "hero": "/media/models/toyota-hilux.webp",
     "heroAlt": "Toyota Hilux for sale",
@@ -547,8 +542,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "intro": [
       "The process of selecting from different Townstar configurations and lease options can feel overwhelming. Our review breaks down the actual costs and uncovers potential savings. We’ll help you determine if a Nissan Townstar lease fits your budget and business needs perfectly.",
       "A clear understanding of cost structure helps you make smart decisions about your Nissan Townstar lease. The lease packages start with an upfront payment and continue with fixed monthly payments throughout the contract.",
-      "The Nissan Townstar L1 petrol Acenta model’s business lease deals start at £261.84 monthly with an upfront payment of £3,142.08. This applies to a 48-month contract with 10,000 annual miles. You can also opt for shorter 24-month contracts at £297.93 monthly with a £3,575.16 upfront payment.",
-      "The L1 EV Acenta electric model costs more, starting at £387.35 monthly on a 60-month contract with a £4,648.20 upfront payment. These electric models match their petrol counterparts with an 800kg payload capacity."
+      "These electric models match their petrol counterparts with an 800kg payload capacity."
     ],
     "hero": "/media/models/nissan-townstar.webp",
     "heroAlt": "Nissan Townstar",
@@ -563,7 +557,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "title": "Nissan Interstar",
     "intro": [
       "A powerful 2.3 dCi 145ps engine powers this tipper, and it comes with stop/start technology that balances strength and efficiency. On top of that, its 3500 kg towing capacity delivers practical solutions for tough jobs. The spacious cargo area measures 3205 mm in length and 2100 mm in width.",
-      "We’ve really put this £32,995 workhorse through its paces. The vehicle comes with a 5-year warranty and detailed roadside assistance package. Nissan has clearly built this tipper with reliability in mind. Let’s get into whether this tipper lives up to its promising specs.",
+      "The vehicle comes with a 5-year warranty and detailed roadside assistance package. Nissan has clearly built this tipper with reliability in mind. Let’s get into whether this tipper lives up to its promising specs.",
       "The 2025 Nissan Interstar Tipper is a strong commercial vehicle built for heavy-duty work. This tipper model comes with an electronically powered load deck that automatically tilts at a 45° angle, making material unloading quick and easy.",
       "A powerful and efficient diesel engine sits at this Nissan Interstar Tipper’s core. The vehicle has Euro 6D-compliant engines that meet current emission standards and deliver great performance. The 130 BHP option gives users the perfect mix of power and fuel economy, even though engine options vary across different models."
     ],
@@ -597,7 +591,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
       "The Iveco Daily combines outstanding capability with smart features. Its spacious design offers a maximum load volume of 19.6 cubic metres and comes equipped with advanced driver assistance systems. The van’s proven reliability and powerful 3,500 kg towing capacity make it an excellent choice for businesses. This piece will help you understand what you need to know about finding the right Iveco Daily van lease that fits your business requirements.",
       "Businesses can save money and gain flexibility by leasing an Iveco Daily instead of buying one outright. You can rent the vehicle for a set time and make monthly payments rather than owning it completely.",
       "You’ll find two main options for leasing an Iveco van. The Operating Lease keeps the vehicle under Iveco Capital’s ownership as an off-balance-sheet item. Your monthly payments will be lower because the vehicle’s residual value plays a role in the deal. The Finance Lease lets you hire the vehicle without spending capital that could affect your cash flow and balance sheet. This agreement gives you choices at the end – you can keep renting for a small fee or help sell the vehicle.",
-      "The monthly cost of an Iveco Daily van lease starts at £882.32 for businesses. You can choose upfront payments ranging from 1 to 12 months. Contracts run between 12 and 60 months, and yearly mileage starts as low as 5,000 miles."
+      "You can choose upfront payments ranging from 1 to 12 months. Contracts run between 12 and 60 months, and yearly mileage starts as low as 5,000 miles."
     ],
     "hero": "/media/models/iveco-daily.webp",
     "heroAlt": "Iveco Daily Luton For Sale",
