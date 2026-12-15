@@ -103,7 +103,7 @@ Moreover, the discussion on strategies for reducing leasing costs not only highl
 ## FAQs
 
 **1\. What is the typical monthly cost to lease a van in the UK?**  
-You can find excellent van leasing deals in the UK ranging from £150 to £250 per month. Vanarama offers competitive rates allowing you to drive your ideal van for less.
+Vanarama offers competitive rates allowing you to drive your ideal van for less.
 
 **2\. Is it advisable to lease a van for business purposes?**  
 Leasing a van can be beneficial for businesses as it aids in better budget management and improves cash flow. This is because leasing generally requires a smaller initial payment compared to buying a van outright, allowing you to preserve cash.

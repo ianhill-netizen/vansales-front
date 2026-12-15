@@ -47,9 +47,7 @@ Both new and used Berlingo vans maintain the model’s reputation for practicali
 
 ### Competitive Pricing
 
-Citroën Berlingo Vans offer a remarkable range of models each with competitive pricing designed to accommodate various budgets and needs. Prospective buyers can explore the latest models with significant discounts, making these vans an attractive option. For instance, the Citroën Van Sales provide opportunities to purchase with discounts up to 42% less than the list price. This includes models like the Berlingo Van M BlueHDi 100 S&S 6-speed Manual Enterprise, priced at £20,255, and the XL Berlingo Van XL BlueHDi 130 S&S EAT8 Auto Enterprise, available for £23,605.
-
-Additionally, the new Citroën ë-Berlingo offers enhanced online pricing, with the Enterprise M ë-Berlingo Panel Van M 50kWh EAT8 Auto Enterprise available at £25,455 after a £2,500 discount. These competitive prices ensure that whether customers are looking for electric or diesel models, they can find a Berlingo van that fits their financial framework while still benefiting from advanced features and capabilities.
+Citroën Berlingo Vans offer a remarkable range of models each with competitive pricing designed to accommodate various budgets and needs. Prospective buyers can explore the latest models with significant discounts, making these vans an attractive option. For instance, the Citroën Van Sales provide opportunities to purchase with discounts up to 42% less than the list price.
 
 ### Special Promotions and Discounts
 

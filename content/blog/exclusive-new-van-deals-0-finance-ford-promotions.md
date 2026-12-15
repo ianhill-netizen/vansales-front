@@ -53,15 +53,15 @@ In summary, 0% Finance is an attractive option for those who can manage the init
 
 ### Latest Deals and Discounts
 
-Ford is currently offering a variety of promotions that make its range of commercial vehicles even more appealing. Notably, the E-Transit Leader 350 L3 H2 184ps is available at a competitive monthly rate of £560, while the E-Transit Trend 350 L3 H2 184ps can be secured for £615 per month. Both deals are available on Ford Options over a 4-year period, valid until 30 September 2024. These promotions are designed to make the transition to electric vehicles more affordable for businesses looking to reduce their carbon footprint and operating costs.
+Ford is currently offering a variety of promotions that make its range of commercial vehicles even more appealing. Both deals are available on Ford Options over a 4-year period, valid until 30 September 2024. These promotions are designed to make the transition to electric vehicles more affordable for businesses looking to reduce their carbon footprint and operating costs.
 
-Additionally, Ford is providing a significant incentive for buyers interested in new all-electric commercial vehicles, including the E-Transit models. A government grant of up to £5,000 is available for both N1 and N2 models, which the dealer will apply automatically, handling all necessary paperwork on behalf of the customer. This grant is a part of the government’s incentive scheme to encourage the adoption of environmentally friendly vehicles.
+Additionally, Ford is providing a significant incentive for buyers interested in new all-electric commercial vehicles, including the E-Transit models.
 
 ### Limited-Time Offers
 
-Ford’s commitment to affordability extends beyond electric vehicles. The company is currently offering a £500 upgrade saving on a selected range of new Ford Commercial Vehicles, including the Ranger Raptor. To qualify, customers must either own a Ford vehicle that’s over four years old, a non-Ford vehicle of any age for at least four months, or a used Ford vehicle for a minimum of four months. This offer is aimed at both retail and small business customers, excluding those on Privilege, Advantage, D-Plan, and Ambassador programs.
+Ford’s commitment to affordability extends beyond electric vehicles. To qualify, customers must either own a Ford vehicle that’s over four years old, a non-Ford vehicle of any age for at least four months, or a used Ford vehicle for a minimum of four months. This offer is aimed at both retail and small business customers, excluding those on Privilege, Advantage, D-Plan, and Ambassador programs.
 
-For those interested in Ford’s broader range of vehicles, there are also enticing finance options available. The Ford Ranger Wildtrak 2.0 EcoBlue 205ps Double Cab, for instance, is available for a monthly payment of £449.00 plus VAT. Meanwhile, the All-New Ford Transit Courier 1.5 100PS Diesel Limited is offered at £225.00 plus VAT per month, and the All-New Ford E-Transit Custom 320 L1 Limited at £359.00 plus VAT per month. These offers provide businesses with the flexibility to choose the model that best suits their needs while benefiting from Ford’s reliable performance and advanced technology.
+For those interested in Ford’s broader range of vehicles, there are also enticing finance options available.
 
 ## Benefits of Choosing Ford Vans New Van Deals 0 Finance Ford Promotions
 
@@ -134,7 +134,6 @@ The significance of these initiatives extends beyond individual benefits, pointi
 The Ford Transit van’s price varies depending on the model and features selected, ranging from $56,390 to $69,990 for the most recent model year.
 
 **2\. Which Ford Transit van is the most expensive?**  
-The most expensive Ford Transit van is the Becker Automotive Ford Transit Jet Van, priced at approximately £215,000. It is unique, being the only one of its kind globally, which contributes to its high cost.
 
 **3\. What are the capabilities and range of the Transit Custom?**  
 The Transit Custom, soon to be available in the UK, is an E-Transit Custom model with a towing capacity of 2.3 tons and an electric driving range of up to 209 miles.

@@ -90,7 +90,6 @@ Yes, a notable characteristic of Luton vans is their extended front, which provi
 [Wikopedia Link](https://en.wikipedia.org/wiki/Box_truck)
 
 **What does it cost to rent a Luton box van for a day?**  
-The starting rate for hiring a Luton box van is £45.70 per day. This price includes all road taxes, servicing and maintenance costs, a full manufacturer’s warranty, and 24-hour breakdown cover.
 
 **Which Luton van is recommended for purchase?**  
 The Ford Transit is highly recommended due to its reliability and cost-effectiveness, making it a popular choice. High-end models such as those from Mercedes, VW, and Transit are also well-regarded for their reliability and tend to retain their value well in the second-hand market.

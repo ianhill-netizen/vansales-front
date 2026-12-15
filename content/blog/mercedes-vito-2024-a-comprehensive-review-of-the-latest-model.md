@@ -153,4 +153,4 @@ Yes, an extensively updated version of the current third-generation Mercedes-Ben
 A Mercedes Vito with proper maintenance is known to be extremely reliable, with potential to operate for over a million miles without significant issues. [Vito Link](https://en.wikipedia.org/wiki/Mercedes-Benz_Vito) 
 
 **What is the premium model of the Mercedes Vito van?**  
-The flagship model in the Mercedes Vito lineup is the Vito Sport. It includes numerous exterior styling upgrades and additional interior features. The Vito Sport Crew Van starts at £37,475 (excluding VAT), and the price can go up to £40,570 (excluding VAT) for the eight-seat Vito Sport Tourer.
+The flagship model in the Mercedes Vito lineup is the Vito Sport. It includes numerous exterior styling upgrades and additional interior features.

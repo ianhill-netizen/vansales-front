@@ -33,11 +33,11 @@ Deciding between a new or pre-owned ice cream van is a pivotal choice for entrep
 
 ### Pros and Cons of New Ice Cream Vans
 
-Purchasing a new ice cream van, such as those available from producers like Whitby Morrison, allows buyers to customise their vehicle with a bespoke choice of equipment and specifications. One can expect to pay upwards of £60,000 for a new van, which comes with the assurance of mechanical soundness and the latest technology, including options for electric or hybrid models. These modern features not only enhance operational efficiency but also contribute to environmental sustainability and potentially lower insurance costs. However, the high initial investment is a significant consideration, especially for new entrants in the market. Buy a new van
+Purchasing a new ice cream van, such as those available from producers like Whitby Morrison, allows buyers to customise their vehicle with a bespoke choice of equipment and specifications. However, the high initial investment is a significant consideration, especially for new entrants in the market. Buy a new van
 
 ### Advantages and Disadvantages of Pre-owned Ice Cream Vans
 
-Opting for a pre-owned ice cream van can be financially appealing, with prices for a five-year-old van around £12,000. Such vehicles often come fully functioning and can provide excellent value, holding their worth longer than new models. However, potential buyers must be vigilant about the van’s condition. Issues such as mechanical reliability and outdated equipment can lead to additional costs. For instance, a used van might require upgrades or replacements to meet current health and safety standards or to install specific features aligned with the business’s needs. Furthermore, the lack of warranty and possible non-compliance with the latest environmental regulations are drawbacks that need careful consideration.
+However, potential buyers must be vigilant about the van’s condition. Issues such as mechanical reliability and outdated equipment can lead to additional costs. For instance, a used van might require upgrades or replacements to meet current health and safety standards or to install specific features aligned with the business’s needs. Furthermore, the lack of warranty and possible non-compliance with the latest environmental regulations are drawbacks that need careful consideration.
 
 ### Evaluating the Condition of a Used Van Sales
 
@@ -97,11 +97,11 @@ By adhering to these legal requirements and ensuring all documentation and polic
 
 ### Budgeting for the Purchase
 
-When considering the purchase of an ice cream van, one must carefully evaluate the financial implications. The cost of a new ice cream van can be substantial, with prices starting from £60,000, while a pre-owned model or a refurbished vintage van like a Ford Transit might cost around £15,000. Additionally, outfitting the van with necessary machinery such as the Portobello soft serve machine, which is significantly less expensive than traditional models, still requires a financial outlay. It’s crucial to factor in these costs along with the potential need for mechanical refurbishments to ensure the van remains operational.
+When considering the purchase of an ice cream van, one must carefully evaluate the financial implications. Additionally, outfitting the van with necessary machinery such as the Portobello soft serve machine, which is significantly less expensive than traditional models, still requires a financial outlay. It’s crucial to factor in these costs along with the potential need for mechanical refurbishments to ensure the van remains operational.
 
 ### Exploring Financing Options
 
-There are several financing routes available for prospective ice cream van owners. Asset finance, such as hire purchase, offers structured payments over a term, leading to ownership at the end of the agreement. This method is tax-efficient as interest and charges can be offset against pre-tax profits. Alternatively, business loans, both secured and unsecured, provide lump sums that can be used for various purposes including purchasing new machinery or additional vehicles. For those with less access to upfront capital, leasing an ice cream van provides a lower initial expense, typically ranging from £15,000 to £20,000, including the van and initial stock.
+There are several financing routes available for prospective ice cream van owners. Asset finance, such as hire purchase, offers structured payments over a term, leading to ownership at the end of the agreement. This method is tax-efficient as interest and charges can be offset against pre-tax profits. Alternatively, business loans, both secured and unsecured, provide lump sums that can be used for various purposes including purchasing new machinery or additional vehicles.
 
 Refinancing existing assets is another viable option, allowing owners to release capital tied up in assets for reinvestment into the business. Peer-to-peer lending and crowdfunding platforms like Gofundme and Kickstarter also offer alternative funding sources, often with more flexible repayment terms and without the need for traditional collateral.
 
@@ -126,7 +126,6 @@ Absolutely, owning an ice cream van can be highly profitable. Ice cream typicall
 To operate an ice cream van, you must obtain a street trading licence from your local council. This licence is essential for anyone looking to enter the ice cream selling business.
 
 **3\. What is the cost of a new ice cream van?**  
-The price of a new ice cream van, equipped with inbuilt freezers, usually starts at around £60,000. Used ice cream vans can be found online with prices typically averaging £40,000, though they can sometimes be as low as £20,000.
 
 **4\. Is the ice cream selling business profitable?**  
-Yes, selling ice cream can be profitable. According to Ice Cream University, the average profit margin for an ice cream shop is around 25%. To reach the break-even point, you would need to sell at least £4 worth of products for every £1 spent.
+Yes, selling ice cream can be profitable. According to Ice Cream University, the average profit margin for an ice cream shop is around 25%.

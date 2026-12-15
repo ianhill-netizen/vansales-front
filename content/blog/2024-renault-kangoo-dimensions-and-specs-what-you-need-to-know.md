@@ -93,7 +93,7 @@ The interior of the Kangoo is not only functional but also stylish and comfortab
 
 ### Price Points for Various Models
 
-The 2024 Renault Kangoo offers a range of pricing options to cater to various business needs and budgets. Starting with the KANGOO ML19 TCe 100 Advance Panel Van MY24 model, the price begins at £25,390. However, significant savings are available through approved Renault commercial vehicle retailers like Loads of Vans, where the same model is currently offered at a promotional price of £15,880 plus VAT. This pricing strategy makes the Renault Kangoo an attractive option for those seeking a high-quality yet affordable commercial vehicle.
+The 2024 Renault Kangoo offers a range of pricing options to cater to various business needs and budgets.
 
 ### Availability by Region
 

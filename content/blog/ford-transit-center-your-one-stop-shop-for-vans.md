@@ -73,7 +73,7 @@ Ford Transit Center provides flexible financing options tailored to meet the nee
 
 ### Personal Finance
 
-For individuals seeking ownership of a Ford van or pickup, Ford offers several attractive finance plans. The Ford Options Finance Plan is a popular choice, functioning as a Personal Contract Purchase agreement. This plan allows for lower monthly payments and includes an Optional Final Payment at the end of the contract. Individuals can choose to return the vehicle, retain it by settling the final payment, or renew it by choosing another vehicle. For those interested in straightforward credit terms, Klarna Financing offers a 0% promotional rate over 24 months, with the total credit assumed to be £1,200. However, it’s crucial to maintain regular payments to avoid standard interest rates of 18.9% APR.
+For individuals seeking ownership of a Ford van or pickup, Ford offers several attractive finance plans. The Ford Options Finance Plan is a popular choice, functioning as a Personal Contract Purchase agreement. This plan allows for lower monthly payments and includes an Optional Final Payment at the end of the contract. Individuals can choose to return the vehicle, retain it by settling the final payment, or renew it by choosing another vehicle. However, it’s crucial to maintain regular payments to avoid standard interest rates of 18.9% APR.
 
 ### Business Finance
 

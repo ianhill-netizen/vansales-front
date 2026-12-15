@@ -40,19 +40,19 @@ Exploring the most competitive no deposit van leasing deals provides an invaluab
 
 ### Ford Transit Courier
 
-The Ford Transit Courier offers a variety of models under Cheap Van Leasing No Deposit, making it accessible for different needs and budgets. Noteworthy deals include the Ford Transit Courier 1.0 EcoBoost 125ps Leader Van Auto and the 1.5 EcoBlue Leader Van, with terms extending up to four years and monthly payments starting from £185.00 (ex VAT) for the most basic model, scaling up to £270.68 (ex VAT) for more advanced versions. These deals are structured with a 12-month initial payment and an annual mileage limit of 10,000 miles, catering to both light commercial use and more intensive business needs.
+The Ford Transit Courier offers a variety of models under Cheap Van Leasing No Deposit, making it accessible for different needs and budgets.
 
 ### Nissan Townstar
 
-The Nissan Townstar emerges as a robust choice with 18 versions available, starting from £289 per month (ex VAT). This model is designed to cater to a broad range of commercial needs, offering flexibility in terms of lease duration and mileage options. The Townstar is particularly noted for its modern features and reliable performance, making it a cost-effective option for businesses looking for a no deposit van leasing deal.
+The Townstar is particularly noted for its modern features and reliable performance, making it a cost-effective option for businesses looking for a no deposit van leasing deal.
 
 ### Renault Kangoo
 
-Renault Kangoo offers a refreshed look and improved functionality and Cheap Van Leasing No Deposit in its latest models, available from £302 per month (ex VAT). With 16 versions on offer, the Kangoo combines versatility with efficiency, providing options in diesel, petrol, and electric variants. The electric model, Renault Kangoo E-Tech, is especially appealing for those looking to reduce carbon footprints, boasting an official range of 186 miles between charges. Lease terms are flexible, with options to customise contract length and annual mileage, making it a practical choice for varied business requirements.
+With 16 versions on offer, the Kangoo combines versatility with efficiency, providing options in diesel, petrol, and electric variants. The electric model, Renault Kangoo E-Tech, is especially appealing for those looking to reduce carbon footprints, boasting an official range of 186 miles between charges. Lease terms are flexible, with options to customise contract length and annual mileage, making it a practical choice for varied business requirements.
 
 ### Citroen Berlingo
 
-The Citroen Berlingo is available in 19 different versions, with leasing prices starting from £306 per month (ex VAT). This model stands out for its spacious interior and economical engine options, including the 1.5 BlueHDi and the 1.2 PureTech variants. The Berlingo also offers electric versions, such as the Citroen e-Berlingo, which provide significant savings against PCP (Personal Contract Purchase) with monthly rates starting from £246.30. The flexibility in lease terms and the inclusion of modern features make the Berlingo a highly attractive option for both personal and business use.
+The flexibility in lease terms and the inclusion of modern features make the Berlingo a highly attractive option for both personal and business use.
 
 These top no deposit van leasing deals highlight the variety and flexibility available in the market, catering to a wide range of needs and preferences. Whether it’s for short-term use or long-term business requirements, these deals offer financial ease and access to modern, reliable vans without the burden of a hefty upfront payment.
 

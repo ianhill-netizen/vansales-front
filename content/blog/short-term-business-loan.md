@@ -19,7 +19,7 @@ Short Term Business Loan
 
 Yet businesses keep coming back for more. The flexibility these financial products offer makes them worth the extra cost for many companies. You can use the funds for buying equipment, hiring new staff, launching marketing campaigns, boosting cash flow, or covering day-to-day running costs. See Citroen van lease
 
-At Funding Options by Tide, we help businesses apply for funding anywhere from £1,000 to £20M. The range serves everyone from small start-ups to established companies looking to expand. See Fiat van lease
+The range serves everyone from small start-ups to established companies looking to expand. See Fiat van lease
 
 Your business faces two main scenarios where short term loans shine. Either you’re dealing with immediate cash flow challenges that need fixing fast, or you’ve spotted a growth opportunity that won’t wait for traditional bank approval processes.
 
@@ -47,7 +47,7 @@ Lenders offer both secured and unsecured options. Some might ask for personal g
 
 The differences become clear when you compare timeframes and amounts. Short term loans typically run under 18 months, while long-term financing stretches across 10-25 years.
 
-Loan amounts stay smaller too. Most short term options range from £5,000 to £100,000, though some lenders go up to £500,000. The approval process moves much faster because lenders assess risk over shorter periods.
+Loan amounts stay smaller too. The approval process moves much faster because lenders assess risk over shorter periods.
 
 Here’s something interesting: your monthly payments will be higher due to the compressed repayment schedule, but you often pay less total interest over the loan’s lifetime.
 

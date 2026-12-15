@@ -42,9 +42,7 @@ When evaluating VW Transporter finance deals, it’s crucial to consider both th
 
 ### Interest Rates and Loan Terms
 
-Volkswagen provides a variety of financing options, each with distinct terms and interest rates that can impact the total cost of ownership. For instance, the Solutions Personal Contract Plan (PCP) for the Transporter 6.1 T28 panel van offers a representative example based on a 48-month term at 6.9% APR. This plan includes monthly payments of £379.00 and an optional final payment, highlighting a structured path towards ownership with clear financial implications over the contract’s duration.
-
-Conversely, Contract Hire arrangements, such as the one offered for the same model at £422.00 per month over 36 months, do not lead to ownership but may benefit businesses looking for lower monthly outlays and no residual value risk. It’s essential for potential financiers to compare these details to determine which option aligns best with their financial strategies and vehicle usage needs.
+Volkswagen provides a variety of financing options, each with distinct terms and interest rates that can impact the total cost of ownership. For instance, the Solutions Personal Contract Plan (PCP) for the Transporter 6.1 T28 panel van offers a representative example based on a 48-month term at 6.9% APR.
 
 ### Dealership vs. Bank Financing
 

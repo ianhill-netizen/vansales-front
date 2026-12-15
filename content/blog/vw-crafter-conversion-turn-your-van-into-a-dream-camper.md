@@ -67,7 +67,7 @@ By following these steps, one can efficiently transform a VW Crafter into a full
 
 ### Adding a Pop Top Roof
 
-For families or groups requiring extra sleeping space, installing a pop top roof can be a game-changer. It not only provides additional sleeping quarters but also enhances the overall space within the van. The pop top can be set up to open towards the rear, allowing easy access to roof-mounted storage boxes. This setup is particularly beneficial for those who carry extra gear on their travels. The cost of incorporating a pop top varies, with options ranging from approximately £2,500 to £9,000, depending on whether one opts for self-installation or professional services. This upgrade is essential for those planning to travel in larger groups or with children.
+For families or groups requiring extra sleeping space, installing a pop top roof can be a game-changer. It not only provides additional sleeping quarters but also enhances the overall space within the van. The pop top can be set up to open towards the rear, allowing easy access to roof-mounted storage boxes. This setup is particularly beneficial for those who carry extra gear on their travels.
 
 ### Solar Panel Installation
 
@@ -86,7 +86,7 @@ The journey through a VW Crafter conversion, detailed in this article, mirrors t
 ## FAQs
 
 **What is the typical cost range for converting a VW van into a camper?**  
-The price of converting a van into a camper can vary widely based on the van model, the scale of the conversion, and the choice of materials. Generally, a basic conversion might cost between £5,000 and £15,000, covering essentials like insulation, flooring, panelling, rudimentary furniture, and a basic kitchen setup.
+The price of converting a van into a camper can vary widely based on the van model, the scale of the conversion, and the choice of materials.
 
 **Are there advantages to converting a van into a campervan?**  
 Indeed, converting a van into a campervan can be quite beneficial. Not only could you see a reduction in insurance costs by up to 50%, but you might also benefit from cheaper MOTs and the ability to travel at higher speed limits on dual carriageways – up to 70mph, compared to 60mph for standard vans.

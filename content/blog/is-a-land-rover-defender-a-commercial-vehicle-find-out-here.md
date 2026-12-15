@@ -54,7 +54,7 @@ The Land Rover Defender has evolved significantly over the years, offering vario
 
 ### Defender 90
 
-The Defender 90 is renowned for its compact dimensions and remarkable agility, making it ideal for both urban environments and challenging off-road conditions. It boasts a wheelbase of 93 inches (2,362 mm), which contributes to its nimble handling. Available in several trims, including the Defender 90 S, X-Dynamic SE, X-Dynamic HSE, and the luxurious Defender 90 X, this model accommodates 5 to 6 passengers, with cargo capacities ranging from 297 liters with seats up to 1,263 liters with seats down. Each trim level offers a unique combination of features, with prices starting from £58,310 for the Defender 90 S and going up to £110,505 for the high-end Defender 90 Standard.
+The Defender 90 is renowned for its compact dimensions and remarkable agility, making it ideal for both urban environments and challenging off-road conditions. It boasts a wheelbase of 93 inches (2,362 mm), which contributes to its nimble handling. Available in several trims, including the Defender 90 S, X-Dynamic SE, X-Dynamic HSE, and the luxurious Defender 90 X, this model accommodates 5 to 6 passengers, with cargo capacities ranging from 297 liters with seats up to 1,263 liters with seats down.
 
 ### Defender 110
 

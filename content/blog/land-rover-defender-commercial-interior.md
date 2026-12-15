@@ -190,7 +190,6 @@ The Defender Hard Top stands out as an ideal selection for those in need of a ro
 Yes, the Land Rover Defender, along with the Discovery model, is available as a commercial vehicle. These vehicles are designed to be durable and capable of traversing various terrains, making them perfect for demanding work environments.
 
 **What is the price range for the Land Rover Defender commercial models?**  
-The starting price for the new Defender 90 Hard Top is approximately £35,820, which includes on-the-road costs but excludes VAT. For the Defender 110 Hard Top, prices begin at around £43,012 under similar terms.
 
 **How comfortable is the Land Rover Defender?**  
 While the Defender may not match the comfort levels of the most luxurious SUVs, it is the most comfortable among the dedicated, off-road-capable SUVs. It offers a smoother ride in urban settings and on highways compared to the Jeep Wrangler. Its ability to provide a comfortable and quiet ride, despite its exceptional off-road capabilities, is quite impressive.

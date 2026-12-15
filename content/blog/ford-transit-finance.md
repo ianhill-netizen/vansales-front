@@ -43,7 +43,7 @@ Leasing and financing present two distinct approaches to acquiring a Ford Transi
 
 ### Eligibility Criteria
 
-Applying for Ford Transit finance requires individuals and businesses to meet certain eligibility criteria. For personal finance, applicants must provide proof of identity and residency, such as a driving licence and utility bills. Businesses, particularly limited companies and partnerships with four or more partners, should have a minimum credit line of £75,000 and undergo annual credit approval. It’s important to maintain a good to excellent credit score, as most funders require this for approval.
+Applying for Ford Transit finance requires individuals and businesses to meet certain eligibility criteria. For personal finance, applicants must provide proof of identity and residency, such as a driving licence and utility bills.
 
 ### Required Documentation
 
@@ -117,4 +117,4 @@ In sum, the choice of Ford Transit finance plan is a significant decision that r
 
 **3\. Are Ford Credit UK and Ford Credit Europe the same entity?** Ford Credit UK operates under FCE Bank plc, which is a registered bank in the UK, authorised by the Prudential Regulation Authority and regulated by both the Financial Conduct Authority and the Prudential Regulation Authority. FCE Bank plc is a direct subsidiary of ECO Gmbh, which is itself a subsidiary of Ford Credit International.
 
-**4\. What is the price range for the 2024 Ford Transit Connect?** The 2024 Ford Transit Connect is available in three trims: XL, XLT, and Titanium. It features a single engine option, a 2.0-liter 4-cylinder engine delivering 162 horsepower, coupled with an 8-speed automatic transmission and front-wheel drive. The price varies between £31,000 and £36,000.
+**4\. What is the price range for the 2024 Ford Transit Connect?** The 2024 Ford Transit Connect is available in three trims: XL, XLT, and Titanium. It features a single engine option, a 2.0-liter 4-cylinder engine delivering 162 horsepower, coupled with an 8-speed automatic transmission and front-wheel drive.

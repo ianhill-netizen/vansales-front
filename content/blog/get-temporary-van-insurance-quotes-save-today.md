@@ -117,7 +117,7 @@ One of the most effective ways to save on temporary van insurance is by comparin
 
 When selecting a provider for temporary van insurance, it is crucial to consider those that offer comprehensive coverage tailored to a variety of needs. Leading providers typically include features such as accidental damage, breakdown cover, and options for both commercial and domestic use, extending their services across the UK and the EU. These providers cater to a wide range of drivers, from those aged 19 to 75, although younger drivers may need to conduct a more thorough search due to restrictions.
 
-The top providers ensure that their policies accommodate vans up to 3.5 tonnes, with an engine capacity not exceeding 3999cc, and no more than eight seats. High-value vans, typically above £45,000, might be excluded from standard policies, necessitating a more bespoke approach for expensive or specialised vehicles.
+The top providers ensure that their policies accommodate vans up to 3.5 tonnes, with an engine capacity not exceeding 3999cc, and no more than eight seats.
 
 ### Why Choose Them?
 
