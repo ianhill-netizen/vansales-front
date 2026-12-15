@@ -9,6 +9,8 @@ excerpt: "The Land Rover Defender Commercial has become a popular choice for bus
 
 ### Tax at a glance
 
+Figures on this page were checked against GOV.UK on 15 December 2026 for the 2026/27 tax year.
+
 -   **Benefit in kind (BIK):** classified as a van, it carries a flat-rate BIK charge; classified as a car, BIK depends on CO2 emissions and P11D value.
 -   **VAT reclaim:** VAT-registered businesses can generally reclaim VAT on a commercial vehicle with clear business use, but private use can restrict recovery and HMRC checks it on dual-purpose vehicles.
 -   **Capital allowances:** vans and commercial vehicles usually go into the main pool for writing down allowances, while cars with higher CO2 emissions go into the special rate pool at a lower rate.
@@ -130,7 +132,7 @@ The Benefit in Kind (BIK) taxation for the Land Rover Defender Commercial has si
 
 The BIK tax treatment for the Land Rover Defender Commercial depends on its classification as either a van or a car. This classification has a substantial impact on the tax liability:
 
-1.  Van classification: If classified as a van, the Defender Commercial is subject to a flat rate BIK charge. For the 2023/24 tax year, this rate is £3,960.
+1.  Van classification: If classified as a van, the Defender Commercial is subject to a flat rate BIK charge, the van benefit charge. For the 2026/27 tax year, this charge is £4,170 (GOV.UK).
 2.  Car classification: If classified as a car, the BIK rate is variable and based on the vehicle’s CO2 emissions and P11D value.
 
 The flat rate for vans is generally more favorable compared to the variable rates for cars, especially for vehicles with higher CO2 emissions. This makes van classification potentially more attractive from a tax perspective.
@@ -145,17 +147,17 @@ To calculate the BIK for the Land Rover Defender Commercial, the following facto
 
 For example, if the Defender Commercial is classified as a van:
 
--   A 20% taxpayer would pay £792 per year (20% of £3,960)
--   A 40% taxpayer would pay £1,584 per year (40% of £3,960)
+-   A 20% taxpayer would pay £834 per year (20% of £4,170)
+-   A 40% taxpayer would pay £1,668 per year (40% of £4,170)
 
 ### Impact on employee taxes
 
 The BIK taxation of the Land Rover Defender Commercial has a direct impact on employee taxes:
 
-1.  Monthly tax liability: The BIK tax is typically deducted monthly from the employee’s salary. For a van classification, this would be approximately £66 per month for a 20% taxpayer and £132 per month for a 40% taxpayer.
+1.  Monthly tax liability: The BIK tax is typically deducted monthly from the employee’s salary. For a van classification, this would be approximately £69.50 per month for a 20% taxpayer and £139 per month for a 40% taxpayer.
 2.  Private fuel benefit: If the employer provides fuel for private use, an additional BIK fuel benefit applies, further increasing the tax liability.
-3.  Electric variants: It’s worth noting that wholly electric vans currently have a nil BIK charge, which could make electric versions of the Defender Commercial particularly attractive from a tax perspective.
-4.  Comparison with car BIK: The flat rate for vans often results in lower monthly tax payments compared to similarly priced cars. For instance, a BMW 116d M Sport Auto would cost £164 per month in BIK tax, significantly more than the van rate.
+3.  Electric variants: It’s worth noting that zero-emission vans have a nil rate within the van benefit charge (GOV.UK), which could make electric versions of the Defender Commercial particularly attractive from a tax perspective.
+4.  Comparison with car BIK: The flat rate for vans often results in lower monthly tax payments compared to similarly priced cars.
 5.  Usage restrictions: To qualify for the van BIK rate, the vehicle must be used primarily for business purposes. Significant private use could lead to HMRC reclassifying the vehicle as a car for tax purposes.
 
 Employers and employees should carefully consider these BIK implications when choosing the Land Rover Defender Commercial as a company vehicle. The potential tax savings of van classification must be weighed against any usage restrictions and the specific needs of the business and employee.
@@ -168,16 +170,10 @@ The tax treatment of the Land Rover Defender Commercial regarding capital allowa
 
 First-year allowances (FYA) provide businesses with an opportunity to claim a higher percentage of the asset’s value against their taxable profits in the first year of purchase. For the Land Rover Defender Commercial, the following considerations apply:
 
-1.  Super deduction: From April 1, 2021, to March 31, 2023, companies can benefit from a super deduction first-year allowance of 130% on new qualifying plant and machinery purchases. This temporary tax break is designed to stimulate capital spending as the UK recovers from the COVID-19 disruption.
-2.  Eligibility: The super deduction is only available to companies. Sole traders and partnerships do not qualify and must rely on existing Annual Investment Allowance (AIA) tax relief.
-3.  Qualifying expenditure: Only new and unused assets qualify for the super deduction. The Land Rover Defender Commercial, if purchased new during this period, may be eligible.
-4.  Commercial vehicles: While cars are excluded from the super deduction, commercial vehicles and vans do qualify for the relief. The classification of the Defender Commercial as a van is crucial for this purpose.
-5.  Example calculation: For a Land Rover Defender 110 Hard Top SE (Commercial Vehicle) with an on-the-road price of £59,715:
-    -   VAT Recoverable: £9,953
-    -   Asset Value: £40,048
-    -   Super Deduction Value: £52,062
-    -   Corporation Tax Saving in First Year: £9,892
-    -   True Cost of Vehicle to Company: £39,870
+1.  Annual investment allowance: businesses can claim up to £1 million of the cost of most plant and machinery against profits (business cars are excluded). The temporary super deduction ended on 31 March 2023.
+2.  First-year allowance: a 40% first-year allowance applies to qualifying expenditure incurred on or after 1 January 2026.
+3.  Qualifying expenditure: whether the Defender Commercial qualifies depends on its classification, so check HMRC guidance for your circumstances.
+4.  Commercial vehicles: business cars are excluded from the annual investment allowance, while vans can qualify. The classification of the Defender Commercial as a van is crucial for this purpose.
 
 ### Writing down allowances
 
@@ -185,13 +181,13 @@ Writing down allowances (WDA) apply when first-year allowances are not available
 
 1.  Classification impact: The vehicle’s classification as a van or car significantly affects the WDA rate. Vans typically qualify for more favorable treatment.
 2.  Emissions consideration: If classified as a car, the WDA rate depends on CO2 emissions. High-emission vehicles may only qualify for a 10% per annum WDA.
-3.  Main pool vs. special rate pool: Vans and commercial vehicles usually enter the main pool, attracting an 18% WDA. Cars with higher CO2 emissions enter the special rate pool with a 6% WDA.
+3.  Main pool vs. special rate pool: Vans and commercial vehicles usually enter the main pool, where the WDA is 14% from 1 April 2026 for Corporation Tax (6 April 2026 for Income Tax), previously 18%. Cars with higher CO2 emissions enter the special rate pool with a 6% WDA.
 
 ### Impact on business taxes
 
 The capital allowances and writing down allowances for the Land Rover Defender Commercial have a substantial impact on business taxes:
 
-1.  Corporation tax savings: The super deduction can lead to significant corporation tax savings in the first year. In the example provided, the tax saving is £9,892.
+1.  Corporation tax savings: first-year allowances can bring corporation tax savings in the first year, depending on how the vehicle is classified.
 2.  Ongoing tax relief: After the first year, businesses can continue to claim WDAs on the remaining balance, reducing taxable profits over time.
 3.  VAT considerations: VAT-registered businesses may be able to reclaim the VAT on the purchase, further reducing the overall cost.
 4.  Private use adjustments: If there is any private use of the vehicle, adjustments may be necessary to the capital allowances claimed.
