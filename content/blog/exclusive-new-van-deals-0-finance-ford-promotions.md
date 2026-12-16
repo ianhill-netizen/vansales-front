@@ -53,7 +53,7 @@ In summary, 0% Finance is an attractive option for those who can manage the init
 
 ### Latest Deals and Discounts
 
-Ford is currently offering a variety of promotions that make its range of commercial vehicles even more appealing. Both deals are available on Ford Options over a 4-year period, valid until 30 September 2024. These promotions are designed to make the transition to electric vehicles more affordable for businesses looking to reduce their carbon footprint and operating costs.
+Ford is currently offering a variety of promotions that make its range of commercial vehicles even more appealing. These promotions are designed to make the transition to electric vehicles more affordable for businesses looking to reduce their carbon footprint and operating costs.
 
 Additionally, Ford is providing a significant incentive for buyers interested in new all-electric commercial vehicles, including the E-Transit models.
 

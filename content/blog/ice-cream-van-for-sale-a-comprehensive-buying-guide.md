@@ -33,11 +33,11 @@ Deciding between a new or pre-owned ice cream van is a pivotal choice for entrep
 
 ### Pros and Cons of New Ice Cream Vans
 
-Purchasing a new ice cream van, such as those available from producers like Whitby Morrison, allows buyers to customise their vehicle with a bespoke choice of equipment and specifications. However, the high initial investment is a significant consideration, especially for new entrants in the market. Buy a new van
+Purchasing a new ice cream van, such as those available from producers like Whitby Morrison, allows buyers to customise their vehicle with a bespoke choice of equipment and specifications. Buy a new van
 
 ### Advantages and Disadvantages of Pre-owned Ice Cream Vans
 
-However, potential buyers must be vigilant about the van’s condition. Issues such as mechanical reliability and outdated equipment can lead to additional costs. For instance, a used van might require upgrades or replacements to meet current health and safety standards or to install specific features aligned with the business’s needs. Furthermore, the lack of warranty and possible non-compliance with the latest environmental regulations are drawbacks that need careful consideration.
+Potential buyers must be vigilant about the van’s condition. Issues such as mechanical reliability and outdated equipment can lead to additional costs. For instance, a used van might require upgrades or replacements to meet current health and safety standards or to install specific features aligned with the business’s needs. Furthermore, the lack of warranty and possible non-compliance with the latest environmental regulations are drawbacks that need careful consideration.
 
 ### Evaluating the Condition of a Used Van Sales
 

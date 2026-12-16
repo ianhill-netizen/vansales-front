@@ -61,7 +61,7 @@ The Land Rover Defender Commercial offers a range of pricing options to suit var
 
 ### 90 Hard Top Pricing
 
-However, it’s important to note that the final cost can increase significantly depending on the chosen options and specifications.
+The final cost can increase significantly depending on the chosen options and specifications.
 
 !Land Rover Defender Commercial Price Guide
 
