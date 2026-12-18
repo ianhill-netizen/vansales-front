@@ -11,11 +11,11 @@ import { SELL_SIGNUP_URL } from "@/lib/site";
 import { SellLink } from "./sell-link";
 
 const VAN_BODY_TYPES = [
-  { href: "/used-vans/body-type/panel-van-for-sale",    label: "Panel vans for sale" },
-  { href: "/used-vans/body-type/luton-for-sale",        label: "Luton vans for sale" },
-  { href: "/used-vans/body-type/tipper-for-sale",       label: "Tipper vans for sale" },
-  { href: "/used-vans/body-type/dropside-for-sale",     label: "Dropside vans for sale" },
-  { href: "/used-vans/body-type/crew-van-for-sale",     label: "Crew cab vans for sale" },
+  { href: "/used-vans/body-type/panel-van-for-sale",    label: "Panel vans" },
+  { href: "/used-vans/body-type/luton-for-sale",        label: "Luton vans" },
+  { href: "/used-vans/body-type/tipper-for-sale",       label: "Tipper vans" },
+  { href: "/used-vans/body-type/dropside-for-sale",     label: "Dropside vans" },
+  { href: "/used-vans/body-type/crew-van-for-sale",     label: "Crew cab vans" },
   { href: "/used-vans/body-type/pickup-for-sale",       label: "Pickup trucks for sale" },
   { href: "/used-vans/body-type/minibus-for-sale",      label: "Minibuses for sale" },
   { href: "/used-vans/body-type/chassis-cab-for-sale",  label: "Chassis cabs for sale" },
@@ -159,7 +159,7 @@ function VansForSaleDropdown({
             </p>
             {POPULAR_MAKES.map((m) => (
               <Link key={m.slug} href={makeVansPath(m.slug)} className={DROP_ITEM_CLS} onClick={onClose}>
-                {m.name} vans for sale
+                {m.name}
               </Link>
             ))}
             <Link href="/vans" className={`${DROP_ITEM_CLS} mt-1 border-t border-border font-semibold text-brand-600 hover:text-brand-700`} onClick={onClose}>
