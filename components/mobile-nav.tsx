@@ -10,13 +10,13 @@ import { Logo } from "./brand";
 
 const BODY_TYPE_LINKS = [
   { href: "/new-vans", label: "New vans" },
-  { href: "/vans", label: "All vans for sale" },
-  { href: "/vans-for-sale", label: "Vans for sale UK" },
-  { href: "/used-vans/body-type/panel-van-for-sale", label: "Panel vans for sale" },
-  { href: "/used-vans/body-type/luton-for-sale", label: "Luton vans for sale" },
-  { href: "/used-vans/body-type/tipper-for-sale", label: "Tipper vans for sale" },
-  { href: "/used-vans/body-type/dropside-for-sale", label: "Dropside vans for sale" },
-  { href: "/used-vans/body-type/crew-van-for-sale", label: "Crew cab vans for sale" },
+  { href: "/vans", label: "All vans" },
+  { href: "/vans-for-sale", label: "Vans UK" },
+  { href: "/used-vans/body-type/panel-van-for-sale", label: "Panel vans" },
+  { href: "/used-vans/body-type/luton-for-sale", label: "Luton vans" },
+  { href: "/used-vans/body-type/tipper-for-sale", label: "Tipper vans" },
+  { href: "/used-vans/body-type/dropside-for-sale", label: "Dropside vans" },
+  { href: "/used-vans/body-type/crew-van-for-sale", label: "Crew cab vans" },
   { href: "/used-vans/body-type/pickup-for-sale", label: "Pickup trucks for sale" },
   { href: "/used-vans/body-type/minibus-for-sale", label: "Minibuses for sale" },
   { href: "/used-vans/body-type/chassis-cab-for-sale", label: "Chassis cabs for sale" },
@@ -24,7 +24,7 @@ const BODY_TYPE_LINKS = [
 
 const MAKE_LINKS = POPULAR_MAKES.map((m) => ({
   href: makeVansPath(m.slug),
-  label: `${m.name} vans for sale`,
+  label: m.name,
 }));
 
 /* Mirror of header.tsx nav — mobile sections. */
