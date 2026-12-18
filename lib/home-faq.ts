@@ -20,6 +20,26 @@ export const HOME_FAQ: ReadonlyArray<{ q: string; a: string }> = [
     q: "Can I search vans near me?",
     a: "Yes. Enter your postcode or use the near-me option to see vans closest to you first, or open the map and drag it around to see what is nearby. You can also set a search radius.",
   },
+  {
+    q: "What does HPI-checked mean?",
+    a: "An HPI check is a vehicle history report run from the registration. It shows whether a van has outstanding finance, has been recorded as stolen or written off, has changed registration number or colour, or has a mileage history that does not add up. Vans that have had the check carry an HPI badge.",
+  },
+  {
+    q: "How do I buy a van from Vansales.com?",
+    a: "Search by make, body type or postcode, open an advert and send an enquiry. It goes straight to the seller, who arranges the viewing, the test drive and the sale. Vansales.com does not sit between you and the seller.",
+  },
+  {
+    q: "How do dealers get their stock on Vansales.com?",
+    a: "Send the stock feed you already produce, from AutoTrader, eBay Motors, Pinewood, Dragon2000, Click Dealer, GForces or a CSV, and your vans appear on your own dealer page. There is no re-keying.",
+  },
+  {
+    q: "What should I check before buying a used van?",
+    a: "Check the V5C logbook, run a history check, read the MOT history online, ask for the service record, inspect the load area and take a test drive. Also confirm whether the price includes VAT.",
+  },
+  {
+    q: "Are electric vans cheaper to run?",
+    a: "Usually, on predictable daily routes, because electricity costs less per mile than diesel and electric vans are exempt from the ULEZ charge. Check the real-world range with a load on board against your longest day before you buy.",
+  },
 ];
 
 export function homeFaqSchema() {

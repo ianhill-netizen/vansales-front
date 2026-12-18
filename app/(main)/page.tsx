@@ -8,6 +8,7 @@ import Image from "next/image";
 import { WhyVansales } from "@/components/home/why-vansales";
 import { UsedVanSalesCopy } from "@/components/home/used-van-sales-copy";
 import { HomeFaq } from "@/components/home/home-faq";
+import { VanBuyingGuide } from "@/components/home/van-buying-guide";
 import { spreadBySeller } from "@/lib/listings/spread";
 import { getLiveModelPageSlugs } from "@/lib/content/model-pages";
 import { getLiveBodyTypeSlugs } from "@/lib/content/body-type-pages";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     title: "Van Sales UK | Used Vans for Sale | Vansales.com",
-    description: "Van sales across the UK. Search used vans for sale from dealers and private sellers. HPI-checked, real photos, no hidden fees.",
+    description: "Van sales across the UK: used vans from dealers and private sellers. HPI-checked, real photos, no hidden fees.",
     url: absUrl("/"),
     type: "website",
   },
@@ -55,13 +56,21 @@ export default async function HomePage() {
     getLiveBodyTypeSlugs().catch(() => new Set<string>()),
   ]);
   // Four cards spread across different sellers where the newest stock allows it (see spreadBySeller); otherwise the four newest, as before.
-  const listings = spreadBySeller(newest, 4);
+  // A feed can carry the same advert twice (same title and price from one seller), which showed as a repeated card heading: keep the first of each.
+  const seenAdverts = new Set<string>();
+  const distinctNewest = newest.filter((l) => {
+    const k = `${l.seller.name.trim().toLowerCase()}|${`${l.make} ${l.model} ${l.derivative ?? ""}`.trim().toLowerCase()}|${l.price ?? ""}|${l.year ?? ""}|${l.mileage ?? ""}`;
+    if (seenAdverts.has(k)) return false;
+    seenAdverts.add(k);
+    return true;
+  });
+  const listings = spreadBySeller(distinctNewest, 4);
 
   // Real counts from the same sources the search uses.
   const dealerNames = new Set(all.listings.filter((l) => l.seller_type === "dealer").map((l) => l.seller.name));
   const privateCount = all.listings.filter((l) => l.seller_type === "private").length;
   const stats = [
-    { value: all.total, label: "Vans for sale" },
+    { value: all.total, label: "Vans in stock" },
     { value: dealerNames.size, label: dealerNames.size === 1 ? "Dealer" : "Dealers" },
     { value: privateCount, label: "Private adverts" },
     { value: facets.makes.length, label: "Makes in stock" },
@@ -110,8 +119,7 @@ export default async function HomePage() {
             Find the right van. No nonsense.
           </p>
           <p className="mt-2 max-w-2xl text-[length:var(--text-md)] text-white/85">
-            Vansales.com is the UK&apos;s independent van sales marketplace. Browse thousands of used vans for sale across the UK, from franchised dealers, independent van sales specialists and private sellers.{" "}
-            {all.total > 1000 ? "Thousands of used vans" : "Used vans"} from UK dealers and private sellers. Real photos, honest listings, and an HPI badge on every van that has been checked.
+            Vansales.com is the UK&apos;s independent van sales marketplace. Looking for a van for sale near you? Browse used vans from franchised dealers, independent specialists and private sellers across the UK. Real photos, honest listings, and an HPI badge on every van that has been checked.
           </p>
 
           {/* Two halves: the search (unchanged) and a map preview. Stacked on mobile, side by side from lg. */}
@@ -155,6 +163,7 @@ export default async function HomePage() {
 
       <UsedVanSalesCopy liveModelSlugs={liveModelSlugs} liveBodyTypeSlugs={liveBodyTypeSlugs} />
       <WhyVansales />
+      <VanBuyingGuide liveModelSlugs={liveModelSlugs} liveBodyTypeSlugs={liveBodyTypeSlugs} />
 
       {/* ── STATS ────────────────────────────────────────────────────────── */}
       {all.total >= 10 && (
@@ -186,7 +195,7 @@ export default async function HomePage() {
                       className="group inline-flex items-center gap-2 whitespace-nowrap rounded-[var(--radius-pill)] border border-border bg-white py-1.5 pl-2 pr-4 text-[length:var(--text-sm)] font-semibold text-ink-700 transition-colors hover:border-brand-300 hover:text-brand-700"
                     >
                       <MakeLogo make={slug} name={m.value} size={28} />
-                      {m.value} vans for sale
+                      {m.value}
                       <span className="font-mono text-[length:var(--text-xs)] font-normal text-ink-400">{m.count}</span>
                     </Link>
                   </li>

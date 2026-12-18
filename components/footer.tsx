@@ -161,7 +161,7 @@ export async function Footer() {
           </p>
           {chipGroups.map((g) => (
             <div key={g.title} className="mt-6">
-              <h2 className="font-mono text-[length:var(--text-xs)] font-semibold uppercase tracking-[var(--tracking-eyebrow)] text-ink-500">{g.title}</h2>
+              <p className="font-mono text-[length:var(--text-xs)] font-semibold uppercase tracking-[var(--tracking-eyebrow)] text-ink-500">{g.title}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {g.links.map((m) => (
                   <Link
