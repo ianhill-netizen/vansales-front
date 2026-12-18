@@ -15,15 +15,15 @@ const MODEL_ANCHORS: ReadonlyArray<readonly [string, string, string]> = [
   ["Renault Trafic for sale", "renault", "trafic"],
 ];
 const BODY_ANCHORS: ReadonlyArray<readonly [string, string]> = [
-  ["crew cab vans for sale", "crew-van"],
-  ["tipper vans for sale", "tipper"],
-  ["dropside vans for sale", "dropside"],
-  ["Luton vans for sale", "luton"],
+  ["crew cab vans", "crew-van"],
+  ["tipper vans", "tipper"],
+  ["dropside vans", "dropside"],
+  ["Luton vans", "luton"],
 ];
-// "small vans for sale" and "automatic vans for sale" have no page in the app, so they are not linked.
+// "small vans" and "automatic vans" have no page in the app, so they are not linked.
 const FIXED_ANCHORS: readonly Anchor[] = [
-  { label: "electric vans for sale", href: "/electric-vans" },
-  { label: "pickup trucks for sale", href: "/used-vans/body-type/pickup-for-sale" },
+  { label: "electric vans", href: "/electric-vans" },
+  { label: "pickup trucks", href: "/used-vans/body-type/pickup-for-sale" },
 ];
 
 function List({ items }: { items: Anchor[] }) {
