@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow, Button } from "@/components/ui";
@@ -56,6 +57,7 @@ export async function GeoPage({ node }: { node: GeoNode }) {
   const [body, area, liveModels] = await Promise.all([
     getGeoBody(node.key), areaData(node), getLiveModelPageSlugs().catch(() => new Set<string>()),
   ]);
+  if (body.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (body.status === "unavailable") throw new Error(`vansales-backend content API unavailable for ${node.key}`);
   if (body.status !== "ok") notFound();
 

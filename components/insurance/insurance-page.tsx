@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,6 +25,7 @@ const PROSE = "prose-vs max-w-3xl space-y-4 text-[length:var(--text-md)] leading
 /** Information only. The hub shows its own static sections (children) and the Gemini guide when it is published; a topic page is a 404 until its guide is. */
 export async function InsurancePage({ page, isHub, children }: { page: Page; isHub?: boolean; children?: ReactNode }) {
   const res = await getAccessoryBody(page.backendSlug);
+  if (res.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (res.status === "unavailable") throw new Error(`vansales-backend content API unavailable for ${page.backendSlug}`);
   if (res.status !== "ok" && !isHub) notFound();
   const body = res.status === "ok" ? res : null;

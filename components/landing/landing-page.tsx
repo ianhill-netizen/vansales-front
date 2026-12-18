@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import { FinanceDisclosureText } from "@/components/finance/finance-disclosure-text";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -25,6 +26,7 @@ export function landingMetadata(d: LandingDef): Metadata {
 
 export async function LandingPage({ def }: { def: LandingDef }) {
   const res = await getLandingBody(def);
+  if (res.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (res.status === "unavailable") throw new Error(`vansales-backend content API unavailable for ${def.backendSlug}`);
   if (res.status !== "ok") notFound();
   const buying = def.kind === "buying";

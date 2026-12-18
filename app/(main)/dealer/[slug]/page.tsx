@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import { DealerLogo } from "@/components/dealer-logo";
 import { dealerDisplayName } from "@/lib/dealers/display-name";
 import { dealerDescription, dealerFacts, dealerTitle, dealerIndexable, nearestDealers, regionPageFor, townLabel, townSlug } from "@/lib/dealers/places";
@@ -177,6 +178,7 @@ export default async function DealerPage({ params }: { params: Promise<Params> }
     : await safeDb("dealer lookup", () => prisma.dealer.findUnique({ where: { slug } }), null);
 
   if (!dealer && !apiDealer && !dbDealer) {
+    if (apiResult?.kind === "error") await bailOutOfPrerenderIfBuilding("API unavailable");
     if (apiResult?.kind === "error") throw new Error(`Dealer API unavailable for ${slug}`);
     notFound();
   }

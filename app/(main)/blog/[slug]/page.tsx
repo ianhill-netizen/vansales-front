@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import { autoLink } from "@/lib/content/auto-link";
 import { NewVanArticleLinks } from "@/components/new-van-article-links";
@@ -42,6 +43,7 @@ async function loadPost(slug: string): Promise<PostView | null> {
   }
   const r = await getBackendGuide(slug);
   if (r.status === "missing") return null;
+  if (r.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (r.status === "unavailable") throw new Error(`guide ${slug} could not be fetched from the API`);
   const g = r.guide;
   return { title: g.h1, metaTitle: g.metaTitle, date: g.date, description: g.description, heroImage: g.heroUrl ?? undefined, heroAlt: g.images.find((i) => i.role === "hero")?.alt || g.h1, html: bodyWithImages(g), fromBackend: true };
