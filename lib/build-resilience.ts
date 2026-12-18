@@ -1,5 +1,3 @@
-import { connection } from "next/server";
-
 /** True while `next build` is running (set by Next itself). */
 export function isBuildPhase(env: Record<string, string | undefined> = process.env): boolean {
   return env.NEXT_PHASE === "phase-production-build";
@@ -13,5 +11,6 @@ export function isBuildPhase(env: Record<string, string | undefined> = process.e
 export async function bailOutOfPrerenderIfBuilding(reason: string): Promise<void> {
   if (!isBuildPhase()) return;
   console.warn(`[build] ${reason}: rendering on demand instead of prerendering`);
+  const { connection } = await import("next/server");
   await connection();   // throws the framework's dynamic-bailout signal during static generation
 }
