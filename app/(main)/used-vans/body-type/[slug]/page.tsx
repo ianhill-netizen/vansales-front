@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,6 +36,7 @@ async function load(params: Promise<Params>) {
   const api = def ? def.slug : slug;
   if (!def) return null;
   const res = await getBodyTypePage(api);
+  if (res.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (res.status === "unavailable") throw new Error(`vansales-backend body-type API unavailable for ${slug}`);
   if (res.status !== "ok") return null;
   return { def, page: res.page };

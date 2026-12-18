@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,6 +36,7 @@ async function load(params: Promise<Params>) {
   const m = findUsedVanModelByParam(make, model);   // only /{model}-for-sale is a page; the old URL is a 301 in next.config.ts
   if (!m) return null;
   const res = await getModelPage(m.pageSlug);
+  if (res.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (res.status === "unavailable") throw new Error(`vansales-backend content API unavailable for ${m.pageSlug}`);
   if (res.status !== "ok") return null;
   return { m, page: res.page };

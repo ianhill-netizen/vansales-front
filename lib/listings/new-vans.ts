@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import { fetchNewVanListings } from "./sources/vansales";
 import { hasCardPhoto } from "./photo";
 import { getListings } from "./client";
@@ -15,7 +16,11 @@ import type { Listing } from "./types";
  * Dormant by design: until the importer has run there are none, and the pages say so honestly (noindex while empty).
  */
 export const getNewVans = cache(async (): Promise<Listing[]> => {
-  const all = await fetchNewVanListings();
+  const all = await fetchNewVanListings().catch(async (err: unknown) => {
+    await bailOutOfPrerenderIfBuilding(`new vans fetch failed (${err instanceof Error ? err.message : "unknown"})`);
+    throw err;
+  });
+
   const vans = all.filter((l) => l.condition === "new" && l.new_van && hasCardPhoto(l));   // same "no photo, no card" rule as the used grids
   // Where Swiss Vans has live stock of the model, the card shows that van's real photo, not the generic one. A stock lookup failure keeps the generic images (never breaks the page).
   const stock = await getListings({ dealer: SWISS_VANS_SLUG }).then((r) => r.listings.filter(isSwissVans)).catch(() => []);

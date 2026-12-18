@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import { unstable_cache } from "next/cache";
 import type {
   Listing,
@@ -137,6 +138,7 @@ async function loadAllUncached(): Promise<{
     const extras = await extrasP;
     // Feed down AND no last-good copy (cold instance): rendering now would bake an EMPTY 200 page ("0 vans", indexable) into ISR / serve it to Googlebot. Fail the render instead: ISR keeps the previous good page and retries,
     // and a dynamic page answers 5xx, which Google treats as temporary and does not drop from the index.
+    if (extras.degraded && extras.listings.length === 0) await bailOutOfPrerenderIfBuilding("stock feed unavailable");
     if (extras.degraded && extras.listings.length === 0) throw new Error("stock feed unavailable and no last-good catalogue: refusing to render an empty page");
     // Validity, not just "has a URL": a lead image must really resolve to a 200 image that is not a placeholder (a "no photo" frame is a valid 200). Done once here, so every grid, count, facet and the sitemap agree.
     // USED only, by construction: new vans come from lib/listings/new-vans.ts (their own fetch), so no used grid, count, facet, sitemap or feed can ever include one.

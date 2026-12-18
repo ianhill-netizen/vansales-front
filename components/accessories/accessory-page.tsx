@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,6 +38,7 @@ type Extras = {
 
 export async function AccessoryPage({ page, isHub, parent, photos, childLinks }: { page: Page; isHub?: boolean } & Extras) {
   const res = await getAccessoryBody(page.backendSlug);
+  if (res.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (res.status === "unavailable") throw new Error(`vansales-backend content API unavailable for ${page.backendSlug}`);
   if (res.status !== "ok") notFound();
   const stock = page.stock ? (await getListings({ status: "active" })).listings.filter((l) => page.stock!.match.test(haystack(l))) : [];

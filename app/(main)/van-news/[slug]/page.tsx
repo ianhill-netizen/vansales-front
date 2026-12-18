@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import { autoLink } from "@/lib/content/auto-link";
 import { NewVanArticleLinks } from "@/components/new-van-article-links";
@@ -29,6 +30,7 @@ type Props = { params: Promise<{ slug: string }> };
 // A slug the API has not published is a 404; an unreachable API errors the render instead of caching a 404.
 async function load(slug: string) {
   const r = await getVanNewsArticle(slug);
+  if (r.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (r.status === "unavailable") throw new Error(`van news article ${slug} could not be fetched from the API`);
   return r.status === "ok" ? r.article : null;
 }

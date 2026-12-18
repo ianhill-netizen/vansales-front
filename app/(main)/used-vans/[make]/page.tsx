@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,6 +43,7 @@ export default async function UsedVansMake({ params }: { params: Promise<Params>
   const { make: makeSlug } = await params;
   const models = usedVanModelsOfMake(makeSlug);
   const hubRes = await getMakeHub(makeSlug);
+  if (hubRes.status === "unavailable" && models.length === 0) await bailOutOfPrerenderIfBuilding("API unavailable");
   if (hubRes.status === "unavailable" && models.length === 0) throw new Error(`vansales-backend content API unavailable for make hub ${makeSlug}`);
   const hub = hubRes.status === "ok" ? hubRes.hub : null;
   if (models.length === 0 && !hub) notFound();

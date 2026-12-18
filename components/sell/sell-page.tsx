@@ -1,3 +1,4 @@
+import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,6 +25,7 @@ export async function SellPage({ slug }: { slug: string }) {
   const d = findSellPage(slug);
   if (!d) notFound();
   const res = await getSellPageBody(slug);
+  if (res.status === "unavailable") await bailOutOfPrerenderIfBuilding("API unavailable");
   if (res.status === "unavailable") throw new Error(`vansales-backend sell page API unavailable for ${slug}`);
   if (res.status !== "ok") notFound();
   const others = SELL_PAGES.filter((p) => p.slug !== slug);
