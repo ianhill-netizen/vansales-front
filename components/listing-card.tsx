@@ -189,6 +189,7 @@ export function ListingCard({
         <h3 className="font-display text-[length:var(--text-base)] font-bold leading-[1.2] text-ink-900">
           <Link href={listingPath(listing)} className="after:absolute after:inset-0">
             <span className="line-clamp-2">{title}</span>
+            {subtitle && <span className="sr-only"> ({subtitle})</span>}
           </Link>
         </h3>
 
