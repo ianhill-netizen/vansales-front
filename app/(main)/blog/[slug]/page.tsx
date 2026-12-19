@@ -1,4 +1,5 @@
 import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
+import { isBucketImage } from "@/lib/images/optimised";
 import type { Metadata } from "next";
 import { autoLink } from "@/lib/content/auto-link";
 import { NewVanArticleLinks } from "@/components/new-van-article-links";
@@ -192,7 +193,8 @@ export default async function BlogPostPage({ params }: Props) {
                   className="object-cover"
                   sizes="(max-width: 48rem) 100vw, 48rem"
                   priority
-                  unoptimized={post.fromBackend}
+                  quality={70}
+                  unoptimized={post.fromBackend && !isBucketImage(post.heroImage)}   // the optimiser only fetches from the photo bucket; a backend picture hosted elsewhere is served as it is
                 />
               </div>
             )}

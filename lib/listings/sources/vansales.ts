@@ -170,6 +170,14 @@ async function getJson<T>(path: string, tags: string[] = ["vansales-private"]): 
 }
 
 /** Like getJson, but a failed page (429 rate limit, 5xx, timeout) THROWS instead of reading as "nothing there": a list fetch that silently came back empty looked like "no stock" and was cached. */
+/** Every page of a paginated feed. Page 1 says how many there are; the rest are asked for together (they used to be fetched one after another, 13 round trips for the new vans). Same rows, same order, same MAX_PAGES cap; any failed page throws. */
+async function getAllPages<T>(pathFor: (page: number) => string, tags: string[]): Promise<T[]> {
+  const first = await getListJson<{ data: T[]; last_page: number }>(pathFor(1), tags);
+  const last = Math.min(Math.max(first.last_page, 1), MAX_PAGES);
+  const rest = await Promise.all(Array.from({ length: last - 1 }, (_, i) => getListJson<{ data: T[] }>(pathFor(i + 2), tags)));
+  return [first.data, ...rest.map((r) => r.data)].flat();
+}
+
 async function getListJson<T>(path: string, tags: string[]): Promise<T> {
   const res = await fetch(`${BASE}${path}`, { headers: apiHeaders(), next: { revalidate: REVALIDATE, tags }, signal: AbortSignal.timeout(8_000) });
   if (!res.ok) throw new Error(`vansales API ${res.status} for ${path}`);
@@ -178,13 +186,7 @@ async function getListJson<T>(path: string, tags: string[]): Promise<T> {
 
 /** Every active private advert (the catalogue is merged in memory, like the other sources). A failed page throws: the loader (client.ts) marks the catalogue degraded and keeps serving the last good one. */
 export async function fetchPrivateSellerListings(): Promise<Listing[]> {
-  const out: Listing[] = [];
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?seller_type=private&condition=used&page=${page}`, ["vansales-private"]);
-    out.push(...body.data.map(toListing));
-    if (page >= body.last_page) break;
-  }
-  return out;
+  return (await getAllPages<ApiCard>((page) => `/api/public/listings?seller_type=private&condition=used&page=${page}`, ["vansales-private"])).map(toListing);
 }
 
 export type ListingState = { state: "active" | "hidden" | "unknown" } | { state: "gone"; make: string | null; model: string | null };
@@ -230,13 +232,8 @@ export function dealerAdvertCardToListing(card: unknown): Listing | null {
 
 /** Every active dealer portal advert (leftover legacy rows in the same feed are skipped). A failed page throws, as for the private feed. */
 export async function fetchDealerPortalListings(): Promise<Listing[]> {
-  const out: Listing[] = [];
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?seller_type=dealer&condition=used&page=${page}`, ["vansales-dealer"]);
-    for (const c of body.data) if (isDealerAdvert(c)) out.push(toListing(c));
-    if (page >= body.last_page) break;
-  }
-  return out;
+  const cards = await getAllPages<ApiCard>((page) => `/api/public/listings?seller_type=dealer&condition=used&page=${page}`, ["vansales-dealer"]);
+  return cards.filter(isDealerAdvert).map(toListing);
 }
 
 /** One dealer portal advert by its front-end slug ("dealer-<backend slug>"). Null if it is not (or no longer) active, or is a leftover legacy row. */
@@ -265,11 +262,6 @@ export async function withBestBasis(listings: Listing[]): Promise<Listing[]> {
 
 /** Every active NEW van offer (Swiss Vans only; one per product, see vansales-backend SwissVansNewSync). A SEPARATE fetch from the used catalogue (loadAll never sees these). A failed page throws, as for the used feeds. */
 export async function fetchNewVanListings(): Promise<Listing[]> {
-  const out: Listing[] = [];
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const body = await getListJson<{ data: ApiCard[]; last_page: number }>(`/api/public/listings?condition=new&page=${page}`, ["vansales-new"]);
-    for (const c of body.data) if (c.is_new === true && isDealerAdvert(c)) out.push(toListing(c));
-    if (page >= body.last_page) break;
-  }
-  return withBestBasis(out);
+  const cards = await getAllPages<ApiCard>((page) => `/api/public/listings?condition=new&page=${page}`, ["vansales-new"]);
+  return withBestBasis(cards.filter((c) => c.is_new === true && isDealerAdvert(c)).map(toListing));
 }
