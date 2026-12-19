@@ -129,7 +129,7 @@ export default async function MakePage({
           <div className="group mt-2 flex items-center gap-3">
             <MakeLogo make={make} name={makeName} size={56} colour />
             <h1 className="font-display text-[length:var(--text-3xl)] font-extrabold leading-tight text-ink-900">
-              Used {makeName} Vans For Sale
+              {makeName} Vans For Sale
             </h1>
           </div>
           <p className="mt-2 text-[length:var(--text-md)] text-ink-600">
@@ -138,7 +138,7 @@ export default async function MakePage({
           </p>
           <p className="mt-3 max-w-3xl text-[length:var(--text-md)] leading-relaxed text-ink-600">{makeIntro(makeName, stat, modelStats)}</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href={`/vans?condition=new&q=${encodeURIComponent(makeName)}`} className="rounded-[var(--radius-pill)] border border-border bg-white px-5 py-2 text-[length:var(--text-sm)] font-semibold text-ink-700 hover:border-ink-400">
+            <Link href="/new-vans" className="rounded-[var(--radius-pill)] border border-border bg-white px-5 py-2 text-[length:var(--text-sm)] font-semibold text-ink-700 hover:border-ink-400">
               New {makeName}
             </Link>{" "}
             <Link href={`/vans?condition=used&q=${encodeURIComponent(makeName)}`} className="rounded-[var(--radius-pill)] border border-border bg-white px-5 py-2 text-[length:var(--text-sm)] font-semibold text-ink-700 hover:border-ink-400">
