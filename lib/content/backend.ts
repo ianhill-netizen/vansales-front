@@ -8,6 +8,7 @@
 import { escapeHtml, safeImageUrl, sanitizeGuideHtml } from "@/lib/content/sanitize";
 import { LANDING_BACKEND_SLUGS } from "@/lib/landing-pages";
 import { apiHeaders } from "@/lib/api-headers";
+import { optimisedImg } from "@/lib/images/optimised";
 import { retryDelayMs } from "@/lib/content/retry";
 
 const BASE = (process.env.VANSALES_API_URL || process.env.NEXT_PUBLIC_VANSALES_API_URL || "https://api.vansales.com").replace(/\/$/, "");
@@ -151,8 +152,10 @@ const norm = (s: string) => s.toLowerCase().replace(/<[^>]*>/g, "").replace(/&[a
 export function bodyWithImages(guide: BackendGuide): string {
   const pics = guide.images.filter((i) => i.role !== "hero" && i.url !== guide.heroUrl);
   let html = guide.bodyHtml;
-  const figure = (i: BackendImage) =>
-    `<figure class="my-6"><img src="${escapeHtml(i.url)}" alt="${escapeHtml(i.alt)}" loading="lazy" decoding="async" class="w-full rounded-lg" />${i.caption ? `<figcaption class="mt-2 text-sm text-ink-500">${escapeHtml(i.caption)}</figcaption>` : ""}</figure>`;
+  const figure = (i: BackendImage) => {
+    const o = optimisedImg(i.url);
+    return `<figure class="my-6"><img src="${escapeHtml(o.src)}"${o.srcSet ? ` srcset="${escapeHtml(o.srcSet)}" sizes="${escapeHtml(o.sizes ?? "100vw")}"` : ""} alt="${escapeHtml(i.alt)}" loading="lazy" decoding="async" class="w-full rounded-lg" />${i.caption ? `<figcaption class="mt-2 text-sm text-ink-500">${escapeHtml(i.caption)}</figcaption>` : ""}</figure>`;
+  };
   const rest: BackendImage[] = [];
   for (const p of pics) {
     let placed = false;

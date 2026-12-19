@@ -66,7 +66,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   )}, ${titleCase(listing.fuel)}, ${titleCase(listing.transmission)}. ${listing.van_spec.body_style} on ${SITE.name}.`;
   // A new van: canonical to the matching swissvans.com page, or noindex when it has none and duplicates another offer (lib/listings/new-van-format.ts newVanSeo).
   const storedUrl = listing.new_van?.source_url;
-  const nv = listing.new_van ? newVanSeo(listing, await getNewVans().catch(() => []), `/listing/${slug}`, storedUrl?.startsWith("https://www.swissvans.com/") ? await resolveSwissProductUrl(storedUrl) : undefined) : null;
+  const resolved = storedUrl?.startsWith("https://www.swissvans.com/") ? await resolveSwissProductUrl(storedUrl) : undefined;
+  // The whole new-van catalogue (13 sequential pages plus the used stock) is only needed to spot a near-duplicate offer, and a listing with a swissvans.com canonical never reaches that check: skip the fetch for it.
+  const needsCatalogue = !!listing.new_van && !resolved;
+  const nv = listing.new_van ? newVanSeo(listing, needsCatalogue ? await getNewVans().catch(() => []) : [], `/listing/${slug}`, resolved) : null;
   const canonical = nv?.canonical ?? `/listing/${slug}`;
   const ogImage = absUrl(`/api/og/${slug}`);
   return {

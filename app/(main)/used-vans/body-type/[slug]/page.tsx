@@ -1,4 +1,5 @@
 import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
+import { optimisedImg } from "@/lib/images/optimised";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -123,7 +124,7 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
             {page.heroUrl && (
               <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-xl)] bg-surface-2 ring-1 ring-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={page.heroUrl} alt={page.heroAlt || `Used ${def.label}`} className="size-full object-cover" fetchPriority="high" />
+                <img {...optimisedImg(page.heroUrl)} alt={page.heroAlt || `Used ${def.label}`} className="size-full object-cover" fetchPriority="high" />
               </div>
             )}
           </div>
@@ -150,7 +151,7 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
           {page.contextUrl && (
             <figure className="my-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={page.contextUrl} alt={page.contextAlt || `Used ${def.label} at work`} loading="lazy" decoding="async" className="w-full rounded-lg" />
+              <img {...optimisedImg(page.contextUrl)} alt={page.contextAlt || `Used ${def.label} at work`} loading="lazy" decoding="async" className="w-full rounded-lg" />
             </figure>
           )}
         </article>
