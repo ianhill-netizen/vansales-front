@@ -15,11 +15,16 @@ export function productSlugFromUrl(sourceUrl: string | null | undefined): string
 
 export interface SwissProduct { descriptionHtml: string | null; specs: { label: string; value: string }[]; reviewCount: number; rating: number | null; balloonAvailable: boolean }
 
+/** The CMS writes its internal links root-relative ("/vw-t7"), which only mean something on swissvans.com: on vansales.com they 404. Point them at the site the copy came from. */
+export function absolutiseSwissLinks(html: string): string {
+  return html.replace(/(\shref\s*=\s*["'])\/(?!\/)/gi, "$1https://www.swissvans.com/");
+}
+
 /** The site's own internal-link paragraphs (data-silo) are swissvans.com navigation, not product copy: dropped, and what is left is sanitised. */
 export function cleanDescription(html: string | null | undefined): string | null {
   if (!html) return null;
   const noSilo = html.replace(/<p[^>]*data-silo[^>]*>[\s\S]*?<\/p>/gi, "");
-  const clean = sanitizeGuideHtml(noSilo).trim();
+  const clean = sanitizeGuideHtml(absolutiseSwissLinks(noSilo)).trim();
   return clean.replace(/<[^>]*>/g, "").trim().length >= 40 ? clean : null;   // a one-line title repeat is not a description
 }
 

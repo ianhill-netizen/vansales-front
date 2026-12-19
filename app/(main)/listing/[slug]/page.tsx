@@ -9,6 +9,7 @@ import { SaveButton } from "@/components/save-button";
 import { HpiCard } from "@/components/hpi-card";
 import { JsonLd } from "@/components/json-ld";
 import { formatMonthly, newVanAvailabilityLd, newVanSeo } from "@/lib/listings/new-van-format";
+import { resolveSwissProductUrl } from "@/lib/listings/resolve-swiss-url";
 import { getNewVans } from "@/lib/listings/new-vans";
 import { NewVanCalculator } from "@/components/new-van-calculator";
 import { fetchSwissProduct, productSlugFromUrl } from "@/lib/listings/swiss-product";
@@ -50,6 +51,9 @@ function listingImageUrl(listing: Listing): string | null {
   return listing.images.find((i) => i.url.startsWith("http"))?.url ?? null;
 }
 
+/** "Advert 79": the advert number is unique to the van, so the title and heading of two vans the feed names identically still differ. */
+const advertTag = (l: Listing) => `Advert ${l.id.split(":").pop()}`;
+
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const { listing } = await getListingBySlug(slug);
@@ -61,11 +65,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     listing.mileage,
   )}, ${titleCase(listing.fuel)}, ${titleCase(listing.transmission)}. ${listing.van_spec.body_style} on ${SITE.name}.`;
   // A new van: canonical to the matching swissvans.com page, or noindex when it has none and duplicates another offer (lib/listings/new-van-format.ts newVanSeo).
-  const nv = listing.new_van ? newVanSeo(listing, await getNewVans().catch(() => []), `/listing/${slug}`) : null;
+  const storedUrl = listing.new_van?.source_url;
+  const nv = listing.new_van ? newVanSeo(listing, await getNewVans().catch(() => []), `/listing/${slug}`, storedUrl?.startsWith("https://www.swissvans.com/") ? await resolveSwissProductUrl(storedUrl) : undefined) : null;
   const canonical = nv?.canonical ?? `/listing/${slug}`;
   const ogImage = absUrl(`/api/og/${slug}`);
   return {
-    title: fitTitle(title, ` · ${SITE.name}`),   // the layout appends " · Vansales"; 60 characters in total
+    title: `${fitTitle(title, ` · ${advertTag(listing)} · ${SITE.name}`)} · ${advertTag(listing)}`,   // the layout appends " · Vansales"; 60 characters in total. The advert number is what tells two vans with the same feed title apart.
     description,
     alternates: { canonical },
     ...(nv?.noindex ? { robots: { index: false, follow: true } } : {}),
@@ -360,7 +365,7 @@ function ListingHeader({ listing, title, displayTown, dealskiManaged }: { listin
         {listing.price_type === "no_vat" && <Badge tone="neutral">No VAT</Badge>}
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
-        <h1 className="font-display text-[length:var(--text-2xl)] font-extrabold leading-tight text-ink-900">{title}</h1>
+        <h1 className="font-display text-[length:var(--text-2xl)] font-extrabold leading-tight text-ink-900">{title}<span className="sr-only"> ({listing.year > 0 ? `${listing.year}, ` : ""}{advertTag(listing).toLowerCase()})</span></h1>
         {listing.source === "vansales" && <SaveButton id={listing.source_id} label />}
       </div>
       <p className="mt-1.5 text-[length:var(--text-sm)] text-ink-500">

@@ -53,8 +53,10 @@ export function availabilityLabel(l: { new_van?: { availability: string; stock_c
  * A listing whose same van already has a swissvans.com page canonicalises to it (cross-domain canonical: that page is the one to rank; this one stays reachable for users).
  * With no such page it keeps a self canonical, unless it is a near-duplicate of another offer (same make, model and spec; only the stock/colour differs), which is noindex,follow.
  */
-export function newVanSeo(l: Listing, all: Listing[], selfPath: string): { canonical: string; noindex: boolean } {
-  const equivalent = l.new_van?.source_url?.startsWith("https://www.swissvans.com/") ? l.new_van.source_url : null;
+export function newVanSeo(l: Listing, all: Listing[], selfPath: string, resolved?: string | null): { canonical: string; noindex: boolean } {
+  // `resolved` is the stored swissvans.com URL after following its redirects (resolve-swiss-url.ts): null = it no longer leads to this van's page. Left out, the stored URL is used as it is.
+  const stored = l.new_van?.source_url?.startsWith("https://www.swissvans.com/") ? l.new_van.source_url : null;
+  const equivalent = resolved === undefined ? stored : stored ? resolved : null;
   if (equivalent) return { canonical: equivalent, noindex: false };
   const key = (x: Listing) => `${slugify(x.make)}|${slugify(x.model)}|${slugify(x.derivative ?? "")}`;
   const dup = all.some((x) => x.id !== l.id && key(x) === key(l) && x.id < l.id);

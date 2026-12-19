@@ -96,7 +96,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
             <Link href={browseHref(c)} className="rounded-[var(--radius-pill)] bg-ink-900 px-5 py-2 text-[length:var(--text-sm)] font-semibold text-white hover:bg-ink-700">
               Browse {result.total > 0 ? `all ${result.total}` : ""} {lc(c.label)} →
             </Link>{" "}
-            <Link href={browseHref(c, "&condition=new")} className="rounded-[var(--radius-pill)] border border-border bg-white px-5 py-2 text-[length:var(--text-sm)] font-semibold text-ink-700 hover:border-ink-400">
+            <Link href="/new-vans" className="rounded-[var(--radius-pill)] border border-border bg-white px-5 py-2 text-[length:var(--text-sm)] font-semibold text-ink-700 hover:border-ink-400">
               New {lc(c.label)}
             </Link>{" "}
             <Link href={browseHref(c, "&condition=used")} className="rounded-[var(--radius-pill)] border border-border bg-white px-5 py-2 text-[length:var(--text-sm)] font-semibold text-ink-700 hover:border-ink-400">
