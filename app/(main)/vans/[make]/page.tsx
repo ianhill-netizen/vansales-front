@@ -16,6 +16,8 @@ import { ALL_MAKES, getMakeBySlug } from "@/lib/taxonomy/van-makes";
 import { EmptyState } from "@/components/empty/empty-state";
 import { MakeLogo } from "@/components/make-logo";
 import { InternalLinks } from "@/components/seo/internal-links";
+import { MakeGuideSection } from "@/components/seo/make-guide";
+import { MAKE_GUIDES } from "@/lib/seo/make-guides";
 import { loadCatalogue, makeStat, modelsOfMake } from "@/lib/seo/catalogue";
 import { makeIntro, priceRange } from "@/lib/seo/intro";
 import { categoryLinks, makeLinks, popularModelLinks } from "@/lib/seo/links";
@@ -220,6 +222,10 @@ export default async function MakePage({
           )}
         </div>
       </Container>
+
+      {MAKE_GUIDES[make] && (
+        <MakeGuideSection makeName={makeName} guide={MAKE_GUIDES[make]} modelHref={(slug) => guideByModel.get(`${make}/${slug}`) ?? null} />
+      )}
 
       {/* ── Internal link network ───────────────────────────────────────── */}
       <section className="border-t border-border bg-surface-1 py-10">
