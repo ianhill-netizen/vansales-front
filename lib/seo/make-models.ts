@@ -7,10 +7,10 @@ import type { Listing } from "../listings/types.ts";
 export function modelStockLabel(count: number | null | undefined): string {
   const n = typeof count === "number" && Number.isFinite(count) ? count : 0;
   if (n <= 0) return "no stock right now";
-  return `${n.toLocaleString("en-GB")} ${n === 1 ? "van" : "vans"} for sale`;
+  return `${n.toLocaleString("en-GB")} ${n === 1 ? "van" : "vans"} in stock`;
 }
 
-/** The whole card as plain text: "Volkswagen Transporter — 2 vans for sale". The separator is a real character, so text-only readers never see the name and count glued together. */
+/** The whole card as plain text: "Volkswagen Transporter — 2 vans in stock". The separator is a real character, so text-only readers never see the name and count glued together. */
 export function modelCardText(makeName: string, modelName: string, count: number | null | undefined): string {
   return `${makeName} ${modelName} — ${modelStockLabel(count)}`;
 }

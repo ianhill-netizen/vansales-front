@@ -72,7 +72,7 @@ export function makeIntro(makeName: string, s: Stat, models: ModelStat[]): strin
   if (s.count === 0) return `There are no ${makeName} vans listed right now. Browse the ${makeName} models below, or look at other makes.`;
   const pp = pricedPhrase(s), yr = registeredPhrase(s);
   return (
-    `${vans(s.count)} for sale from ${makeName}, across ${stocked.length} ${stocked.length === 1 ? "model" : "models"}` +
+    `${vans(s.count)} in stock from ${makeName}, across ${stocked.length} ${stocked.length === 1 ? "model" : "models"}` +
     (stocked.length ? ` including ${list(stocked.map((m) => m.name), 4)}` : "") +
     `${pp ? `, ${pp}` : ""}${yr ? ` and registered ${yr}` : ""}.` +
     (s.fuels.length ? ` Fuel types in stock: ${list(s.fuels)}.` : "") +

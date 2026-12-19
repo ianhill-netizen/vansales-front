@@ -119,7 +119,7 @@ export default async function MakePage({
           <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-[length:var(--text-sm)] text-ink-400">
             <Link href="/" className="hover:text-ink-900">Home</Link>
             <span aria-hidden>/</span>
-            <Link href="/vans" className="hover:text-ink-900">Vans for sale</Link>
+            <Link href="/vans" className="hover:text-ink-900">All vans</Link>
             <span aria-hidden>/</span>
             <span className="font-medium text-ink-700">{makeName} vans</span>
           </nav>
@@ -170,7 +170,7 @@ export default async function MakePage({
               </section>
             )}
 
-            {result.listings.length > 0 && <h2 className="mb-4 font-display text-[length:var(--text-xl)] font-bold text-ink-900">All {makeName} vans for sale</h2>}
+            {result.listings.length > 0 && <h2 className="mb-4 font-display text-[length:var(--text-xl)] font-bold text-ink-900">All {makeName} vans in stock</h2>}
             {result.listings.length === 0 ? (
               <EmptyState
                 illustration="no-vans"

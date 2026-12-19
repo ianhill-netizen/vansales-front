@@ -4,9 +4,9 @@ import { makeBreadcrumbList, modelCardText, modelStockLabel, vehicleItemList } f
 
 const abs = (p: string) => `https://vansales.com${p}`;
 
-test("a model with stock reads 'Name — N vans for sale'", () => {
-  assert.equal(modelCardText("Volkswagen", "Transporter", 2), "Volkswagen Transporter — 2 vans for sale");
-  assert.equal(modelCardText("Volkswagen", "Caddy", 1), "Volkswagen Caddy — 1 van for sale");
+test("a model with stock reads 'Name — N vans in stock'", () => {
+  assert.equal(modelCardText("Volkswagen", "Transporter", 2), "Volkswagen Transporter — 2 vans in stock");
+  assert.equal(modelCardText("Volkswagen", "Caddy", 1), "Volkswagen Caddy — 1 van in stock");
 });
 
 test("zero, null, undefined and NaN stock all read 'no stock right now'", () => {
