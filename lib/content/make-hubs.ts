@@ -6,6 +6,7 @@
  */
 import { getJson } from "@/lib/content/backend";
 import { sanitizeGuideHtml } from "@/lib/content/sanitize";
+import { qualifyRepeatedSubheadings } from "@/lib/content/hub-headings";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const str = (v: unknown): string => (typeof v === "string" ? v : "");
@@ -37,7 +38,7 @@ export async function getMakeHub(slug: string): Promise<MakeHubResult> {
     status: "ok",
     hub: {
       slug, make, h1: str(r.h1) || `Used ${make} Vans For Sale`, metaTitle: str(r.meta_title), metaDescription: str(r.meta_description),
-      bodyHtml: sanitizeGuideHtml(str(r.body_html)), published: str(r.published_at), modified: str(r.updated_at) || str(r.published_at),
+      bodyHtml: qualifyRepeatedSubheadings(sanitizeGuideHtml(str(r.body_html))), published: str(r.published_at), modified: str(r.updated_at) || str(r.published_at),
     },
   };
 }
