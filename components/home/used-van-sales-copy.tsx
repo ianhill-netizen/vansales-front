@@ -13,6 +13,9 @@ const MODEL_ANCHORS: ReadonlyArray<readonly [string, string, string]> = [
   ["Vauxhall Vivaro for sale", "vauxhall", "vivaro"],
   ["Mercedes Sprinter for sale", "mercedes-benz", "sprinter"],
   ["Renault Trafic for sale", "renault", "trafic"],
+  ["Ford Ranger for sale", "ford", "ranger"],
+  ["Toyota Hilux for sale", "toyota", "hilux"],
+  ["VW Crafter for sale", "volkswagen", "crafter"],
 ];
 const BODY_ANCHORS: ReadonlyArray<readonly [string, string]> = [
   ["crew cab vans", "crew-van"],
