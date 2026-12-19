@@ -7,6 +7,7 @@ type Anchor = { label: string; href: string };
 
 // Anchor text -> the real page. A model or body-type anchor renders only when its page is published (live set); the rest are fixed routes that exist in the app.
 const MODEL_ANCHORS: ReadonlyArray<readonly [string, string, string]> = [
+  ["Ford Transit for sale", "ford", "transit"],
   ["Ford Transit Custom for sale", "ford", "transit-custom"],
   ["VW Transporter for sale", "volkswagen", "transporter"],
   ["VW Caddy for sale", "volkswagen", "caddy"],
