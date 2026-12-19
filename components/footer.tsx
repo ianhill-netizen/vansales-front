@@ -182,9 +182,9 @@ export async function Footer() {
 
         {COLS.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h2 className="font-mono text-[length:var(--text-xs)] font-semibold uppercase tracking-[var(--tracking-eyebrow)] text-ink-500">
+            <p className="font-mono text-[length:var(--text-xs)] font-semibold uppercase tracking-[var(--tracking-eyebrow)] text-ink-500">
               {col.title}
-            </h2>
+            </p>
             <ul className="mt-5 space-y-3">
               {col.links.map((l) => (
                 <li key={l.label}>
