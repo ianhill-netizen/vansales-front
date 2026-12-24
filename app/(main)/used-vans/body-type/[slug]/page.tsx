@@ -13,6 +13,7 @@ import { getListings } from "@/lib/listings/client";
 import { listingPath } from "@/lib/listings/slug";
 import { listingTitle } from "@/lib/listings/format";
 import { BODY_TYPE_PAGES, bodyTypeDescription, bodyTypeH1, bodyTypePath, bodyTypeTitle, findBodyType, findBodyTypeByParam } from "@/lib/used-vans/body-types";
+import { DROPSIDE_BASE_VANS, DROPSIDE_FAQ } from "@/lib/used-vans/dropside-guide";
 import { findUsedVanModel, usedVanPath } from "@/lib/used-vans/models";
 import { SITE, absUrl } from "@/lib/site";
 import { getCategory } from "@/lib/seo/categories";
@@ -98,7 +99,9 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
       { "@type": "ListItem", position: 3, name: `Used ${def.label}`, item: absUrl(path) },
     ],
   };
-  const faq = page.faq.length >= 3 ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) } : null;
+  const isDropside = def.slug === "dropside";
+  const questions = isDropside ? [...page.faq, ...DROPSIDE_FAQ] : page.faq;
+  const faq = questions.length >= 3 ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) } : null;
   return (
     <>
       <JsonLd data={[itemList, breadcrumb, ...(faq ? [faq] : [])]} />
@@ -155,6 +158,25 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
             </figure>
           )}
         </article>
+        {isDropside && (
+          <section className="max-w-3xl">
+            <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Payload and bed length by base van</h2>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-[length:var(--text-sm)] text-ink-600">
+                <thead><tr className="border-b border-border text-ink-900"><th className="py-2 pr-4">Base van</th><th className="py-2 pr-4">Bed length</th><th className="py-2">Payload</th></tr></thead>
+                <tbody>{DROPSIDE_BASE_VANS.map((r) => <tr key={r.van} className="border-b border-border"><th scope="row" className="py-2 pr-4 font-semibold">{r.van}</th><td className="py-2 pr-4">{r.bed}</td><td className="py-2">{r.payload}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-[length:var(--text-sm)] text-ink-500">Approximate figures for 3.5 tonne vans. They vary with cab, wheelbase, engine and body builder, so check the weight plate and specification of the actual van. A Vauxhall Movano shares its base with the Renault Master (older vans) or the Peugeot Boxer (from about 2022).</p>
+            <h2 className="mt-8 font-display text-[length:var(--text-xl)] font-bold text-ink-900">Dropside van questions</h2>
+            {DROPSIDE_FAQ.map((f) => (
+              <div key={f.q} className="mt-4">
+                <h3 className="font-semibold text-ink-900">{f.q}</h3>
+                <p className="mt-1 text-ink-600">{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
         {models.length > 0 && (
           <section>
             <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Popular models</h2>

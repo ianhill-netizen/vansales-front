@@ -26,13 +26,13 @@ import { slugify } from "@/lib/listings/slug";
 import { SITE, absUrl, siteUrl, DEFAULT_OG_IMAGES, ORGANIZATION_SCHEMA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Van Sales UK | Used Vans for Sale | Vansales.com" },   // absolute: this exact string, the layout's " · Vansales" template is not appended
+  title: { absolute: "Vansales.com | Van Sales UK | Used Vans for Sale" },   // absolute: this exact string, the layout's " · Vansales" template is not appended
   description:
     "Van sales across the UK. Search used vans for sale from dealers and private sellers. HPI-checked, real photos, no hidden fees. Private sellers list free.",
   alternates: { canonical: absUrl("/") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Van Sales UK | Used Vans for Sale | Vansales.com",
+    title: "Vansales.com | Van Sales UK | Used Vans for Sale",
     description: "Van sales across the UK: used vans from dealers and private sellers. HPI-checked, real photos, no hidden fees.",
     url: absUrl("/"),
     type: "website",
@@ -87,8 +87,9 @@ export default async function HomePage() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: SITE.name,
-    url: base,
+    name: "Vansales.com",
+    alternateName: ["Vansales", "Van Sales"],
+    url: absUrl("/"),
     potentialAction: {
       "@type": "SearchAction",
       target: { "@type": "EntryPoint", urlTemplate: `${base}/vans?q={search_term_string}` },

@@ -7,14 +7,13 @@ import { Container, Eyebrow } from "@/components/ui";
 import { IconArrow, IconCheck, IconStar } from "@/components/icons";
 import { getModelIndex } from "@/lib/listings/client";
 import { slugify } from "@/lib/listings/slug";
-import { SITE } from "@/lib/site";
 import { getGuideBodyHtml } from "@/lib/content/landing-pages";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta({
-  title: "Van Reviews | Expert Guides by Model",
-  description: `In-depth reviews of the UK's most popular vans. Real-world pros, cons and who each van suits best — from the ${SITE.name} team.`,
+  title: "Van Reviews UK: Pros and Cons by Model",
+  description: "Van reviews for the Transit Custom, Transporter, Sprinter and more: real-world pros, cons and who each van suits best, so you can choose well.",
   path: "/van-reviews",
 });
 

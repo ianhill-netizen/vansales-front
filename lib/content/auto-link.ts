@@ -42,7 +42,9 @@ function targets(): Target[] {
   const makes: Target[] = MAKES.map((mk) => ({ key: `make:${mk.slug}`, href: makeVansPath(mk.slug), re: new RegExp(`(?<![\\w-])(${[...mk.names].sort((a, b) => b.length - a.length).map(esc).join("|")})(?![\\w-])`) }));
   // Kia PV5 / PV5 Cargo: no used-van page claims these words, so the first mention goes to the new-van page. Before the make/model targets so "PV5 Cargo" wins over "PV5".
   const newVans: Target[] = NEW_VAN_INLINE.map((t) => ({ key: `newvan:${t.key}`, href: t.href, re: new RegExp(`(${t.mention.source})`, t.mention.flags.replace("i", "")) }));
-  return [...newVans, ...models, ...makes];
+  // Body types with their own page: "dropside" wherever an article names it. Before the makes so the whole phrase is taken.
+  const bodyTypes: Target[] = [{ key: "bodytype:dropside", href: "/used-vans/body-type/dropside-for-sale", re: /(?<![\w-])([Dd]rop-?side(?: vans?| body| bodies|s)?)(?![\w-])/ }];
+  return [...newVans, ...models, ...bodyTypes, ...makes];
 }
 
 let TARGETS: Target[] | null = null;
@@ -81,6 +83,7 @@ export function autoLink(html: string, skipHrefs: readonly string[] = []): strin
   let result = html;
   for (const t of TARGETS) {
     if (skipHrefs.includes(t.href)) continue;
+    if (t.key.startsWith("bodytype:") && result.includes(t.href)) continue;   // the author already linked it
     const next = linkFirst(result, t);
     if (next !== null) result = next;
   }

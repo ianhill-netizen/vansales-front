@@ -15,6 +15,9 @@ export interface BlogPostDetail extends BlogPost {
   body: string;
   heroImage?: string;
   heroAlt?: string;
+  /** Optional search-result title and description (frontmatter). Head tags only: the H1 and the article keep title and excerpt. */
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 let _index: BlogPost[] | null = null;
@@ -50,6 +53,8 @@ export function getBlogPost(slug: string): BlogPostDetail | null {
       body: match[2].trim(),
       heroImage: meta.heroImage || undefined,
       heroAlt: meta.heroAlt || undefined,
+      metaTitle: meta.metaTitle || undefined,
+      metaDescription: meta.metaDescription || undefined,
     };
   } catch {
     return null;

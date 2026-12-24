@@ -50,3 +50,11 @@ test("Kia PV5 mentions link to the new-van pages; PV5 Cargo wins over PV5; later
   assert.ok(l.some(([h, t]) => h === "/new-vans/kia/pv5" && t === "Kia PV5"));
   assert.equal(l.filter(([h]) => h.startsWith("/new-vans/")).length, 2);
 });
+
+test("a dropside mention links to the dropside page once, and not again if the author linked it", () => {
+  const href = "/used-vans/body-type/dropside-for-sale";
+  assert.match(autoLink("<p>A dropside van or a tipper. More dropsides.</p>"), new RegExp(`<a href="${href}" data-auto-link="1">dropside van</a>`));
+  assert.equal(autoLink("<p>Dropsides here.</p>").split(href).length, 2);
+  assert.equal(autoLink(`<p><a href="${href}">ours</a> and a dropside.</p>`).split(href).length, 2);
+  assert.equal(autoLink("<h2>Dropside vans</h2>").includes(href), false);
+});
