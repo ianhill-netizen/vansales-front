@@ -107,7 +107,7 @@ Loading the van is also more convenient, thanks to the 255-degree wide opening t
 
 For any adventure-seeker with an eco-conscious mind looking for an eco-friendly road trip van, the IVECO Daily Electric is an excellent choice. This fully electric van is an electric version of the renowned IVECO Daily van, built with a focus on efficiency and eco-friendliness.
 
-IVECO has improved this electric van and renamed it [IVECO eDaily](https://edaily.iveco.com/en/), offering a shorter charging time and up to 400km coverage on a full charge. Even though the IVECO Daily Electric offers numerous advantages, it’s worth noting certain considerations before using it for longer road trips.
+IVECO has improved this electric van and renamed it IVECO eDaily, offering a shorter charging time and up to 400km coverage on a full charge. Even though the IVECO Daily Electric offers numerous advantages, it’s worth noting certain considerations before using it for longer road trips.
 
 The van is powered by 3 powerful battery packs capable of achieving 111kWh to power the electric motor. On a full charge, the van can do up to 280km, making it ideal for use within urban areas. So, before choosing this van for your road trips, make sure your itinerary has charging stations.
 

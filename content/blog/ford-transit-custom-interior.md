@@ -18,7 +18,6 @@ In the forthcoming sections, we will delve into the specifics that set the Ford 
 ## Custom Sport Seat Design
 
 The Ford Transit Custom  interior boasts a sporty seat design that prioritizes both esthetic appeal and functionality, ensuring a superior driving and passenger experience.  
-[Official Site](https://www.ford.co.uk/vans-and-pickups/new-transit-custom/van) 
 
 !Ford Transit Custom Interior
 

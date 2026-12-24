@@ -7,7 +7,7 @@ excerpt: "In this post, we’re going to help you buy a window cleaning van for 
 
 ##  Buying a Window Cleaning Van for Sale
 
-In this post, we’re going to help you buy a window cleaning van for sale. We’re going to talk about what they are, the features they usually have, and what you should do to make sure you land with the right one. [Source](https://en.wikipedia.org/wiki/Window_cleaner) 
+In this post, we’re going to help you buy a window cleaning van for sale. We’re going to talk about what they are, the features they usually have, and what you should do to make sure you land with the right one.
 
 ## **What is a Window Cleaning Van?**
 

@@ -150,7 +150,7 @@ The top performer in terms of fuel efficiency is the 114 CDI manual version, whi
 Yes, an extensively updated version of the current third-generation Mercedes-Benz V-Class and Mercedes-Benz Vito van was recently revealed in Europe, with plans for its launch in Australia next year.
 
 **How durable is the engine of a Mercedes Vito?**  
-A Mercedes Vito with proper maintenance is known to be extremely reliable, with potential to operate for over a million miles without significant issues. [Vito Link](https://en.wikipedia.org/wiki/Mercedes-Benz_Vito) 
+A Mercedes Vito with proper maintenance is known to be extremely reliable, with potential to operate for over a million miles without significant issues.
 
 **What is the premium model of the Mercedes Vito van?**  
 The flagship model in the Mercedes Vito lineup is the Vito Sport. It includes numerous exterior styling upgrades and additional interior features.

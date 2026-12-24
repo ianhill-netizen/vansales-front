@@ -14,7 +14,7 @@ As we delve into the specifics, this article will cover everything from the basi
 
 ### Brief Introduction to Ford Transit Custom
 
-Introduced in 2012, the Ford Transit Custom represents a strategic redefinition of Ford’s van lineup, targeting the medium or ‘one-tonne’ van segment. This move allowed the larger Transit model to focus on the ‘two-tonne’ market, effectively catering to a broader range of commercial needs. The Transit Custom has quickly established itself as a robust, reliable vehicle, offering impressive versatility and functionality tailored to diverse business requirements. [Source](https://en.wikipedia.org/wiki/Ford_Transit_Custom)
+Introduced in 2012, the Ford Transit Custom represents a strategic redefinition of Ford’s van lineup, targeting the medium or ‘one-tonne’ van segment. This move allowed the larger Transit model to focus on the ‘two-tonne’ market, effectively catering to a broader range of commercial needs. The Transit Custom has quickly established itself as a robust, reliable vehicle, offering impressive versatility and functionality tailored to diverse business requirements.
 
 !Ford Transit Custom Length
 

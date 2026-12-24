@@ -9,7 +9,7 @@ In today’s dynamic business landscape, the flexibility and efficiency of a com
 
 As we explore the top business van lease deals for 2024, this article will cover a range of models known for their reliability, durability, and cost-effectiveness. From the versatile Ford Transit Custom, suited for a variety of body types and business needs, to the robust Mercedes-Benz Sprinter, known for its superior performance and capacity, each van offers unique benefits tailored to different business requirements. The Volkswagen Transporter, Renault Trafic, and Vauxhall Vivaro also feature as excellent options, providing businesses with a comprehensive overview to make an informed decision. Additionally, considerations like credit check requirements and the inclusion of breakdown cover in lease agreements will be discussed to furnish businesses with all the necessary information for selecting the best lease deal for their needs.
 
-## [Ford Transit Custom](https://www.ford.com/trucks/transit-passenger-van-wagon/)
+## Ford Transit Custom
 
 The Ford Transit Custom continues to dominate the UK market as a top choice for businesses requiring a reliable, versatile van. Known for its practicality and robust performance, the Transit Custom offers a range of models including the eco-friendly hybrid, the durable diesel, and the fully-electric versions, ensuring there is a fit for every business need.
 
@@ -45,7 +45,7 @@ Stepping inside the Transporter reveals a cabin that borrows elements from VW’
 
 The Transporter’s blend of car-like handling, advanced technology, and robust safety features make it a top contender for businesses looking for a premium, medium-sized van that balances performance with practicality.
 
-## [Mercedes-Benz Sprinter](https://www.mbvans.com/en/special-offers)
+## Mercedes-Benz Sprinter
 
 The Mercedes-Benz Sprinter sets a high standard for cargo vans, combining robust safety features, expansive cargo capacity, and flexible lease options to meet the diverse needs of business users.
 
@@ -81,7 +81,7 @@ Leasing a Renault Trafic can be highly beneficial for businesses looking to mana
 
 The Renault Trafic, with its comprehensive range of models, performance capabilities, and comfortable interiors, coupled with attractive lease deals, makes it a top choice for businesses seeking a dependable and efficient van leasing solution. Its adaptability to different business needs and cost-effective leasing options make it particularly appealing in the competitive commercial vehicle market.
 
-## [Vauxhall Vivaro](https://www.vauxhall.co.uk/vans/vivaro/offers-finance/diesel/finance-lease.html)
+## Vauxhall Vivaro
 
 The Vauxhall Vivaro stands out in the commercial vehicle market for its blend of practicality, efficiency, and innovative features. It is celebrated for its class-leading fuel economy, making it the ultimate all-rounder for various business needs.
 

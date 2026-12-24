@@ -7,7 +7,7 @@ excerpt: "Cash flow fluctuations that self-employed entrepreneurs experience in 
 
 ## **Van Finance for Self-Employed Entrepreneurs**
 
-Cash flow fluctuations that self-employed entrepreneurs experience in the UK affect their creditworthiness. This makes it harder to acquire business van financing, while some lenders may hesitate to extend credit. But with Swiss Vehicle Contracts, you don’t need to worry if you’re your own boss.  We make it easier to acquire a business van on finance for self-employed entrepreneurs. [Source](https://en.wikipedia.org/wiki/Finance) 
+Cash flow fluctuations that self-employed entrepreneurs experience in the UK affect their creditworthiness. This makes it harder to acquire business van financing, while some lenders may hesitate to extend credit. But with Swiss Vehicle Contracts, you don’t need to worry if you’re your own boss.  We make it easier to acquire a business van on finance for self-employed entrepreneurs.
 
 ## **Why Is It Difficult To Find A Van On Finance For Self-Employed?**
 

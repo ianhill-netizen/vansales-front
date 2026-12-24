@@ -9,7 +9,7 @@ In the realm of commercial vehicles, maximising the utility and efficiency of yo
 
 This article explores the best Citroen Berlingo van roof rack options available for 2023, focusing on models suited to different needs, from the robust and modular Van Guard ULTIbar Roof Rack to the sleek and aerodynamic Rhino KammBar Roof Bars. For those in search of durability and high load capacity, the Van Demon Aluminium Roof Rack and the Rhino Delta Bar Roof Rack present themselves as excellent choices, with features designed to complement the Berlingo’s dimensions perfectly, including the L1H1 variant. Each option discussed offers unique benefits, whether it’s in maximising load capacity, enhancing aerodynamics, or providing a secure foundation for a wide range of accessories like roof rails and pipe tubes, ultimately aiming to meet the diverse requirements of van users.
 
-## [Van Guard ULTIbar Roof Rack](https://van-guard.co.uk/citroen-berlingo-2008-on-roof-bars-2x-ulti-bars-l1-l2h1/)
+## Van Guard ULTIbar Roof Rack
 
 Best Citroen Berlingo Van Roof Rack Options for 2023
 
@@ -34,7 +34,7 @@ Pricing details for the Van Guard ULTIbar Roof Rack are competitive, reflecting 
 
 This roof rack is ideal for professionals who require a reliable and efficient way to transport equipment and materials, enhancing the utility of the Citroen Berlingo without compromising on performance or safety.
 
-## [Rhino KammBar Roof Bars](https://www.rhinoroofracks.com/rhino-kammbar-3-bar-system-citroen-berlingo-2008-on-swb-twin-doors.html)
+## Rhino KammBar Roof Bars
 
 Best Citroen Berlingo Van Roof Rack Options for 2023
 
@@ -58,7 +58,7 @@ The Rhino KammBar Roof Bars are priced competitively, with costs varying dependi
 
 These roof bars are ideal for professionals needing to transport ladders, pipe tubes, or other long materials, offering a combination of strength, aerodynamics, and ease of use that sets them apart in the market.
 
-## [Van Demon Aluminium Roof Rack](https://www.vandemon.co.uk/products/citroen-berlingo-roof-racks/)
+## Van Demon Aluminium Roof Rack
 
 Best Citroen Berlingo Van Roof Rack Options for 2023
 
@@ -84,7 +84,7 @@ The Van Demon Aluminium Roof Rack is competitively priced, reflecting its high q
 
 This rack is particularly suited for professionals who need a reliable and efficient way to transport large materials such as ladders and pipes, enhancing the utility of the Citroen Berlingo without compromising safety or performance.
 
-## [Rhino Delta Bar Roof Rack](https://www.rhinoroofracks.com/rhino-roof-bars)
+## Rhino Delta Bar Roof Rack
 
 Best Citroen Berlingo Van Roof Rack Options for 2023
 
