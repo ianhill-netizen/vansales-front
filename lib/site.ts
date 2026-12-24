@@ -35,9 +35,11 @@ export const ORG_LOGO_URL = absUrl("/logo.svg");
 /** The shared schema.org Organization object: name, url and logo. Spread it where a page needs the Vansales organisation (Article author and publisher, the home page). */
 export const ORGANIZATION_SCHEMA = {
   "@type": "Organization",
-  name: SITE.name,
+  name: "Vansales.com",   // the brand as people search it; SITE.name stays "Vansales" for title suffixes and copy
+  alternateName: ["Vansales", "Van Sales"],
   url: absUrl("/"),
   logo: { "@type": "ImageObject", url: ORG_LOGO_URL },
+  sameAs: ["https://maps.google.com/maps?cid=1440695524032384648"],   // the footer links no social profiles
 } as const;
 
 /** Default share image for pages that set their own openGraph/twitter metadata (a page-level openGraph replaces the root layout's, so the file-based image has to be named again). */

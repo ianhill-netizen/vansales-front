@@ -30,6 +30,7 @@ interface PostView {
   metaTitle: string;
   date: string;
   description: string;
+  metaDescription?: string;
   heroImage?: string;
   heroAlt?: string;
   html: string;
@@ -40,7 +41,7 @@ interface PostView {
 async function loadPost(slug: string): Promise<PostView | null> {
   const local = getBlogPost(slug);
   if (local) {
-    return { title: local.title, metaTitle: local.title, date: local.date, description: local.description, heroImage: local.heroImage, heroAlt: local.heroAlt, html: mdToHtml(local.body), fromBackend: false };
+    return { title: local.title, metaTitle: local.metaTitle ?? local.title, date: local.date, description: local.description, metaDescription: local.metaDescription, heroImage: local.heroImage, heroAlt: local.heroAlt, html: mdToHtml(local.body), fromBackend: false };
   }
   const r = await getBackendGuide(slug);
   if (r.status === "missing") return null;
@@ -68,15 +69,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : undefined;
   // The root layout appends " · Vansales" to `title`: fit the title to the budget that leaves room for it, at a word boundary (a hard slice(0, 60) used to cut words in half).
   const fitted = fitTitle(post.metaTitle, ` · ${SITE.name}`);
+  const description = (post.metaDescription ?? post.description).slice(0, 155);
   return {
     title: fitted,
-    description: post.description.slice(0, 155),
+    description,
     alternates: { canonical: absUrl(`/blog/${slug}`) },
-    twitter: { card: "summary_large_image", title: `${fitted} · ${SITE.name}`, description: post.description.slice(0, 155) },
+    twitter: { card: "summary_large_image", title: `${fitted} · ${SITE.name}`, description },
     openGraph: {
     images: DEFAULT_OG_IMAGES,
       title: `${fitted} · ${SITE.name}`,
-      description: post.description.slice(0, 155),
+      description,
       url: absUrl(`/blog/${slug}`),
       type: "article",
       publishedTime: post.date,

@@ -2,6 +2,8 @@
 title: "How to Change Headlight Bulb on Citroen Berlingo Van: A Complete Guide"
 slug: how-to-change-headlight-bulb-on-citroen-berlingo-van-a-complete-guide
 date: 2024-07-15T15:26:20
+metaTitle: "Citroen Berlingo Headlight Bulb Change: How To"
+metaDescription: "How to change a headlight bulb on a Citroen Berlingo van yourself: the tools you need, step-by-step instructions and checks before you drive."
 excerpt: "Maintaining the proper function of your vehicle’s headlights is paramount, not only for your safety but also to ensure that you comply with road…"
 ---
 

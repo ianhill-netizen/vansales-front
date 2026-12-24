@@ -2,6 +2,8 @@
 title: "Tax Implications of Owning a Land Rover Defender Commercial:"
 slug: tax-implications-of-owning-a-land-rover-defender-commercial
 date: 2024-07-24T20:46:41
+metaTitle: "Land Rover Defender Tax Write Off: HMRC Rules"
+metaDescription: "Can you write off a Land Rover Defender Commercial against tax? How HMRC classes it, plus capital allowances, VAT and benefit in kind explained."
 excerpt: "The Land Rover Defender Commercial has become a popular choice for businesses and individuals seeking a versatile and rugged vehicle. However, owning this "
 ---
 

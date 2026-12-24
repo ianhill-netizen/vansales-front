@@ -2,6 +2,8 @@
 title: "VW Transporter Dimensions by Generation"
 slug: vw-transporter-dimensions-everything-you-need-to-know
 date: 2024-07-16T11:06:42
+metaTitle: "VW Transporter Dimensions: T5 and T6 Sizes"
+metaDescription: "VW Transporter dimensions for T5 and T6: short and long wheelbase, roof heights and load space, so you can check your kit fits before you buy."
 excerpt: "Selecting the right vehicle for business or personal use is pivotal, and understanding the VW Transporter dimensions is key to making an informed…"
 ---
 

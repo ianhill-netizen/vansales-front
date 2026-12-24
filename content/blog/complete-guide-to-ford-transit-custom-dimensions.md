@@ -2,6 +2,8 @@
 title: "Complete Guide to Ford Transit Custom Dimensions"
 slug: complete-guide-to-ford-transit-custom-dimensions
 date: 2024-07-13T17:26:32
+metaTitle: "Transit Custom Dimensions: Length, Height, Load"
+metaDescription: "Ford Transit Custom dimensions at a glance: overall length and height, wheelbase, load length, rear door height and load volume by version."
 excerpt: "Understanding the Ford Transit Custom dimensions is crucial for both business and individual users who rely on this versatile vehicle for a range of…"
 ---
 
