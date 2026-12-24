@@ -72,7 +72,7 @@ Under this definition, vehicles such as lorries, vans, tractors, pickup trucks, 
 
 ### Factors affecting classification
 
-Several factors influence whether the Land Rover Defender Commercial Lease  is classified as a car or a van:
+Several factors influence whether the Land Rover Defender Commercial is classified as a car or a van:
 
 1.  Construction and design: The vehicle’s primary purpose, as reflected in its construction, is a crucial factor. The Defender Commercial has a spacious load area replacing the rear seats, suggesting it is designed for carrying goods.
 2.  Payload capacity: HMRC considers the vehicle’s payload capacity. A payload of one ton or more is often a key indicator of a van classification.
@@ -83,7 +83,7 @@ Several factors influence whether the Land Rover Defender Commercial Lease  is 
 
 ### Recent court rulings
 
-Recent court rulings have provided additional clarity on the classification of vehicles like the Land Rover Defender Commercial Lease
+Recent court rulings have provided additional clarity on the classification of vehicles like the Land Rover Defender Commercial
 
 1.  The classification of a vehicle as a “goods vehicle” has been challenged in legal cases, with HMRC winning on counts that certain vehicles were not vans for the purpose of relevant legislation.
 2.  The phrase “designed and constructed” has been crucial in determining a vehicle’s classification. Courts have concluded that the manufacturer’s view, as reflected in the DVLA registration, is significant in this determination.

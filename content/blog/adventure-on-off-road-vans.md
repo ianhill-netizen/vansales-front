@@ -71,7 +71,7 @@ Hydraulic winches are more powerful and reliable and therefore ideal for heavy-d
 
 One of the main reasons a van is a great off-road camping vehicle is its spacious interior. With a roof rack installed, you can give your off-road van more carrying capability. A sturdy roof rack will allow you to rack up camping gear, bicycles, kayaks, and a rooftop tent.
 
-You can also go for interior storage solutions such as [under-floor drawers](https://www.modul-system.co.uk/en/news/2023/April/van-storage-ideas--2610#:~:text=Small%20Van%20Storage%20Ideas%3A%20Under%20Floor%20Drawers&text=These%20drawers%20utilise%20space%20that,contain%20different%20items%20or%20material.) to help you pack up anything else you might need while out in the wild.
+You can also go for interior storage solutions such as under-floor drawers to help you pack up anything else you might need while out in the wild.
 
 ### 7.  Make the interior comfy and long-lasting
 
@@ -79,7 +79,7 @@ Off-road adventures come with their challenges, so make sure you’ve equipped y
 
 ### 8.  Equip your van with off-road gear
 
-You may have everything in position for off-road adventure, but you shouldn’t forget about essential off-road gear. Some of the include durable tow ropes, chains when driving in winter, and [rescue boards](https://www.wild4x4.co.uk/recovery-essentials/maxtrax-mkii/) when stuck in the sand.
+You may have everything in position for off-road adventure, but you shouldn’t forget about essential off-road gear. Some of the include durable tow ropes, chains when driving in winter, and rescue boards when stuck in the sand.
 
 In addition, don’t forget to carry a shovel as you may need it together with the rescue boards. A compressor onboard will also come in handy to deflate and inflate the tyres when required. Other than a compressor, you’ll also need a tyre plug repair kit to sort out punctures. Tyre plug kits are quite handy and can repair all types of punctures, from screws, nails, and other sharp objects. With the right set of gear and help, you can easily rescue your off-road van from any situation.
 

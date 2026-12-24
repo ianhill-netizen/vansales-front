@@ -91,7 +91,7 @@ Yes, leasing a van without a deposit is a viable option for both businesses and 
 Indeed, you can finance a van without needing to provide a deposit at the beginning of the agreement. Typically, van finance agreements require an initial deposit either to secure the vehicle or to meet the lender’s financing conditions, but no deposit options do exist.
 
 **3\. What amount is typically required as a deposit to lease a van?**  
-Generally, for Contract Hire and Finance Lease agreements, you are required to pay the equivalent of the first three months’ payments (plus VAT) as a deposit. [Source](https://www.bnpparibas-pf.co.uk/)
+Generally, for Contract Hire and Finance Lease agreements, you are required to pay the equivalent of the first three months’ payments (plus VAT) as a deposit.
 
 **4\. What are the potential drawbacks of leasing a van?**  
 Leasing a van has several disadvantages, including the overall long-term cost, which can be higher as you are essentially hiring the vehicle for a set period. There are also mileage limitations, which can incur additional charges if exceeded, and restrictions on how much you can customise or modify the van, limiting your ability to tailor it to specific needs.

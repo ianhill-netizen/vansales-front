@@ -1,5 +1,14 @@
 import { finalHref } from "../redirects/final-href.ts";
 
+/** External hosts an article may link to. Everything else is stripped to plain text. */
+const ALLOWED_HOSTS = new Set(["service.citroen.com", "public.servicebox.peugeot.com"]);
+
+function externalLink(text: string, url: string): string {
+  const u = URL.canParse(url) ? new URL(url) : null;
+  if (!u || !(u.hostname === "gov.uk" || u.hostname.endsWith(".gov.uk") || ALLOWED_HOSTS.has(u.hostname))) return text;
+  return `<a href="${u.href}" target="_blank" rel="noopener" class="text-brand-700 hover:underline">${text}</a>`;
+}
+
 /** Minimal safe markdown → HTML converter. Handles what the seed content uses. */
 export function mdToHtml(md: string): string {
   const lines = md.split("\n");
@@ -18,10 +27,10 @@ export function mdToHtml(md: string): string {
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     .replace(/`(.+?)`/g, "<code>$1</code>")
-    // External links → plain text (remove vansales.com internals, keep others)
+    // vansales.com absolute links → plain text; other external links are stripped unless the host is allowlisted
     .replace(/\[([^\]]+)\]\(https?:\/\/(?:www\.)?vansales\.com[^)]*\)/g, "$1")
     .replace(/\[([^\]]+)\]\(\/([^)]*)\)/g, (_m, text: string, rest: string) => `<a href="${finalHref(`/${rest}`)}" class="text-brand-700 hover:underline">${text}</a>`)
-    .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, '<a href="#" class="text-brand-700 hover:underline">$1</a>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_m, text: string, url: string) => externalLink(text, url))
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
 
   for (let i = 0; i < lines.length; i++) {

@@ -87,7 +87,6 @@ The testimonials and customer feedback further solidify the conclusion that opti
 
 **Do all Luton vans come equipped with a tail lift?**  
 Yes, a notable characteristic of Luton vans is their extended front, which provides additional storage space above the driver’s cabin. Many of these vans are also fitted with a tail lift, which greatly facilitates the loading and unloading process.  
-[Wikopedia Link](https://en.wikipedia.org/wiki/Box_truck)
 
 **What does it cost to rent a Luton box van for a day?**  
 

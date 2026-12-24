@@ -7,7 +7,7 @@ excerpt: "Short term business loans now power thousands of UK companies who need
 
 ## Short Term Business Loan Guide: What Banks Won’t Tell You (2025)
 
-Short term business loans now power thousands of UK companies who need quick access to funds. The sector has grown steadily every year from 2015 to 2022, creating a buzzing marketplace where speed matters more than ever. [Source](https://www.iwoca.co.uk/)
+Short term business loans now power thousands of UK companies who need quick access to funds. The sector has grown steadily every year from 2015 to 2022, creating a buzzing marketplace where speed matters more than ever.
 
 Banks and lenders love to highlight the fast application processes and quick approval times these loans offer compared to traditional financing. What they don’t shout about upfront are the higher interest rates that come with this convenience. See short term van lease
 

@@ -130,7 +130,7 @@ Reflecting on the significance of the discussed procedures, it is evident that t
 ## FAQs
 
 **How do I replace the headlight bulb in a Citroen Berlingo van?**  
-To replace the headlight bulb in your Citroen Berlingo van, ensure the vehicle is turned off and the keys are removed from the ignition. Open the bonnet to access the headlight housing, disconnect the headlight wires, remove the existing bulb, and fit the new one in place. [Source](https://en.wikipedia.org/wiki/Citro%C3%ABn_Berlingo)
+To replace the headlight bulb in your Citroen Berlingo van, ensure the vehicle is turned off and the keys are removed from the ignition. Open the bonnet to access the headlight housing, disconnect the headlight wires, remove the existing bulb, and fit the new one in place.
 
 **What steps are involved in changing a headlight bulb on a Citroen vehicle?**  
 Changing a headlight bulb on a Citroen involves several key steps: firstly, ensure your car is turned off and the keys are taken out of the ignition. Open the bonnet to locate the headlight housing, then disconnect the wires connected to the headlight. Remove the old bulb and install the new one.
