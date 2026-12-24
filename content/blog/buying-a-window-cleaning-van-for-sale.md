@@ -17,29 +17,25 @@ The textbook definition of a window cleaning van is a van that is used by a wind
 
 There are a few things that distinguish such a van from others. We will look at them in detail in one of the coming sections. For now, the next question that we’re going to answer is…
 
-!Buying A Window Cleaning Van
-
-Buying A Window Cleaning Van
-
 ## **What is a Window Cleaning Van Used for?**
 
 A window cleaning van is basically used as a mobile base for a window cleaning crew. It comes with various features and fixtures that allow the crew to store their cleaning supplies and equipment.
 
 ## **What are the Distinct Qualities of a Window Cleaning Van?**
 
-Now, let’s move on to look at some of the distinct qualities of a window cleaning van. There are two reasons that we’re looking at all of these in detail. See all vans for sale 
+Now, let’s move on to look at some of the distinct qualities of a window cleaning van. There are two reasons that we’re looking at all of these in detail.
 
-One of the reasons is that this will help you know what makes a window cleaning van a window cleaning van. See all van lease deals 
+One of the reasons is that this will help you know what makes a window cleaning van a window cleaning van.
 
-And the other reason is that when you’re buying one for yourself, you will be able to know what you have to look for and check. See all Large Van Lease Deals 
+And the other reason is that when you’re buying one for yourself, you will be able to know what you have to look for and check.
 
 ### **1.  Large size**
 
-Window cleaning vans are usually large in size. This is because they have to carry various items and objects in the back area, and also provide seating for the crew. While the sizes can vary from being just large to very large, the default configuration of these vans is very spacious. See VW Crafter vans for sale 
+Window cleaning vans are usually large in size. This is because they have to carry various items and objects in the back area, and also provide seating for the crew. While the sizes can vary from being just large to very large, the default configuration of these vans is very spacious. The VW Crafter is one example of a large van.
 
 This is one of the distinct qualities of a window cleaning van for sale.
 
-It should be remembered, however, that different types of vans can be made into window cleaning vans. For example, it’s possible for a large low-loading van to be equipped as a cleaning van. The same goes for one that doesn’t have such a low frame and is higher up on the chassis. See Ford Transit For Sale  
+It should be remembered, however, that different types of vans can be made into window cleaning vans. For example, it’s possible for a large low-loading van to be equipped as a cleaning van. The same goes for one that doesn’t have such a low frame and is higher up on the chassis. The Ford Transit is another van to consider.
 Typical Vans Used  
 Renault Trafic  
 Ford Transit  
@@ -113,7 +109,7 @@ Depending on what your budget is, you could be looking to buy a used van instead
 
 You can get the assistance of a professional for this purpose. Having a proper inspection can help you learn about all the defects of the van, even the ones that aren’t readily visible.
 
-## **Conclusion Buying a Window Cleaning Van for Sale** 
+## **Conclusion**
 
 We hope that you learned something useful about buying a window cleaning van for sale in this post. Since these vans are made for a certain purpose, they have to be carefully purchased. Keeping that in mind, we have discussed the various features that they should typically contain.
 
