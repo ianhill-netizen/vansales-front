@@ -7,6 +7,8 @@ import { Container, Eyebrow } from "@/components/ui";
 import { JsonLd } from "@/components/json-ld";
 import { ListingCard } from "@/components/listing-card";
 import { ModelEnquiryForm } from "@/components/used-vans/model-enquiry-form";
+import { PageFaq, faqJsonLd } from "@/components/used-vans/page-faq";
+import { MONEY_PAGES } from "@/lib/used-vans/money-pages";
 import { getBodyTypePage, getLiveBodyTypeSlugs } from "@/lib/content/body-type-pages";
 import { getLiveModelPageSlugs } from "@/lib/content/model-pages";
 import { getListings } from "@/lib/listings/client";
@@ -100,8 +102,9 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
     ],
   };
   const isDropside = def.slug === "dropside";
-  const questions = isDropside ? [...page.faq, ...DROPSIDE_FAQ] : page.faq;
-  const faq = questions.length >= 3 ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) } : null;
+  const extra = MONEY_PAGES[path];
+  const questions = [...page.faq, ...(isDropside ? DROPSIDE_FAQ : []), ...(extra?.faq ?? [])];
+  const faq = questions.length >= 3 ? faqJsonLd(questions) : null;
   return (
     <>
       <JsonLd data={[itemList, breadcrumb, ...(faq ? [faq] : [])]} />
@@ -177,6 +180,7 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
             ))}
           </section>
         )}
+        {extra && <PageFaq page={extra} />}
         {models.length > 0 && (
           <section>
             <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Popular models</h2>

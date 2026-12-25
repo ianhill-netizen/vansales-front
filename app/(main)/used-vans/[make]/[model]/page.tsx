@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/json-ld";
 import Image from "next/image";
 import { ListingCard } from "@/components/listing-card";
 import { ModelEnquiryForm } from "@/components/used-vans/model-enquiry-form";
+import { PageFaq, faqJsonLd } from "@/components/used-vans/page-faq";
+import { MONEY_PAGES } from "@/lib/used-vans/money-pages";
 import { getModelPage } from "@/lib/content/model-pages";
 import { ContentLinks } from "@/components/content-links";
 import { newPageFor } from "@/lib/listings/new-van-coming-soon";
@@ -47,8 +49,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!found) return {};
   const { m, page } = found;
   const path = usedVanPath(m);
-  const title = usedVanTitle(m);   // "Used VW Caddy For Sale | Vansales.com": the pattern, not whatever the content agent wrote
-  const description = usedVanDescription(m);
+  const title = MONEY_PAGES[path]?.title ?? usedVanTitle(m);   // "Used VW Caddy For Sale | Vansales.com": the pattern, not whatever the content agent wrote
+  const description = MONEY_PAGES[path]?.description ?? usedVanDescription(m);
   return {
     title: { absolute: title },
     description,
@@ -73,9 +75,10 @@ export default async function UsedVansModel({ params }: { params: Promise<Params
   };
   const siblings = usedVanModelsOfMake(m.makeSlug).filter((x) => x.pageSlug !== m.pageSlug);
   const related = await getModelContentLinks(m);
+  const extra = MONEY_PAGES[usedVanPath(m)];
   return (
     <>
-      <JsonLd data={[itemList, breadcrumb]} />
+      <JsonLd data={[itemList, breadcrumb, ...(extra ? [faqJsonLd(extra.faq)] : [])]} />
       <section className="border-b border-border bg-surface-1">
         <Container className="py-8">
           <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-[length:var(--text-sm)] text-ink-400">
@@ -122,6 +125,7 @@ export default async function UsedVansModel({ params }: { params: Promise<Params
           {/* body_html is sanitised on the server (allow-listed tags, no attributes, https images only) before it reaches this page */}
           <div className="prose-vs mt-3 space-y-4 text-[length:var(--text-md)] leading-relaxed text-ink-600 [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-[length:var(--text-xl)] [&_h2]:font-bold [&_h2]:text-ink-900 [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-ink-900 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5" dangerouslySetInnerHTML={{ __html: page.bodyHtml }} />
         </article>
+        {extra && <PageFaq page={extra} />}
         <section id="enquire" className="max-w-xl scroll-mt-24">
           <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Looking for a {vehicle}?</h2>
           <p className="mt-2 text-[length:var(--text-sm)] text-ink-600">Leave your details and what you need, and we will come back to you.</p>

@@ -26,7 +26,7 @@ The Mercedes Sprinter is available in more than 1,700 different versions, allowi
 
 The powertrain options have been refined over the years, with the 2024 models featuring engines that range from 150hp to 190hp, and torque outputs from 340Nm to 450Nm. This adjustment ensures that all driving needs are met, from basic transportation to heavy-duty hauling. The availability of an optional nine-speed automatic gearbox in FWD models provides smoother transmission transitions and enhances overall vehicle performance. If you need something smaller, the VW Transporter is also worth a look.
 
-From the conventional diesel panel van to the Crew Van version, which accommodates up to six people, the Sprinter is designed to meet diverse demands. The Crew Van variant combines passenger comfort with substantial payload capacity, making it an ideal choice for combined personnel and cargo transport.
+From the conventional diesel panel van to the [Crew Van](/used-vans/body-type/crew-van-for-sale) version, which accommodates up to six people, the Sprinter is designed to meet diverse demands. The Crew Van variant combines passenger comfort with substantial payload capacity, making it an ideal choice for combined personnel and cargo transport.
 
 The Mercedes-Benz Sprinter continues to set the standard in the large van category with its comprehensive features and customizable options. Whether it’s for delivery services, mobile workshops, or luxury camper conversions, the Sprinter offers configurations that can be tailored to fit a wide range of needs, maintaining its reputation as a top choice for consumers seeking quality, efficiency, and versatility.
 
