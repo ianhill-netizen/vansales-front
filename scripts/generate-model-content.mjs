@@ -162,6 +162,16 @@ const MODELS = [
   ["Iveco", "Daily", "product-iveco-daily-lease", /daily/, /minibus/],
 ];
 
+// Hand-written buying copy that replaces the seed product page's text, so a regeneration keeps it.
+const INTRO_OVERRIDES = {
+  "volkswagen/transporter-kombi": [
+    "A used Transporter Kombi suits tradespeople and families who need to carry people and kit in one vehicle.",
+    "Most have five or six seats, with a second row behind the cab that is often removable. Short and long wheelbases exist, and the load space is shorter than in a panel van.",
+    "The T6 was sold from 2015 to 2019. The T6.1 update brought a new front end and dashboard, electric power steering and more driver assistance.",
+    "On a used one, check service and cambelt records, DSG gear changes, warning lights and sliding doors. Make sure every seat locks in and has a working belt, and ask whether it left the factory as a Kombi.",
+  ],
+};
+
 // ---- build ----------------------------------------------------------------
 const records = {};
 const usedImages = [];
@@ -198,6 +208,7 @@ for (const [make, model, productSlug, incRe, excRe] of MODELS) {
       break;
     }
   }
+  if (INTRO_OVERRIDES[key]) intro = INTRO_OVERRIDES[key];
   if (!intro.length) {
     intro = generatedIntro(make, model, key);
     sourceType = "generated";

@@ -14,7 +14,8 @@ test("product-category goes to the body-type page when it names one", () => {
 test("product and van slugs go to the model page named in the slug", () => {
   assert.equal(to("/product/citroen-relay-tipper/"), "/used-vans/citroen/relay-for-sale");
   assert.equal(to("/van/iveco-daily-4x4/"), "/used-vans/iveco/daily-for-sale");
-  assert.equal(to("/product/vw-transporter-t6-kombi"), "/used-vans/volkswagen/transporter-for-sale");
+  assert.equal(to("/product/vw-transporter-t6-kombi"), "/vans/volkswagen/transporter-kombi", "explicit override");
+  assert.equal(to("/product/vw-transporter-t6-kombi/"), "/vans/volkswagen/transporter-kombi");
   assert.equal(to("/product/mercedes-sprinter-314-lwb"), "/used-vans/mercedes-benz/sprinter-for-sale");
   assert.equal(to("/product/ford-transit-custom-320-limited"), "/used-vans/ford/transit-custom-for-sale", "the longest model wins over Transit");
 });
