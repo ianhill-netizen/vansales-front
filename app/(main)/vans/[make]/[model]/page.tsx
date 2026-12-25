@@ -11,6 +11,8 @@ import { FilterRail } from "@/components/filter-rail";
 import { Pagination } from "@/components/pagination";
 import { JsonLd } from "@/components/json-ld";
 import { SpecCard } from "@/components/spec-card";
+import { PageFaq, faqJsonLd } from "@/components/used-vans/page-faq";
+import { MONEY_PAGES } from "@/lib/used-vans/money-pages";
 import { getListings, getFacets, isCatalogueDegraded } from "@/lib/listings/client";
 import { shouldNoindexEmpty } from "@/lib/listings/extras-guard";
 import { InternalLinks } from "@/components/seo/internal-links";
@@ -124,9 +126,12 @@ export async function generateMetadata({
   const { makeSlug, modelSlug, makeName, modelName, result } = await resolve(params, searchParams);
   const stat = modelStat(await loadCatalogue(), makeSlug, modelSlug);
   const onPage = result.page > 1 ? ` — Page ${result.page}` : "";
-  const title = `${makeName} ${modelName} Vans for Sale UK${onPage} | ${SITE.name}`;
+  const extra = MONEY_PAGES[`/vans/${makeSlug}/${modelSlug}`];
+  const title = extra?.title && result.page === 1 ? extra.title : `${makeName} ${modelName} Vans for Sale UK${onPage} | ${SITE.name}`;
   const pr = priceRange(stat);
-  const description = stat.count > 0
+  const description = extra && stat.count > 0 && result.page === 1
+    ? `VW ${modelName} for sale: browse ${stat.count.toLocaleString("en-GB")} van${stat.count === 1 ? "" : "s"} in the UK${pr ? `, priced ${pr}` : ""}. Compare mileage, year and wheelbase on ${SITE.name}.`
+    : stat.count > 0
     ? `Browse ${stat.count.toLocaleString("en-GB")} ${makeName} ${modelName} van${stat.count === 1 ? "" : "s"} for sale in the UK${pr ? `, priced ${pr}` : ""}. Compare mileage, year, wheelbase and fuel type from dealers and private sellers on ${SITE.name}.`
     : `Find ${makeName} ${modelName} vans for sale in the UK on ${SITE.name}. No ${modelName} is listed right now, so compare similar vans from dealers and private sellers.`;
   return {
@@ -154,6 +159,7 @@ export default async function ModelPage({
   const idx = await loadCatalogue();
   const stat = modelStat(idx, makeSlug, modelSlug);
   const intro = modelIntro(stat);
+  const extra = page === 1 ? MONEY_PAGES[`/vans/${makeSlug}/${modelSlug}`] : undefined;
 
   const firstOnPage = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
   const lastOnPage = (page - 1) * PAGE_SIZE + listings.length;
@@ -183,7 +189,7 @@ export default async function ModelPage({
 
   return (
     <>
-      <JsonLd data={[itemList, breadcrumbLd]} />
+      <JsonLd data={[itemList, breadcrumbLd, ...(extra ? [faqJsonLd(extra.faq)] : [])]} />
       {/* rel prev/next for the paginated series (React 19 hoists to <head>) */}
       {page > 1 && <link rel="prev" href={absUrl(cleanPageUrl(makeSlug, modelSlug, page - 1))} />}
       {page < totalPages && <link rel="next" href={absUrl(cleanPageUrl(makeSlug, modelSlug, page + 1))} />}
@@ -306,6 +312,7 @@ export default async function ModelPage({
                 )}
               </section>
             ) : null}
+            {extra && <div className="mt-10"><PageFaq page={extra} /></div>}
           </div>
         </div>
       </Container>
