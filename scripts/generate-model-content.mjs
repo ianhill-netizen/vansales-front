@@ -164,6 +164,11 @@ const MODELS = [
 
 // Hand-written buying copy that replaces the seed product page's text, so a regeneration keeps it.
 const INTRO_OVERRIDES = {
+  "nissan/interstar": [
+    "A used Nissan Interstar suits tradespeople, couriers and fleets who need a large van for bulky loads. Vans built before the 2024 redesign are Nissan's version of the Renault Master, on the same platform as the Vauxhall Movano of those years. Earlier ones were badged Nissan NV400.",
+    "Panel vans come in four body lengths, L1 to L4, and three roof heights, H1 to H3, although not every combination was offered. An L2H2 holds roughly 10.8 cubic metres and an L3H2 around 12 to 13. Chassis cab, tipper and dropside versions were also sold.",
+    "On a used one, ask for a full service history and look for warning lights. A van used mainly for short town journeys can have a blocked diesel particulate filter. Listen for gearbox whine on a test drive, check the clutch and dual-mass flywheel, try the sliding door and inspect the load floor.",
+  ],
   "volkswagen/transporter-kombi": [
     "A used Transporter Kombi suits tradespeople and families who need to carry people and kit in one vehicle.",
     "Most have five or six seats, with a second row behind the cab that is often removable. Short and long wheelbases exist, and the load space is shorter than in a panel van.",
