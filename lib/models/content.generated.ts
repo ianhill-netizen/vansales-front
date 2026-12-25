@@ -41,9 +41,10 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "transporter-kombi",
     "title": "Volkswagen Transporter Kombi",
     "intro": [
-      "The VW Transporter Kombi lease becomes even more appealing with its 37% residual value after three years. This strong value retention shapes your long-term lease deals and helps you save money. The vehicle offers impressive utility with payload capacities up to 1304kg, which makes it a smart business investment.",
-      "This piece will show you the exact payments, savings, and unexpected costs you might face after six months with your leased Transporter. We’ve studied countless contracts to give you the real picture of VW Transporter lease deals in 2025.",
-      "The new seventh-generation VW Transporter Kombi brings a complete range of specifications that affect your lease costs. VW partnered with Ford Transit Custom to develop this crew van that lives up to Volkswagen’s reputation of mixing practicality with performance."
+      "A used Transporter Kombi suits tradespeople and families who need to carry people and kit in one vehicle.",
+      "Most have five or six seats, with a second row behind the cab that is often removable. Short and long wheelbases exist, and the load space is shorter than in a panel van.",
+      "The T6 was sold from 2015 to 2019. The T6.1 update brought a new front end and dashboard, electric power steering and more driver assistance.",
+      "On a used one, check service and cambelt records, DSG gear changes, warning lights and sliding doors. Make sure every seat locks in and has a working belt, and ask whether it left the factory as a Kombi."
     ],
     "hero": "/media/models/volkswagen-transporter-kombi.webp",
     "heroAlt": "VW Transporter Kombi Lease",

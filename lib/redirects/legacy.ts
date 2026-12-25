@@ -57,6 +57,11 @@ function makeOf(slug: string): string | null {
 
 const FAMILIES = [["product-category", "category"], ["product", "item"], ["van", "item"]] as const;
 
+/** Single URLs whose page is not the one the slug rules would pick. */
+const OVERRIDES: Record<string, string> = {
+  "vw-transporter-t6-kombi": "/vans/volkswagen/transporter-kombi",
+};
+
 /** null = not a legacy family (leave the request alone). */
 export function resolveLegacy(pathname: string): LegacyHit | null {
   const parts = pathname.replace(/\/+$/, "").split("/").filter(Boolean);
@@ -67,6 +72,7 @@ export function resolveLegacy(pathname: string): LegacyHit | null {
   const slug = decodeURIComponent(parts[parts.length - 1] ?? "").toLowerCase().replace(/[^a-z0-9-]+/g, "-");
   const rule = `/${fam[0]}/*`;
   if (parts.length === 1) return { to: "/vans", rule: `${rule} index` };
+  if (fam[0] === "product" && parts.length === 2 && OVERRIDES[slug]) return { to: OVERRIDES[slug], rule: `${rule} override` };
 
   if (kind === "category") {
     const t = bodyTypeOf(slug);
