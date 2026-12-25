@@ -145,7 +145,7 @@ export default async function ListingPage({
             ? <div className="max-w-2xl space-y-3 text-[length:var(--text-md)] leading-relaxed text-ink-600 [&_a]:text-brand-700 [&_a]:underline" dangerouslySetInnerHTML={{ __html: swiss.descriptionHtml }} />
             : <p className="max-w-2xl text-[length:var(--text-md)] leading-relaxed text-ink-600">New {title} from Swiss Vans, {listing.new_van.availability === "in_stock" ? `${listing.new_van.stock_count} in stock now` : "available to order"}. Choose your initial rental, term and mileage in the calculator, or ask Swiss Vans for a quote.</p>}
           {swiss?.rating != null && <p className="text-[length:var(--text-sm)] text-ink-600">Customer rating {swiss.rating}/5 from {swiss.reviewCount} {swiss.reviewCount === 1 ? "review" : "reviews"} on swissvans.com.</p>}
-          {listing.new_van.source_url && <p className="text-[length:var(--text-sm)]"><a href={listing.new_van.source_url} rel="noopener" className="font-semibold text-brand-700 underline">See this van on swissvans.com</a>, where you can also <a href="https://www.swissvans.com/configurator" rel="noopener" className="font-semibold text-brand-700 underline">build your own to order</a>.</p>}
+          {listing.new_van.source_url && <p className="text-[length:var(--text-sm)]"><a href={listing.new_van.source_url} rel="noopener" className="font-semibold text-brand-700 underline">See this van on swissvans.com</a>, where you can also build your own to order.</p>}
         </div>
       ),
     },

@@ -5,6 +5,7 @@
  */
 
 import { finalHref } from "../redirects/final-href.ts";
+import { isSisterSite } from "./sister-sites.ts";
 
 const ALLOWED = new Set(["p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "b", "em", "i", "a", "blockquote", "br", "hr", "table", "thead", "tbody", "tr", "th", "td", "code", "pre", "sup", "sub", "figure", "figcaption"]);
 const VOID = new Set(["br", "hr"]);
@@ -89,6 +90,7 @@ export function sanitizeGuideHtml(html: string): string {
     if (name === "a") {
       const href = attr(attrs, "href");
       const safe = href === null ? null : safeHref(href);
+      if (safe !== null && isSisterSite(safe)) continue;   // a link to another of Ian's sites keeps its words only
       if (safe === null) {
         out += "<a>";
       } else {
