@@ -557,10 +557,9 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "modelSlug": "interstar",
     "title": "Nissan Interstar",
     "intro": [
-      "A powerful 2.3 dCi 145ps engine powers this tipper, and it comes with stop/start technology that balances strength and efficiency. On top of that, its 3500 kg towing capacity delivers practical solutions for tough jobs. The spacious cargo area measures 3205 mm in length and 2100 mm in width.",
-      "The vehicle comes with a 5-year warranty and detailed roadside assistance package. Nissan has clearly built this tipper with reliability in mind. Let’s get into whether this tipper lives up to its promising specs.",
-      "The 2025 Nissan Interstar Tipper is a strong commercial vehicle built for heavy-duty work. This tipper model comes with an electronically powered load deck that automatically tilts at a 45° angle, making material unloading quick and easy.",
-      "A powerful and efficient diesel engine sits at this Nissan Interstar Tipper’s core. The vehicle has Euro 6D-compliant engines that meet current emission standards and deliver great performance. The 130 BHP option gives users the perfect mix of power and fuel economy, even though engine options vary across different models."
+      "A used Nissan Interstar suits tradespeople, couriers and fleets who need a large van for bulky loads. Vans built before the 2024 redesign are Nissan's version of the Renault Master, on the same platform as the Vauxhall Movano of those years. Earlier ones were badged Nissan NV400.",
+      "Panel vans come in four body lengths, L1 to L4, and three roof heights, H1 to H3, although not every combination was offered. An L2H2 holds roughly 10.8 cubic metres and an L3H2 around 12 to 13. Chassis cab, tipper and dropside versions were also sold.",
+      "On a used one, ask for a full service history and look for warning lights. A van used mainly for short town journeys can have a blocked diesel particulate filter. Listen for gearbox whine on a test drive, check the clutch and dual-mass flywheel, try the sliding door and inspect the load floor."
     ],
     "hero": "/media/models/nissan-interstar.webp",
     "heroAlt": "Nissan Interstar Lease",
