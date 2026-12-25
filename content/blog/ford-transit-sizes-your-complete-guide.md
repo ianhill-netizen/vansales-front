@@ -17,11 +17,11 @@ The Ford Transit series, a staple in commercial transport since the mid-60s, off
 
 ### Ford Transit Van
 
-The Ford Transit Van, particularly the Ford Transit 350, stands out for its exceptional handling and driving comfort, making it a top choice for a standard panel van. Available in various configurations including a chassis cab, the Transit 350 can be transformed into specialized models like a Luton, dropside, or tipper, enhancing its utility in diverse operational contexts.
+The Ford Transit Van, particularly the Ford Transit 350, stands out for its exceptional handling and driving comfort, making it a top choice for a standard panel van. Available in various configurations including a chassis cab, the Transit 350 can be transformed into specialized models like a [Luton](/used-vans/body-type/luton-for-sale), dropside, or tipper, enhancing its utility in diverse operational contexts.
 
 ### Ford Transit Custom
 
-For those requiring additional load space without sacrificing comfort, the Ford Transit Custom is an ideal choice. It offers flexibility through its two primary versions: a double cab van equipped with five seats and the Kombi, which includes nine seats. This model is celebrated for its versatility, catering to both cargo and passenger transport needs.
+For those requiring additional load space without sacrificing comfort, the Ford Transit Custom is an ideal choice. It offers flexibility through its two primary versions: a [double cab van](/used-vans/body-type/crew-van-for-sale) equipped with five seats and the Kombi, which includes nine seats. This model is celebrated for its versatility, catering to both cargo and passenger transport needs.
 
 ### Ford Transit Courier
 

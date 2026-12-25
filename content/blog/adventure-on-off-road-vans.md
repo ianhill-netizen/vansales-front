@@ -5,7 +5,7 @@ date: 2023-08-01T11:32:10
 excerpt: "Have you ever wished a stock van like VW Transporter Kombi could just have the capabilities of an off-road pickup truck to make your adventures more…"
 ---
 
-Have you ever wished a stock van like VW Transporter Kombi could just have the capabilities of an off-road pickup truck to make your adventures more convenient? Luckily, you can get yourself an off-road van with a few upgrades.
+Have you ever wished a stock van like VW Transporter [Kombi](/used-vans/body-type/crew-van-for-sale) could just have the capabilities of an off-road pickup truck to make your adventures more convenient? Luckily, you can get yourself an off-road van with a few upgrades.
 
 While off-road pickup trucks are often the vehicle of choice for most adventure-seekers, they lack the capabilities and convenience that vans offer, such as bigger interiors. But how can a stock van overcome the rugged terrains and muddy roads of off-road terrains? What happens when you need a little more power to push harder off-road? The good thing is that it’s not rocket science to upgrade a stock van into an off-road Sprinter van.
 

@@ -19,7 +19,7 @@ The intended use of the van significantly influences the choice of model. For in
 
 ### Determine the Type of Goods or Equipment
 
-The nature of the goods being transported plays a pivotal role in selecting the right type of van. For heavy-duty tasks such as house moving or transporting large equipment, a Luton van is ideal due to its substantial payload capacity and ease of loading. Its boxy structure allows for the safe transport of large items, including delicate goods like pianos or antiques.
+The nature of the goods being transported plays a pivotal role in selecting the right type of van. For heavy-duty tasks such as house moving or transporting large equipment, a [Luton van](/used-vans/body-type/luton-for-sale) is ideal due to its substantial payload capacity and ease of loading. Its boxy structure allows for the safe transport of large items, including delicate goods like pianos or antiques.
 
 Conversely, for more general commercial services or when a sleeker vehicle is preferred for city driving, panel vans offer a practical solution. Despite their simpler design, these vans provide a gross vehicle weight comparable to that of Luton vans but with a more car-like appearance, which may be more appealing for certain businesses or personal use.
 
