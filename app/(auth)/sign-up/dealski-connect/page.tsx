@@ -50,12 +50,6 @@ export default function DealskiConnectPage() {
           </Button>
         </form>
       </div>
-      <p className="mt-3 text-center text-[length:var(--text-sm)] text-ink-500">
-        Not on Dealski yet?{" "}
-        <a href="https://dealski.co.uk" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 hover:underline">
-          Get a Dealski account →
-        </a>
-      </p>
       <p className="mt-3 text-center text-[length:var(--text-xs)] text-ink-400">
         <Link href="/sign-up" className="hover:underline">← All account types</Link>
       </p>

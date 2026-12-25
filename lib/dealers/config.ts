@@ -61,11 +61,7 @@ export const DEALERS: Record<string, DealerConfig> = {
     socials: { facebook: "", instagram: "", linkedin: "", youtube: "" },
     phone: "01656 674620",
     whatsapp: SWISSVANS_WHATSAPP,
-    websites: [
-      { label: "swissvans.com", url: "https://www.swissvans.com" },
-      { label: "stock.swissvans.com", url: "https://stock.swissvans.com" },
-      // TODO: add conversions link when URL is confirmed
-    ],
+    websites: [],   // no links between Ian's own sites (2026-12-25)
     hours: {
       mon: { open: "08:30", close: "17:00" },
       tue: { open: "08:30", close: "17:00" },

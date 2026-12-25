@@ -1,4 +1,5 @@
 import { bailOutOfPrerenderIfBuilding } from "@/lib/build-resilience";
+import { isSisterSite } from "@/lib/content/sister-sites";
 import { DealerLogo } from "@/components/dealer-logo";
 import { dealerDisplayName } from "@/lib/dealers/display-name";
 import { dealerDescription, dealerFacts, dealerTitle, dealerIndexable, nearestDealers, regionPageFor, townLabel, townSlug } from "@/lib/dealers/places";
@@ -135,7 +136,7 @@ function apiToProfile(d: ApiDealer): ProfileDealer {
     phone: d.phone ?? "",
     whatsapp: null,   // gated contact: the API no longer publishes a WhatsApp number; buyers reach a dealer through a listing's Contact buttons
     featured: false,
-    websites: d.website_url && host ? [{ label: host, url: d.website_url }] : [],
+    websites: d.website_url && host && !isSisterSite(d.website_url) ? [{ label: host, url: d.website_url }] : [],
     hours,
     about: d.about?.trim() || `${d.name} is a van dealer${d.town ? ` in ${d.town}` : ""}. Browse their stock below.`,
     services: [],
