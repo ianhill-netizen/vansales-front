@@ -20,11 +20,16 @@ export function absolutiseSwissLinks(html: string): string {
   return html.replace(/(\shref\s*=\s*["'])\/(?!\/)/gi, "$1https://www.swissvans.com/");
 }
 
+/** No links between Ian's own sites (2026-12-25): an anchor to one of them keeps its words and loses the link. */
+export function unlinkOwnSites(html: string): string {
+  return html.replace(/<a\b[^>]*\bhref\s*=\s*["'](?:https?:)?\/\/(?:[\w-]+\.)*(?:swissvans\.com|contracthire\.tv|dealski\.co\.uk|autosecuretechnologies\.com)(?=[/"'?#:])[^>]*>([\s\S]*?)<\/a>/gi, "$1");
+}
+
 /** The site's own internal-link paragraphs (data-silo) are swissvans.com navigation, not product copy: dropped, and what is left is sanitised. */
 export function cleanDescription(html: string | null | undefined): string | null {
   if (!html) return null;
   const noSilo = html.replace(/<p[^>]*data-silo[^>]*>[\s\S]*?<\/p>/gi, "");
-  const clean = sanitizeGuideHtml(absolutiseSwissLinks(noSilo)).trim();
+  const clean = unlinkOwnSites(sanitizeGuideHtml(absolutiseSwissLinks(noSilo))).trim();
   return clean.replace(/<[^>]*>/g, "").trim().length >= 40 ? clean : null;   // a one-line title repeat is not a description
 }
 

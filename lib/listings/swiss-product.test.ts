@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanDescription, parseSpecs, productSlugFromUrl } from "./swiss-product.ts";
+import { cleanDescription, parseSpecs, productSlugFromUrl, unlinkOwnSites } from "./swiss-product.ts";
 
 test("the product slug is read only from a www.swissvans.com/product URL", () => {
   assert.equal(productSlugFromUrl("https://www.swissvans.com/product/ford-transit-custom-170-dciv-hornet"), "ford-transit-custom-170-dciv-hornet");
@@ -22,4 +22,10 @@ test("specifications are read from a row list or a map, and nothing else", () =>
   assert.deepEqual(parseSpecs({ Gearbox: "Manual" }), [{ label: "Gearbox", value: "Manual" }]);
   assert.deepEqual(parseSpecs(null), []);
   assert.deepEqual(parseSpecs("text"), []);
+});
+
+test("a link to another of Ian's sites keeps its words and loses the link", () => {
+  assert.equal(unlinkOwnSites('<p>See <a href="https://www.swissvans.com/vw-t7">our <b>T7</b></a>, <a class="x" href="https://contracthire.tv">cars</a>, <a href="https://app.swissvans.com/x">y</a>.</p>'), "<p>See our <b>T7</b>, cars, y.</p>");
+  const other = '<a href="https://www.gov.uk/x">tax</a> <a href="https://notswissvans.com/">z</a> <a href="/vans">vans</a>';
+  assert.equal(unlinkOwnSites(other), other);
 });

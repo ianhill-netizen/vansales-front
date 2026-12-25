@@ -135,7 +135,7 @@ function apiToProfile(d: ApiDealer): ProfileDealer {
     phone: d.phone ?? "",
     whatsapp: null,   // gated contact: the API no longer publishes a WhatsApp number; buyers reach a dealer through a listing's Contact buttons
     featured: false,
-    websites: d.website_url && host ? [{ label: host, url: d.website_url }] : [],
+    websites: d.website_url && host && !/(^|\.)(swissvans\.com|contracthire\.tv|dealski\.co\.uk|autosecuretechnologies\.com)$/i.test(host) ? [{ label: host, url: d.website_url }] : [],
     hours,
     about: d.about?.trim() || `${d.name} is a van dealer${d.town ? ` in ${d.town}` : ""}. Browse their stock below.`,
     services: [],
