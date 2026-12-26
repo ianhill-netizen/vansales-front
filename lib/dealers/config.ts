@@ -68,7 +68,7 @@ export const DEALERS: Record<string, DealerConfig> = {
       wed: { open: "08:30", close: "17:00" },
       thu: { open: "08:30", close: "17:00" },
       fri: { open: "08:30", close: "17:00" },
-      sat: { open: "10:00", close: "13:00" },
+      sat: { open: "09:00", close: "13:00" },
       sun: null,
     },
     about:
