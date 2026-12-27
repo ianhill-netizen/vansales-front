@@ -79,4 +79,4 @@ Consequently, the ID Buzz Cargo’s innovative design and technological features
 
 **How much time is required to fully charge the ID Buzz Cargo?** Charging the ID Buzz Cargo from empty to full capacity using a standard 7kW home charging point typically takes about 11 hours and 5 minutes.
 
-**What is the expected price range for the ID. Buzz?** The anticipated starting price for the 2025 Volkswagen ID.Buzz is around $50,000, potentially rising to $58,000 depending on the chosen specifications and trim levels. Available variants will include Pro S, Pro S Plus, and a special Launch Edition, although specific pricing details for these have not been disclosed.
+**What is the expected price range for the ID. Buzz?** The anticipated starting price for the 2025 Volkswagen ID. Buzz is around $50,000, potentially rising to $58,000 depending on the chosen specifications and trim levels. Available variants will include Pro S, Pro S Plus, and a special Launch Edition, although specific pricing details for these have not been disclosed.

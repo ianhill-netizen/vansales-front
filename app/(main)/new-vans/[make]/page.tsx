@@ -26,7 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   const vw = make === "volkswagen";   // round V5
   const title = vw ? "New VW Vans for Sale UK | Transporter & Crafter | Vansales" : ford ? "New Ford Vans for Sale UK | Transit & Ranger | Vansales" : merc ? "New Mercedes Vans for Sale UK | Vito, Sprinter | Vansales" : range ? `New ${name} Vans for Sale UK | ${range[0]} | Vansales` : newVanTitles.make(name).title;
   const count = vans.length >= 3 ? `: ${vans.length} offers, ` : ", ";   // a count under 3 is left out
-  const description = `New ${merc ? "Mercedes" : vw ? "VW" : name} vans ${ford || vw ? "for sale " : ""}from Swiss Vans${vw ? ", including the Transporter, Caddy and Crafter" : ford ? ", including the new Ford Transit" : merc ? ", including the Vito and Sprinter" : range ? `, including the ${range[1]}` : ""}${count}in stock and on order, with the monthly price. Ex VAT.`;
+  const units = vans.reduce((n, l) => n + (l.new_van?.stock_count ?? 0), 0);
+  const availability = units === 0 ? "on order" : "in stock and on order";
+  const description = `New ${merc ? "Mercedes" : vw ? "VW" : name} vans ${ford || vw ? "for sale " : ""}from Swiss Vans${vw ? ", including the Transporter, Caddy and Crafter" : ford ? ", including the new Ford Transit" : merc ? ", including the Vito and Sprinter" : range ? `, including the ${range[1]}` : ""}${count}${availability}, with the monthly price. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make)) }, openGraph: { title, description, url: absUrl(newVansPath(make)), type: "website" } };
 }
 

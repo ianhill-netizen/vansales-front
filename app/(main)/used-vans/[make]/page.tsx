@@ -12,7 +12,7 @@ import { getMakeContentLinks } from "@/lib/content/make-related";
 import { getListings } from "@/lib/listings/client";
 import { listingPath } from "@/lib/listings/slug";
 import { listingTitle } from "@/lib/listings/format";
-import { usedVanMakes, usedVanModelsOfMake, usedVanName, usedVanPath, vansPath } from "@/lib/used-vans/models";
+import { displayModel, usedVanMakes, usedVanModelsOfMake, usedVanName, usedVanPath, vansPath } from "@/lib/used-vans/models";
 import { SITE, absUrl } from "@/lib/site";
 import { makeVansPath } from "@/lib/seo/make-url";
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (models.length === 0 && !hub) return {};
   const make = models[0]?.make ?? hub!.make;
   const title = hub?.metaTitle || `Used ${make} Vans For Sale: Buying Guides and Listings | ${SITE.name}`;
-  const description = hub?.metaDescription || `Used ${make} vans for sale in the UK: buying guides for the ${models.map((m) => m.model).join(", ")} and the ${make} vans listed right now.`;
+  const description = hub?.metaDescription || `Used ${make} vans for sale in the UK: buying guides for the ${models.map((m) => displayModel(m.model)).join(", ")} and the ${make} vans listed right now.`;
   const path = `/used-vans/${makeSlug}`;
   return { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: "website" }, twitter: { card: "summary_large_image", title, description } };
 }
@@ -104,7 +104,7 @@ export default async function UsedVansMake({ params }: { params: Promise<Params>
                 {live.has(m.pageSlug) ? (
                   <Link href={usedVanPath(m)} className="text-[length:var(--text-md)] text-brand-700 hover:underline">Used {usedVanName(m)} for sale</Link>
                 ) : (
-                  <span className="text-ink-500">Used {m.make} {m.model}: guide coming soon</span>
+                  <span className="text-ink-500">Used {m.make} {displayModel(m.model)}: guide coming soon</span>
                 )}{" "}
                 <Link href={vansPath(m)} className="text-[length:var(--text-sm)] text-ink-400 hover:underline">(search stock)</Link>
               </li>
