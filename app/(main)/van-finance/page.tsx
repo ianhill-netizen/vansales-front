@@ -17,8 +17,8 @@ import { DEFAULT_TERMS } from "@/lib/finance";
 import { absUrl } from "@/lib/site";
 
 // Targets "van finance", "used van finance" and "van hire purchase". Meta title is exact (absolute: no site suffix is added on top).
-const TITLE = "Used Van Finance | Vansales.com";
-const DESCRIPTION = "Used van finance explained: HP, PCP and finance lease, typical deposits by van, and why lenders say no. Tell us your budget and we'll match you.";
+const TITLE = "Used van finance explained: HP, PCP and finance lease";
+const DESCRIPTION = "A guide to HP, PCP and finance lease on used vans, with deposit examples and a form to send your van budget to Swiss Vans Ltd.";
 const base = pageMeta({ title: "Used Van Finance", description: DESCRIPTION, path: "/van-finance" });
 export const metadata: Metadata = {
   ...base,
