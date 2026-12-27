@@ -13,6 +13,10 @@ const HERE = "appear near the top of this page. If none of them suits you, use t
 
 /** Title and description only, for pages that have no extra buyer questions (round V2, 2026-12-27). */
 export const META_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/used-vans/renault/master-for-sale": {
+    title: "Used Renault Master Vans for Sale UK | L1 to L4 | Vansales",
+    description: "Used Renault Master vans for sale from verified UK dealers, with L1 to L4 load sizes, the 2.3 dCi engine and the checks to make before buying.",
+  },
   "/used-vans/volkswagen/id-buzz-cargo-for-sale": {
     title: "Used VW ID. Buzz Cargo for Sale UK | Electric Van | Vansales",
     description: "Used VW ID. Buzz Cargo electric vans for sale from verified UK dealers, with a buying guide covering range, payload and battery health checks.",
