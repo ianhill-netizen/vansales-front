@@ -29,7 +29,7 @@ The Volkswagen Crafter offers a versatile range of exterior dimensions designed 
 
 ### Length, Width, and Height for Various Models
 
-The VW Crafter is available in three body lengths and three roof heights, providing a wide array of size combinations to suit different uses. The dimensions vary significantly across models:
+The [VW Crafter](/new-vans/volkswagen/crafter) is available in three body lengths and three roof heights, providing a wide array of size combinations to suit different uses. The dimensions vary significantly across models:
 
 -   **Medium Wheelbase (MWB):** The MWB version is the most compact, measuring 5,986mm in length, with options for a low or high roof. The low roof stands at 1,726mm, while the high roof reaches 1,861mm.
 -   **Long Wheelbase (LWB):** The LWB Crafter extends to 6,836mm in length and is available with a high roof or super high roof. The high roof height is 1,961mm, and the super high roof soars to 2,189mm.

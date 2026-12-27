@@ -8,7 +8,7 @@ const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, stroke
 const CARDS = [
   {
     title: "For buyers",
-    body: "Search by what matters: payload, wheelbase, ULEZ, mileage. Not just price.",
+    body: "Search by what matters: wheelbase, ULEZ, mileage. Not just price.",
     href: "/vans",
     link: "Find a van",
     external: false,
