@@ -9,6 +9,7 @@ import { ListingCard } from "@/components/listing-card";
 import { ModelEnquiryForm } from "@/components/used-vans/model-enquiry-form";
 import { PageFaq, faqJsonLd } from "@/components/used-vans/page-faq";
 import { MONEY_PAGES } from "@/lib/used-vans/money-pages";
+import { PAGE_META } from "@/lib/used-vans/page-meta";
 import { getModelPage } from "@/lib/content/model-pages";
 import { ContentLinks } from "@/components/content-links";
 import { newPageFor } from "@/lib/listings/new-van-coming-soon";
@@ -49,8 +50,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!found) return {};
   const { m, page } = found;
   const path = usedVanPath(m);
-  const title = MONEY_PAGES[path]?.title ?? usedVanTitle(m);   // "Used VW Caddy For Sale | Vansales.com": the pattern, not whatever the content agent wrote
-  const description = MONEY_PAGES[path]?.description ?? usedVanDescription(m);
+  const title = PAGE_META[path]?.title ?? MONEY_PAGES[path]?.title ?? usedVanTitle(m);   // "Used VW Caddy For Sale | Vansales.com": the pattern, not whatever the content agent wrote
+  const description = PAGE_META[path]?.description ?? MONEY_PAGES[path]?.description ?? usedVanDescription(m);
   return {
     title: { absolute: title },
     description,

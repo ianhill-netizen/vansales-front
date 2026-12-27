@@ -130,7 +130,7 @@ export async function generateMetadata({
   const title = extra?.title && result.page === 1 ? extra.title : `${makeName} ${modelName} Vans for Sale UK${onPage} | ${SITE.name}`;
   const pr = priceRange(stat);
   const description = extra && stat.count > 0 && result.page === 1
-    ? `VW ${modelName} for sale: browse ${stat.count.toLocaleString("en-GB")} van${stat.count === 1 ? "" : "s"} in the UK${pr ? `, priced ${pr}` : ""}. Compare mileage, year and wheelbase on ${SITE.name}.`
+    ? `VW ${modelName} van for sale: browse ${stat.count.toLocaleString("en-GB")} van${stat.count === 1 ? "" : "s"} in the UK${pr ? `, priced ${pr}` : ""}. T6 and T7 Kombi, crew cab seating.`
     : stat.count > 0
     ? `Browse ${stat.count.toLocaleString("en-GB")} ${makeName} ${modelName} van${stat.count === 1 ? "" : "s"} for sale in the UK${pr ? `, priced ${pr}` : ""}. Compare mileage, year, wheelbase and fuel type from dealers and private sellers on ${SITE.name}.`
     : `Find ${makeName} ${modelName} vans for sale in the UK on ${SITE.name}. No ${modelName} is listed right now, so compare similar vans from dealers and private sellers.`;

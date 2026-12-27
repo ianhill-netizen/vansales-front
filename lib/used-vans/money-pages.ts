@@ -39,23 +39,23 @@ export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
     faqHeading: "Kombi and buying questions",
     faq: [
       { q: "What is a Kombi?", a: "A Kombi is a version with a second row of seats and side windows, keeping a load area behind. It usually seats five or six, and in many versions the rear seats can be removed." },
-      { q: "Is there a VW Transporter Kombi for sale?", a: "Kombi adverts can be listed as their own model, so check the separate Kombi page as well as the vans here.", link: { href: "/vans/volkswagen/transporter-kombi", label: "See Kombi vans for sale" } },
-      { q: "Is a Kombi the same as a crew cab?", a: "Buyers often use crew cab, crew van and Kombi for the same job: two rows of seats with a load space behind. Check the seat count and whether a bulkhead is fitted on the van itself." },
+      { q: "Is there a VW Transporter Kombi for sale?", a: "A VW Kombi van for sale can be listed as its own model, so check the separate Kombi page as well as the vans here.", link: { href: "/vans/volkswagen/transporter-kombi", label: "See Kombi vans for sale" } },
+      { q: "Is a Kombi the same as a crew cab?", a: "A VW Transporter crew van for sale may be advertised as a crew cab or a Kombi: buyers use all three for two rows of seats with a load space behind. Check the seat count and whether a bulkhead is fitted on the van itself." },
       { q: "What is the difference between short and long wheelbase?", a: "On the T5 and T6 generations the short wheelbase is 3,000 mm with a load floor of about 2.57 m, and the long wheelbase is 3,400 mm with a load floor of about 2.98 m." },
-      { q: "Can I get 4MOTION four wheel drive?", a: "Yes. It was offered on some higher output models. Check the advert and the badge, and ask for the service history of the four wheel drive system." },
+      { q: "Can I get 4MOTION four wheel drive?", a: "Yes. It was offered on some higher output models. On a VW Transporter Kombi 4MOTION for sale, check the advert and the badge, and ask for the service history of the four wheel drive system." },
       { q: "What should I check before buying a used one?", a: "Look for cambelt and water pump service records, smooth gear changes on DSG automatics, DPF warning lights, clutch and flywheel noise, and corrosion around the sills and sliding doors." },
     ],
   },
   // The stock-driven Kombi page (no editorial guide, so it was not moved under /used-vans). Its description is built in the route, because it carries the live stock count and price.
   "/vans/volkswagen/transporter-kombi": {
-    title: "VW Transporter Kombi for Sale | Vansales.com",
-    faqHeading: "Questions buyers ask",
+    title: "VW Transporter Kombi Vans for Sale | Crew Cab | Vansales",
+    faqHeading: "VW Kombi van questions",
     faq: [
-      { q: "Where can I find a VW Transporter Kombi for sale?", a: "Any listed on Vansales appear on this page. If none suits you, the wider range includes other versions of the van.", link: { href: "/used-vans/volkswagen/transporter-for-sale", label: "See used VW Transporter for sale" } },
-      { q: "Is a Kombi the same as a crew cab or crew van?", a: "Buyers use all three names for a van with a second row of seats and a load space behind. Check the seat count and bulkhead on the one you are looking at." },
-      { q: "Can I get an automatic one?", a: "Yes. Automatic versions have the DSG gearbox. Check the advert, and on a test drive make sure the changes are smooth." },
+      { q: "Where can I find a VW Transporter Kombi for sale?", a: "Any VW Kombi van for sale on Vansales appears on this page. If none suits you, the wider range includes other versions of the van.", link: { href: "/used-vans/volkswagen/transporter-for-sale", label: "See used VW Transporter for sale" } },
+      { q: "Is a Kombi the same as a crew cab or crew van?", a: "Buyers use Kombi, crew cab and VW crew van for a van with a second row of seats and a load space behind. Check the seat count and bulkhead on the one you are looking at." },
+      { q: "Can I get an automatic one?", a: "Yes. A VW Transporter Kombi automatic has the DSG gearbox. Check the advert, and on a test drive make sure the changes are smooth." },
       { q: "Is there a long wheelbase Kombi?", a: "Yes. On the T5 and T6 generations the short wheelbase is 3,000 mm and the long wheelbase is 3,400 mm. The longer one gives more load length behind the second row." },
-      { q: "What is the difference between T5, T6 and T7?", a: "They are successive generations. The T6 arrived in 2015 and was updated as the T6.1 in 2019. The T7 version is the newest, developed with Ford and related to the Transit Custom." },
+      { q: "What is the difference between T5, T6 and T7?", a: "They are successive generations, so a VW T5 Kombi for sale is an older van. The T6 arrived in 2015 and was updated as the T6.1 in 2019. The VW T7 Kombi is the newest, developed with Ford and related to the Transit Custom." },
     ],
   },
   "/used-vans/body-type/crew-van-for-sale": {
