@@ -26,8 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   if (vans.length === 0) return { robots: { index: false, follow: true } };
   const name = `${vans[0].make} ${vans[0].model}`;
   const from = vans.map((l) => l.new_van?.lease_monthly_price ?? null).filter((p): p is number => p != null);
-  const title = soon?.title ?? newVanTitles.model(vans[0].make, vans[0].model).title;
-  const description = `New ${name} for sale from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
+  // Search wording for the Ford Transit page only (Search Console, round V1, 2026-12-27); every other model keeps the shared pattern.
+  const transit = make === "ford" && model === "transit";
+  const title = soon?.title ?? (transit ? "New Ford Transit Vans for Sale UK | Vansales" : newVanTitles.model(vans[0].make, vans[0].model).title);
+  const description = `New ${name}${transit ? " vans" : ""} for sale from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
 }
 

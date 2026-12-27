@@ -18,5 +18,5 @@ export const DROPSIDE_FAQ: readonly { q: string; a: string }[] = [
   { q: "Is a dropside van the same as a dropside truck or pickup?", a: "Dropside van and dropside truck are often used for the same thing: a chassis cab with a fold-down-side body. A pickup is a smaller vehicle with a fixed load tub, although some are converted with dropside bodies." },
   { q: "What is the difference between a dropside and a tipper?", a: "A tipper has a hydraulic ram that raises the bed to empty loose loads. A standard dropside has a fixed bed, which saves weight. A dropside tipper has both fold-down sides and a tipping bed." },
   { q: "Can a dropside van have a tail lift or a crane?", a: "Yes, many are fitted with one. Either adds weight and so reduces payload. Ask the seller for the current LOLER thorough examination report for the lifting equipment." },
-  { q: "Where can I find used dropside vans for sale?", a: "Any dropside vans listed on Vansales appear near the top of this page. If there is not one that suits you, use the enquiry form on this page to say what you are looking for." },
+  { q: "Where can I find used dropside vans for sale?", a: "Any used dropside van for sale on Vansales appears near the top of this page. If there is not one that suits you, use the enquiry form on this page to say what you are looking for." },
 ];
