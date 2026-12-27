@@ -13,6 +13,22 @@ const HERE = "appear near the top of this page. If none of them suits you, use t
 
 /** Title and description only, for pages that have no extra buyer questions (round V2, 2026-12-27). */
 export const META_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/used-vans/volkswagen/id-buzz-cargo-for-sale": {
+    title: "Used VW ID. Buzz Cargo for Sale UK | Electric Van | Vansales",
+    description: "Used VW ID. Buzz Cargo electric vans for sale from verified UK dealers, with a buying guide covering range, payload and battery health checks.",
+  },
+  "/used-vans/volkswagen/caddy-for-sale": {
+    title: "Used Volkswagen Caddy for Sale | Cargo & Maxi | Vansales",
+    description: "Find a used Volkswagen Caddy van from verified UK dealers, with load sizes for the standard and Maxi versions and what to check before you buy.",
+  },
+  "/used-vans/fiat/scudo-for-sale": {
+    title: "Used Fiat Scudo for Sale UK | L1 & Maxi Vans | Vansales",
+    description: "Used Fiat Scudo vans for sale from verified UK dealers, with load sizes, engine choices and the checks worth making before you buy.",
+  },
+  "/used-vans/ford/transit-for-sale": {
+    title: "Used Ford Transit Vans for Sale UK | L2 to L4 | Vansales",
+    description: "Browse used Ford Transit vans from verified UK dealers, with L2, L3 and L4 sizes and advice on checking the EcoBlue wet belt.",
+  },
   "/used-vans/ford/transit-courier-for-sale": {
     title: "Used Ford Transit Courier Vans for Sale | 1.0 & 1.5",
     description: "Ford Courier van for sale from verified UK dealers. Compare each used Ford Transit Courier, including Limited models, on price, mileage and spec.",

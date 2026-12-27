@@ -29,9 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   // Search wording for the Ford Transit page only (Search Console, round V1, 2026-12-27); every other model keeps the shared pattern.
   const transit = make === "ford" && model === "transit";
   const sprinter = make === "mercedes-benz" && model === "sprinter";   // round V2
-  const title = soon?.title ?? (transit ? "New Ford Transit Vans for Sale UK | Vansales" : sprinter ? "New Mercedes Sprinter Vans for Sale UK | Vansales" : newVanTitles.model(vans[0].make, vans[0].model).title);
+  const kombi = make === "volkswagen" && model === "kombi";   // round V3
+  const title = soon?.title ?? (transit ? "New Ford Transit Vans for Sale UK | Vansales" : sprinter ? "New Mercedes Sprinter Vans for Sale UK | Vansales" : kombi ? "New VW Kombi Vans for Sale UK | Transporter | Vansales" : newVanTitles.model(vans[0].make, vans[0].model).title);
   const count = vans.length >= 3 ? `: ${vans.length} offers, ` : ", ";   // a count under 3 is left out
-  const description = `New ${sprinter ? "Mercedes Sprinter" : name}${transit || sprinter ? " vans" : ""} for sale from Swiss Vans${count}in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
+  const description = `New ${sprinter ? "Mercedes Sprinter" : kombi ? "VW Kombi" : name}${transit || sprinter || kombi ? " vans" : ""} for sale from Swiss Vans${kombi ? ", including the Transporter Kombi" : ""}${count}in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
 }
 
@@ -83,7 +84,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
       <PageHead
         eyebrow={`New ${name} for sale`}
         h1={soon?.h1 ?? newVanTitles.model(vans[0].make, vans[0].model).h1}
-        intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${units.toLocaleString("en-GB")} vans available, in stock and on order. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
+        intro={`${vans.length} new ${make === "volkswagen" && model === "kombi" ? "VW Kombi van" : name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${units.toLocaleString("en-GB")} vans available, in stock and on order. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]}
       />
       <OfferGrid vans={vans} />
