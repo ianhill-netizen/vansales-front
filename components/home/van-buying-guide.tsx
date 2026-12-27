@@ -76,7 +76,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
           </p>
           <h3 className={h3}>Panel vans</h3>
           <p>
-            The default choice for trades, couriers and delivery work: a fully enclosed load area, a steel bulkhead and sizes from compact to large. Look at the load length, the roof height and the payload, which is the weight you can legally carry on top of the van itself. See the current <BodyLink slug="panel-van" live={B}>panel vans</BodyLink>.
+            The default choice in UK panel van sales for trades, couriers and delivery work: a fully enclosed load area, a steel bulkhead and sizes from compact to large. Look at the load length, the roof height and the payload, which is the weight you can legally carry on top of the van itself. See the current <BodyLink slug="panel-van" live={B}>panel vans</BodyLink>.
           </p>
           <h3 className={h3}>Crew vans</h3>
           <p>
@@ -95,13 +95,13 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
         <section aria-labelledby="makes-heading" className="space-y-4">
           <h2 id="makes-heading" className={h2}>Popular van makes and models</h2>
           <p>
-            A handful of names account for most of the used van market, and each has a reputation worth knowing before you search.
+            A handful of names account for most used vans in the UK, and each has a reputation worth knowing before you search.
           </p>
           <p>
             <Link href="/vans?v=ford" className={link}>Ford</Link> is the best seller. The <ModelLink make="ford" model="transit-custom" live={M}>Transit Custom</ModelLink> is the one-tonne favourite and the larger Transit covers everything from panel vans to minibuses. <Link href="/vans?v=volkswagen" className={link}>Volkswagen</Link> builds the <ModelLink make="volkswagen" model="transporter" live={M}>Transporter</ModelLink> and the <ModelLink make="volkswagen" model="caddy" live={M}>Caddy</ModelLink>, which hold their value and cost more to buy. <Link href="/vans?v=mercedes-benz" className={link}>Mercedes-Benz</Link> is known for the <ModelLink make="mercedes-benz" model="sprinter" live={M}>Sprinter</ModelLink> at the heavy end and the Vito in the middle.
           </p>
           <p>
-            <Link href="/vans?v=vauxhall" className={link}>Vauxhall</Link> offers the <ModelLink make="vauxhall" model="vivaro" live={M}>Vivaro</ModelLink> and <Link href="/vans?v=renault" className={link}>Renault</Link> its twin the <ModelLink make="renault" model="trafic" live={M}>Trafic</ModelLink>, often at sharper prices. Citroën, Peugeot and Fiat sell the same large van under three badges, so compare them side by side. Whatever the make, a sensible shortlist has three vans, all within your budget and mileage, not just the first cheap one you find.
+            <Link href="/vans?v=vauxhall" className={link}>Vauxhall</Link> offers the <ModelLink make="vauxhall" model="vivaro" live={M}>Vivaro</ModelLink> and <Link href="/vans?v=renault" className={link}>Renault</Link> the <ModelLink make="renault" model="trafic" live={M}>Trafic</ModelLink>, often at sharper prices. Citroën, Peugeot and Fiat sell the same large van under three badges, so compare them side by side. Whatever the make, a sensible shortlist has three vans, all within your budget and mileage, not just the first cheap one you find.
           </p>
         </section>
 

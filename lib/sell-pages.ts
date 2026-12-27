@@ -12,7 +12,7 @@ export interface SellPageDef {
 export const SELL_PAGES: readonly SellPageDef[] = [
   { slug: "sell-my-van", h1: "Sell My Van", title: "Sell My Van UK | Vansales.com", description: "Sell my van in the UK: how to price it, what paperwork you need and where to list it. List your van free and deal with buyers directly on Vansales.com." },
   { slug: "sell-my-van-fast", h1: "Sell My Van Fast", title: "Sell My Van Fast | Vansales.com", description: "Need to sell my van fast? Price it right, get the paperwork ready and reach van buyers quickly. A straight-talking UK guide from Vansales.com." },
-  { slug: "sell-my-van-online", h1: "Sell My Van Online", title: "Sell My Van Online UK | Vansales.com", description: "Sell my van online: take good photos, write an honest advert and handle enquiries safely. How to sell a used van online in the UK, step by step." },
+  { slug: "sell-my-van-online", h1: "Sell My Van Online", title: "Sell My Van Online UK | Private Advert Guide | Vansales.com", description: "Sell my van online or sell your van online with care: price it, take good photos, write an honest advert and handle buyers safely. A UK guide." },
   { slug: "van-valuation", h1: "Van Valuation: What Is My Van Worth?", title: "Van Valuation UK | What Is My Van Worth? | Vansales.com", description: "What is my van worth? How UK van valuations work, what changes the price and how to get a realistic figure before you sell. Straight-talking advice." },
   { slug: "sell-used-van", h1: "Sell a Used Van", title: "Sell a Used Van UK | Vansales.com", description: "Selling a used van in the UK? Private sale, dealer or online: what each costs you, what buyers check and how to get the best price for your van." },
 ];

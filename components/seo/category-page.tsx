@@ -27,7 +27,7 @@ export async function categoryMetadata(slug: string): Promise<Metadata> {
   const title = `${c.label.replace(/\b[a-z]/g, (m) => m.toUpperCase())} for Sale UK | ${SITE.name}`;
   const pr = priceRange(stat);
   const description = stat.count > 0
-    ? `${c.label} for sale across the UK: ${stat.count.toLocaleString("en-GB")} in stock${pr ? `, priced ${pr}` : ""}. Compare makes, mileage and prices from dealers and private sellers on ${SITE.name}.`
+    ? `${c.label} for sale across the UK${stat.count >= 3 ? `: ${stat.count.toLocaleString("en-GB")} in stock` : ""}${pr ? `, priced ${pr}` : ""}. Compare makes, mileage and prices from dealers and private sellers on ${SITE.name}.`
     : c.description;
   const url = absUrl(`/vans/${slug}`);
   return {

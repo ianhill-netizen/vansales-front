@@ -26,14 +26,14 @@ import { slugify } from "@/lib/listings/slug";
 import { SITE, absUrl, siteUrl, DEFAULT_OG_IMAGES, ORGANIZATION_SCHEMA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Vansales.com | Van Sales UK | Used Vans for Sale" },   // absolute: this exact string, the layout's " · Vansales" template is not appended
+  title: { absolute: "Van Sales UK | Used Vans for Sale Nationwide | Vansales" },   // absolute: this exact string, the layout's " · Vansales" template is not appended
   description:
-    "Van sales across the UK. Search used vans for sale from dealers and private sellers. HPI-checked, real photos, no hidden fees. Private sellers list free.",
+    "Van sales across the UK. Browse vans for sale UK wide from dealers and private sellers, from panel vans to crew cabs. HPI-checked vans are marked.",
   alternates: { canonical: absUrl("/") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Vansales.com | Van Sales UK | Used Vans for Sale",
-    description: "Van sales across the UK: used vans from dealers and private sellers. HPI-checked, real photos, no hidden fees.",
+    title: "Van Sales UK | Used Vans for Sale Nationwide | Vansales",
+    description: "Van sales across the UK: used vans from dealers and private sellers. HPI-checked vans are marked.",
     url: absUrl("/"),
     type: "website",
   },
