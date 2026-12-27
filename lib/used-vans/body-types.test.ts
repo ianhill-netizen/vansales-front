@@ -57,3 +57,9 @@ test("H1, title and description patterns, and the two new matchers", () => {
   assert.ok(!findBodyType("low-mileage")!.match({ ...van(), mileage: 80000 }));
   assert.ok(!findBodyType("low-mileage")!.match(van()));
 });
+
+test("the minibus page serves its own search title and description", () => {
+  const b = BODY_TYPE_PAGES.find((x) => x.slug === "minibus")!;
+  assert.equal(bodyTypeTitle(b), "Used Minibuses for Sale UK | 9 to 17 Seats | Vansales");
+  assert.match(bodyTypeDescription(b), /^Used minibuses for sale/);
+});
