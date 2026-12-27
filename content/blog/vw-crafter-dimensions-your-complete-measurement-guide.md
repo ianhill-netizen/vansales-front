@@ -31,7 +31,7 @@ The Volkswagen Crafter offers a versatile range of exterior dimensions designed 
 
 The [VW Crafter](/new-vans/volkswagen/crafter) is available in three body lengths and three roof heights, providing a wide array of size combinations to suit different uses. The dimensions vary significantly across models:
 
--   **Medium Wheelbase (MWB):** The MWB version is the most compact, measuring 5,986mm in length, with options for a low or high roof. The low roof stands at 1,726mm, while the high roof reaches 1,861mm.
+-   **Medium Wheelbase (MWB):** The MWB version is the most compact, measuring 5,986mm in length, with options for a low or high roof. The load compartment height is 1,726mm with the low roof and 1,961mm with the high roof (front-wheel drive).
 -   **Long Wheelbase (LWB):** The LWB Crafter extends to 6,836mm in length and is available with a high roof or super high roof. The high roof height is 1,961mm, and the super high roof soars to 2,189mm.
 -   **Maxi:** The Maxi model, featuring the longest body, measures 7,391mm in length. Like the LWB, it can be equipped with a high or super high roof, with respective heights of 1,961mm and 2,189mm.
 
@@ -42,7 +42,7 @@ All models maintain a consistent width of 2,040mm across the range, providing am
 The choice between different Crafter models impacts the vehicle’s capacity and functionality:
 
 -   **Cargo Volume:** Depending on the roof height and body length, the cargo volume can range from 9.9 cubic metres in the MWB with a low roof to an impressive 18.4 cubic metres in the Maxi with a super high roof.
--   **Wheelbases and Overhangs:** The standard wheelbase options are complemented by the ‘Maxi’ version, which offers an extended rear overhang, increasing the vehicle’s overall length and cargo capacity. The shorter wheelbase can accommodate two Euro pallets, while the Maxi version can handle up to three.
+-   **Wheelbases and Overhangs:** The standard wheelbase options are complemented by the ‘Maxi’ version, which offers an extended rear overhang, increasing the vehicle’s overall length and cargo capacity. 
 -   **Interior Dimensions:** The internal width of 1,832mm is consistent across all models, with 1,380mm between the wheelarches, ensuring that space is utilised efficiently.
 
 These dimensions underscore the VW Crafter’s capability to serve a broad spectrum of commercial needs, from standard transport tasks to specialised custom conversions, highlighting its role as a flexible and robust vehicle for modern businesses.
@@ -69,11 +69,11 @@ The interior dimensions of the VW Crafter are designed to support a variety of c
 
 ### Side Door Dimensions
 
-The side load door (SLD) dimensions vary depending on the wheelbase of the VW Crafter. For the short wheelbase model, the side load door measures 703mm in width and 1096mm in height. In contrast, the ‘Maxi’ version of the Crafter features a slightly wider side load door at 846mm, although the height remains consistent at 1096mm. This variation allows for easier access and loading, especially in the larger ‘Maxi’ model, accommodating a range of cargo sizes.
+The side load door (SLD) dimensions vary depending on the wheelbase of the VW Crafter. This variation allows for easier access and loading, especially in the larger ‘Maxi’ model, accommodating a range of cargo sizes.
 
 ### Rear Door Dimensions
 
-The rear doors of the VW Crafter are designed to facilitate easy loading and unloading, with dimensions that support a variety of commercial needs. All models feature a uniform rear door opening width of 1,522mm. However, the height of the rear doors varies: it is 1,605mm on some models and extends up to 1,840mm on others, depending on the specific configuration and roof height. This height variation ensures that taller items can be accommodated, enhancing the Crafter’s utility for different business applications.
+The rear doors of the VW Crafter are designed to facilitate easy loading and unloading, with dimensions that support a variety of commercial needs. All models feature a uniform rear door opening width of 1,552mm. However, the height of the rear doors varies: it is 1,605mm on some models and extends up to 1,840mm on others, depending on the specific configuration and roof height. This height variation ensures that taller items can be accommodated, enhancing the Crafter’s utility for different business applications.
 
 ### Opening Angles
 
@@ -85,7 +85,7 @@ The Volkswagen Crafter is designed with a focus on versatility to meet the diver
 
 ### Dimensions for different wheelbases
 
-The VW Crafter is available in two primary wheelbase lengths. The medium wheelbase (MWB) is the more compact option, measuring 5,986mm in total length, which includes a load bed length of 3,450mm. This version is suitable for businesses that need a balance between manoeuvrability and sufficient cargo space. It offers interior heights of 1,726mm for the low roof and 1,861mm for the high roof, translating to load volumes of 9.9 and 10.7 cubic metres respectively.
+The VW Crafter is available in two primary wheelbase lengths. The medium wheelbase (MWB) is the more compact option, measuring 5,986mm in total length, which includes a load bed length of 3,450mm. This version is suitable for businesses that need a balance between manoeuvrability and sufficient cargo space. It offers interior heights of 1,726mm for the low roof and 1,961mm for the high roof, translating to load volumes of 9.9 and 10.7 cubic metres respectively.
 
 On the other hand, the long wheelbase (LWB) models provide more extensive space, measuring 6,836mm bumper to bumper, with a load bed length of 4,300mm. These are available with a high roof at 1,961mm or a super high roof at 2,189mm, offering load volumes of 14.4 and 16.1 cubic metres respectively. For even greater capacity, the ‘Maxi’ models extend the LWB further, featuring an exterior length of 7,391mm and an interior length of 4,855mm, with load volumes reaching up to 18.4 cubic metres in the super high roof configuration.
 
@@ -136,13 +136,13 @@ Moreover, the Volkswagen Crafter’s design and specifications signify Volkswage
 ## FAQs
 
 **What are the measurements of the VW Crafter?**  
-The VW Crafter’s dimensions vary with heights ranging from 2,305 mm to 3,200 mm. The width spans from 2,033 mm to 2,100 mm, while the lengths are between 5,968 mm and 7,319 mm. Detailed dimensions for the past six years are available in the complete guide.
+The VW Crafter’s dimensions vary with heights ranging from 2,305 mm to 3,200 mm. The width is 2,040 mm, and the lengths are between 5,986 mm and 7,391 mm. 
 
 **What size is the 2024 VW Crafter?**  
-For the 2024 model, the VW Crafter has a height ranging from 2,305 mm to 3,200 mm, depending on the version. Its width varies between 2,033 mm and 2,100 mm, and the length is between 5,968 mm and 7,319 mm.
+For the 2024 model, the VW Crafter has a height ranging from 2,305 mm to 3,200 mm, depending on the version. Its width is 2,040 mm, and the length is between 5,986 mm and 7,391 mm.
 
 **Does the VW Crafter have larger dimensions than the Mercedes Sprinter?**  
 The Mercedes Sprinter presents a slightly broader array of lengths and heights compared to the VW Crafter. Both vehicles can accommodate up to 4.8 metres in their longest form. However, the Sprinter also offers a shorter wheelbase version that provides 2.7 metres of space.
 
 **What distinguishes the Crafter L3 from the L4?**  
-The Crafter L3 designates the short-wheelbase version, while the L4 represents the long-wheelbase model. The L5, or maxi extra-long van, achieves additional length through an extended rear overhang. Roof heights are similarly categorised: H2 for low-roof, H3 for standard height, and H4 for high-roofs.
+The Crafter L3 designates the medium-wheelbase version, while the L4 represents the long-wheelbase model. The L5, or maxi extra-long van, achieves additional length through an extended rear overhang. Roof heights are similarly categorised: H2 for low-roof, H3 for standard height, and H4 for high-roofs.

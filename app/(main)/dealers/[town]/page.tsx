@@ -94,7 +94,7 @@ export default async function DealersInTown({ params }: { params: Promise<Params
                 <span className="min-w-0">
                   <span className="block truncate font-display text-[length:var(--text-lg)] font-bold text-ink-900 group-hover:text-brand-700">{d.name}</span>
                   <span className="block truncate text-[length:var(--text-sm)] text-ink-500">{[found.label, d.county && d.county.toLowerCase() !== found.label.toLowerCase() ? d.county : ""].filter(Boolean).join(", ")}</span>
-                  <span className="mt-1 block text-[length:var(--text-xs)] font-semibold text-brand-700">{d.vanCount > 0 ? `${d.vanCount} van${d.vanCount === 1 ? "" : "s"} in stock` : "View dealer"}</span>
+                  <span className="mt-1 block text-[length:var(--text-xs)] font-semibold text-brand-700">{d.vanCount > 0 ? `${d.vanCount} van${d.vanCount === 1 ? "" : "s"} listed` : "View dealer"}</span>
                 </span>
               </Link>
             </li>

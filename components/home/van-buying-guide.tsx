@@ -34,7 +34,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
         <section aria-labelledby="how-it-works-heading" className="space-y-4">
           <h2 id="how-it-works-heading" className={h2}>How Vansales.com works</h2>
           <p>
-            Vansales.com is a marketplace, not a van dealer. We do not own the vans, set the prices or take a cut of the sale. The seller on each advert is the person you deal with, which keeps the process short and the price honest.
+            Vansales.com is a marketplace, not a van dealer. For most vans on the site we do not own the van, set the price or take a cut. Swiss Vans also lists its own stock here, and every advert shows whether it is from a dealer or a private seller. The seller on each advert is the person you deal with, which keeps the process short and the price honest.
           </p>
           <h3 className={h3}>Finding and enquiring</h3>
           <p>

@@ -4,14 +4,14 @@ import { Logo } from "@/components/brand";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Vansales — Opening August 2026",
+  title: "Send us an enquiry",
   description:
-    "The UK marketplace for new and used vans. Dealers and private sellers in one place. Launching August 2026 — register to be notified.",
+    "Send us your email and mobile number and they reach our team as an enquiry. For van buyers, dealers and sellers.",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Vansales — Opening August 2026",
+    title: "Vansales — Send us an enquiry",
     description:
-      "The UK marketplace for new and used vans — dealers and private sellers — launching soon.",
+      "Send us your email and mobile number and they reach our team as an enquiry.",
     type: "website",
   },
 };
@@ -55,7 +55,7 @@ export default function ComingSoonPage() {
                 {SITE.name}
               </p>
               <h1 className="mt-2 font-display text-[clamp(2.2rem,1rem+5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-white">
-                Opening August&nbsp;2026
+                Send us an enquiry
                 <span className="text-accent-400">.</span>
               </h1>
               <p className="mt-4 max-w-lg text-[length:var(--text-md)] leading-relaxed text-white/65">

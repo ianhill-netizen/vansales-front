@@ -104,7 +104,7 @@ export async function POST(req: Request) {
     notes,
     // Optional context from a page that reuses this endpoint (e.g. /used-vans/{make}/{model}): a short label and a same-site path. Without them the original banner values stand.
     page_url: pagePath ? `https://vansales.com${pagePath}` : "https://vansales.com",
-    page_name: context ? (context.startsWith("Van finance") ? context : `Wanted: ${context}`) : "Register Interest — Opening August 2026",
+    page_name: context ? (context.startsWith("Van finance") ? context : `Wanted: ${context}`) : "vansales.com enquiry",
   };
 
   try {

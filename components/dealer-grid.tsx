@@ -49,7 +49,7 @@ export function DealerGrid({ dealers }: { dealers: DirectoryDealer[] }) {
         </div>
       </div>
       <p className="mt-4 text-[length:var(--text-sm)] text-ink-700">
-        <span className="font-mono text-[length:var(--text-xl)] font-bold text-ink-900">{d.vanCount}</span> van{d.vanCount === 1 ? "" : "s"} in stock
+        <span className="font-mono text-[length:var(--text-xl)] font-bold text-ink-900">{d.vanCount}</span> van{d.vanCount === 1 ? "" : "s"} listed
         {d.rating != null && <span className="ml-3 text-ink-500">★ {d.rating.toFixed(1)}</span>}
       </p>
       {d.makes.length > 0 && (

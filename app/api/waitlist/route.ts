@@ -75,7 +75,7 @@ export async function POST(req: Request) {
         source: "vansales-waitlist",
         notes,
         page_url: "https://vansales.com/",
-        page_name: `Vansales — Opening August 2026`,
+        page_name: "vansales.com enquiry",
       }),
       signal: AbortSignal.timeout(10_000),
     });
