@@ -78,5 +78,3 @@ Consequently, the ID Buzz Cargo’s innovative design and technological features
 **What is the actual driving range of the ID. Buzz?** The ID. Buzz features a 201bhp electric motor and a 77kWh battery, which officially allows it to travel up to 256 miles on a full charge. However, in practical scenarios, the range is likely to be between 180 and 230 miles, influenced by temperature and other environmental factors.
 
 **How much time is required to fully charge the ID Buzz Cargo?** Charging the ID Buzz Cargo from empty to full capacity using a standard 7kW home charging point typically takes about 11 hours and 5 minutes.
-
-**What is the expected price range for the ID. Buzz?** The anticipated starting price for the 2025 Volkswagen ID. Buzz is around $50,000, potentially rising to $58,000 depending on the chosen specifications and trim levels. 

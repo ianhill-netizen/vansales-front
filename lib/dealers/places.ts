@@ -44,7 +44,7 @@ export function dealerDescription(o: { name: string; town: string; county: strin
   const town = o.town ? townLabel(o.town) : "";
   const where = [town, o.county && o.county.toLowerCase() !== town.toLowerCase() ? o.county : ""].filter(Boolean).join(", ");
   const tail = o.finance ? "compare prices, mileage and finance" : "compare prices and mileage";
-  return `${o.name}, used van dealer${where ? ` in ${where}` : ""}. ${o.stock >= 3 ? `${o.stock} vans in stock on Vansales — ${tail}.` : `${tail[0].toUpperCase()}${tail.slice(1)} on Vansales.`}`;
+  return `${o.name}, used van dealer${where ? ` in ${where}` : ""}. ${o.stock >= 3 ? `${o.stock} vans listed on Vansales — ${tail}.` : `${tail[0].toUpperCase()}${tail.slice(1)} on Vansales.`}`;
 }
 
 /** "{name} | Used Vans for Sale in {town} | Vansales": the dealer's name and town in the title, shortened by dropping words from the phrase (never the town) until it fits 60 characters; no town = name only. */

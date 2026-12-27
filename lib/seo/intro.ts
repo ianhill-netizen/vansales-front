@@ -73,7 +73,7 @@ export function makeIntro(makeName: string, s: Stat, models: ModelStat[]): strin
   const pp = pricedPhrase(s), yr = registeredPhrase(s);
   return (
     `${vans(s.count)} in stock from ${makeName}, across ${stocked.length} ${stocked.length === 1 ? "model" : "models"}` +
-    (stocked.length ? ` including ${list(stocked.map((m) => m.name), 4)}` : "") +
+    (stocked.length === 1 ? `, the ${stocked[0].name}` : stocked.length ? ` including ${list(stocked.map((m) => m.name), 4)}` : "") +
     `${pp ? `, ${pp}` : ""}${yr ? ` and registered ${yr}` : ""}.` +
     (s.fuels.length ? ` Fuel types in stock: ${list(s.fuels)}.` : "") +
     ` Pick a model to see only that van, or scroll for every ${makeName} listing.`
