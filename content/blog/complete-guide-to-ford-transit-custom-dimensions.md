@@ -22,7 +22,7 @@ All versions: exterior width 2,275mm with mirrors and 2,032mm without; interior 
 
 Looking for one? Browse [Ford Transit Custom vans for sale](/used-vans/ford/transit-custom-for-sale).
 
-The article intricately explores the vehicle’s overall dimensions, including the specific Ford Transit Custom measurement interior dimensions, which are crucial for businesses and individuals planning their space requirements. Additionally, it reviews the door dimensions and access options that significantly impact loading and unloading efficiency. Load capacity and payload specifications are also covered, providing a comprehensive understanding of how much the Ford Transit Custom can carry. The insights offered guide users in maximising the vehicle’s utility while ensuring compliance with legal load regulations, making this guide an essential read for prospective buyers and current owners alike.
+The article explores the vehicle’s overall dimensions, including interior dimensions, which are crucial for businesses and individuals planning their space requirements. Additionally, it reviews the door dimensions and access options that significantly impact loading and unloading efficiency. Load capacity and payload specifications are also covered, providing a comprehensive understanding of how much the Ford Transit Custom can carry. The insights offered guide users in maximising the vehicle’s utility while ensuring compliance with legal load regulations, making this guide an essential read for prospective buyers and current owners alike.
 
 ## Overall Dimensions
 
@@ -50,7 +50,7 @@ Each configuration is designed to meet specific operational requirements, from s
 
 ### Length and Width
 
-The Ford Transit Custom offers a variety of interior dimensions tailored to meet diverse commercial needs. The interior length at the floor for models L1H1 and L1H2 is 2,602mm, which extends to 3,002mm for the L2H1 and L2H2 configurations. This length increases further to 3,050mm for all models when considering the space available through the load-through hatch, which is designed for transporting longer items like pipes or planks. The consistent interior width across all models is 1,777mm, with a narrower space between the wheel arches at 1,392mm, ensuring ample room for a variety of cargo types.
+The Ford Transit Custom offers a variety of interior dimensions tailored to meet diverse commercial needs. The interior length at the floor for models L1H1 and L1H2 is 2,602mm, which extends to 3,002mm for the L2H1 and L2H2 configurations. This length increases further to 3,050mm for L1 models and 3,450mm for L2 models when considering the space available through the load-through hatch, which is designed for transporting longer items like pipes or planks. The consistent interior width across all models is 1,777mm, with a narrower space between the wheel arches at 1,392mm, ensuring ample room for a variety of cargo types.
 
 ### Cargo Volume
 
@@ -66,7 +66,7 @@ The Ford Transit Custom features a large sliding door on the passenger side, enh
 
 ### Rear doors
 
-The rear doors of the Ford Transit Custom are designed to open wide, facilitating easy access to a well-shaped load area with minimal intrusions. The rear door aperture height varies with the model; it is 1,314mm for the L1H1 and L2H1 models, and increases to 1,814mm for the L1H2 and L2H2 models, accommodating taller items effortlessly. The consistent rear door aperture width of 1,400mm across all models ensures that loading and unloading are straightforward. The rear door entry height is 1,347mm for the low-roof models and extends to 1,706mm for the high-roof models, while the rear door entry width is slightly broader at 1,404mm, providing easy access for a variety of cargo sizes. All panel vans also come standard with a metal bulkhead featuring a load-through hatch for transporting longer items, such as pipes and planks, which adds to the practicality of the vehicle in commercial use.
+The rear doors of the Ford Transit Custom are designed to open wide, facilitating easy access to a well-shaped load area with minimal intrusions. The rear door aperture height varies with the model; it is 1,314mm for the L1H1 and L2H1 models, and increases to 1,814mm for the L1H2 and L2H2 models, accommodating taller items effortlessly. The consistent rear door aperture width of 1,400mm across all models ensures that loading and unloading are straightforward. All panel vans also come standard with a metal bulkhead featuring a load-through hatch for transporting longer items, such as pipes and planks, which adds to the practicality of the vehicle in commercial use.
 
 These enhancements in door dimensions and access features are part of Ford’s commitment to improving user experience, focusing on practicality and ease of use, which are critical for businesses relying on the Ford Transit Custom for their operational needs.
 
@@ -78,11 +78,9 @@ Load capacity and ease of loading are critical considerations for anyone looking
 
 Ford offers the Transit Custom in a variety of gross vehicle weights (GVW), also known as gross vehicle mass (GVM), ensuring that purchasers can select a vehicle that meets their specific payload requirements. GVW indicates the total weight of the vehicle including cargo, passengers, and all other contents; exceeding this weight is not only unsafe but also illegal.
 
-The GVW for the Transit Custom ranges significantly, from 2.5 tonnes (2,500kg) in the 250 series models up to 3.4 tonnes (3,400kg) in the 340 series models. Additional series options include 260 (2,600kg), 280 (2,800kg), 290 (2,900kg), 300 (3,100kg), 310 (3,100kg), and 320 (3,200kg). The higher the GVW, the greater the payload capacity, allowing the Transit Custom to cater to a wide range of commercial needs.
+The higher the GVW, the greater the payload capacity, allowing the Transit Custom to cater to a wide range of commercial needs.
 
 Payload capacities in the Transit Custom vary from just under 700kg to nearly 1,500kg, which is more than many vans in the larger van class. The maximum payload of 1,474kg was noted for the pre-2018 2.0-litre EcoBlue models. Following the MCA facelift, this figure slightly decreased to 1,469kg, yet the Ford Transit Custom remains one of the leading vehicles in the medium van sector for payload capacity.
-
-Post-facelift, the minimum payload rating has increased to 695kg, attributed to an increase in the basic gross vehicle weight from 2.5 to 2.6 tonnes in the 260 series. This adjustment reflects Ford’s commitment to enhancing capacity and accommodating more substantial loads.
 
 The Transit Custom’s load capacity is further complemented by its spacious interior. Maximum loadspace with a bulkhead reaches up to 8.3 cubic metres, depending on the model, with variations in loadspace behind the bulkhead and other configurations impacting available space. For instance, models configured with six or nine seats offer reduced loadspace, ranging from 3.1 cubic metres in six-seat configurations to as low as 1.3 cubic metres in nine-seat setups.
 
@@ -97,13 +95,13 @@ The in-depth analysis presented underscores the Ford Transit Custom’s appeal t
 ## FAQs
 
 **What are the exact measurements of a Ford Transit Custom van?**  
-The Ford Transit Custom 2.0 EcoBlue 136ps Low Roof Limited Van offers impressive specifications. It can carry a maximum payload of 1121 kg and has a gross vehicle weight of 3025 kg. Overall, the van measures 5050 cm in length, 2275 cm in width (including mirrors), and 1968 cm in height.
+The Ford Transit Custom 2.0 EcoBlue 136ps Low Roof Limited Van offers impressive specifications. It can carry a maximum payload of 1121 kg and has a gross vehicle weight of 3025 kg. Overall, the van measures 5050 mm in length, 2275 mm in width (including mirrors), and 1968 mm in height.
 
 **What is the difference in size between the Transit Custom L1 and L2 models?**  
-The interior length of the L1 Transit Custom is 2554 mm, while the L2 Transit Custom extends to 2921 mm. These dimensions are measured from the back doors to the bulkhead, providing ample space for cargo. Additionally, both models can be equipped with a load-through bulkhead for extra versatility.
+The interior length of the L1 Transit Custom is 2602 mm, while the L2 Transit Custom extends to 3002 mm. These dimensions are measured from the back doors to the bulkhead, providing ample space for cargo. Additionally, both models can be equipped with a load-through bulkhead for extra versatility.
 
 **What is the length of the 2024 Ford Transit Custom?**  
-For the 2024 model, the Ford Transit Custom varies in length from 4972 mm to 5339 mm. A detailed table of dimensions for this model includes comprehensive measurements such as height, width, and additional specifications for each variant.
+For the 2024 model, the Ford Transit Custom varies in length from 5050 mm to 5450 mm. A detailed table of dimensions for this model includes comprehensive measurements such as height, width, and additional specifications for each variant.
 
 **By how much does the Long Wheel Base (LWB) version of the Transit Custom exceed the standard length?**  
 The Long Wheel Base (LWB) version of the Transit Custom is longer than the standard model, designed to provide extra cargo space, enhancing its utility for more extensive transport needs.

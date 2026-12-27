@@ -14,9 +14,11 @@ export function townIntro(v: IntroVars): string {
     `Vans for sale around ${where}: every advert on Vansales within ${v.radius} miles of ${v.town}, with the closest listed first.`,
     `This is the Vansales list of used vans near ${v.town} in ${v.region}, covering adverts up to ${v.radius} miles away and showing the nearest first.`,
   ][hash(v.town + v.county) % 3];
+  // body types in the plural; "van" on its own says nothing
+  const kinds = v.bodyTypes.map((b) => b.toLowerCase()).filter((b) => b !== "van").slice(0, 3).map((b) => (b.endsWith("s") ? `${b}es` : `${b}s`));
   const stock = v.vans === 0
     ? `There are no vans listed within ${v.radius} miles of ${v.town} at the moment, so the links below lead to the wider ${v.region} page and to the full search.`
-    : `There ${plural(v.vans, "is", "are")} ${v.vans} ${plural(v.vans, "van", "vans")} listed within ${v.radius} miles right now${v.bodyTypes.length ? `, mostly ${list(v.bodyTypes.slice(0, 3).map((b) => b.toLowerCase()))}` : ""}.`;
+    : `There ${plural(v.vans, "is", "are")} ${v.vans} ${plural(v.vans, "van", "vans")} listed within ${v.radius} miles right now${kinds.length ? `, mostly ${list(kinds)}` : ""}.`;
   const dealers = v.dealers > 0
     ? `${v.dealers} ${plural(v.dealers, "dealer", "dealers")} on Vansales ${plural(v.dealers, "is", "are")} based within ${v.radius} miles, and you can contact them through any of their adverts.`
     : `No Vansales dealer is based within ${v.radius} miles yet.`;
