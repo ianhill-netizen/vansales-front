@@ -21,9 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   if (guideHubFor(make)) return { title: { absolute: newVanTitles.make(name).title }, robots: { index: false, follow: true }, alternates: { canonical: absUrl(newVansPath(make)) } };   // the brand hub carries this make's rankings
   // Search wording for the Ford make page only (Search Console, round V2, 2026-12-27); every other make keeps the shared pattern.
   const ford = make === "ford";
-  const title = ford ? "New Ford Vans for Sale UK | Transit & Ranger | Vansales" : newVanTitles.make(name).title;
+  const merc = make === "mercedes-benz";   // round V3
+  const title = ford ? "New Ford Vans for Sale UK | Transit & Ranger | Vansales" : merc ? "New Mercedes Vans for Sale UK | Vito, Sprinter | Vansales" : newVanTitles.make(name).title;
   const count = vans.length >= 3 ? `: ${vans.length} offers, ` : ", ";   // a count under 3 is left out
-  const description = `New ${name} vans ${ford ? "for sale " : ""}from Swiss Vans${ford ? ", including the new Ford Transit" : ""}${count}in stock and on order, with the monthly price. Ex VAT.`;
+  const description = `New ${merc ? "Mercedes" : name} vans ${ford ? "for sale " : ""}from Swiss Vans${ford ? ", including the new Ford Transit" : merc ? ", including the Vito and Sprinter" : ""}${count}in stock and on order, with the monthly price. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make)) }, openGraph: { title, description, url: absUrl(newVansPath(make)), type: "website" } };
 }
 
@@ -39,12 +40,12 @@ export default async function NewVansMakePage({ params }: { params: Promise<{ ma
       <PageHead
         eyebrow={`New ${name} vans`}
         h1={newVanTitles.make(name).h1}
-        intro={`${vans.length} new ${name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans across ${models.length} ${models.length === 1 ? "model" : "models"}. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
+        intro={`${vans.length} new ${make === "mercedes-benz" ? "Mercedes van" : name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans across ${models.length} ${models.length === 1 ? "model" : "models"}. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { label: name }]}
       />
       {guideHubFor(make) && <p className="mt-4 text-[length:var(--text-sm)] text-ink-600">Read the <Link href={guideHubFor(make)!.href} className="font-semibold text-brand-700 underline">{guideHubFor(make)!.label}</Link>.</p>}
       <GroupGrid groups={models} hrefOf={(g) => newVansPath(make, g.slug)} nameOf={(g) => `New ${g.make} ${"model" in g ? g.model : ""} for sale`.trim()} />
-      <h2 className="mt-12 font-display text-[length:var(--text-2xl)] font-extrabold text-ink-900">All new {name} offers</h2>
+      <h2 className="mt-12 font-display text-[length:var(--text-2xl)] font-extrabold text-ink-900">All new {name}{make === "mercedes-benz" ? " van" : ""} offers</h2>
       <OfferGrid vans={vans} />
       <Disclosure />
     </Container>

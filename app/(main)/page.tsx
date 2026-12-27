@@ -23,17 +23,18 @@ import { getVanNewsArticles } from "@/lib/content/van-news";
 import { sortNewestFirst, latest } from "@/lib/content/related";
 import { getMakeByName } from "@/lib/taxonomy/van-makes";
 import { slugify } from "@/lib/listings/slug";
+import { mergeMakesByName } from "@/lib/listings/merge-makes";
 import { SITE, absUrl, siteUrl, DEFAULT_OG_IMAGES, ORGANIZATION_SCHEMA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Van Sales UK | Used Vans for Sale Nationwide | Vansales" },   // absolute: this exact string, the layout's " · Vansales" template is not appended
+  title: { absolute: "Vansales.com | Van Sales UK | Used Vans for Sale" },   // absolute: this exact string, the layout's " · Vansales" template is not appended
   description:
-    "Van sales across the UK. Browse vans for sale UK wide from dealers and private sellers, from panel vans to crew cabs. HPI-checked vans are marked.",
+    "Van sales across the UK. Search used vans for sale from dealers and private sellers. HPI-checked, real photos, no hidden fees. Private sellers list free.",
   alternates: { canonical: absUrl("/") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Van Sales UK | Used Vans for Sale Nationwide | Vansales",
-    description: "Van sales across the UK: used vans from dealers and private sellers. HPI-checked vans are marked.",
+    title: "Vansales.com | Van Sales UK | Used Vans for Sale",
+    description: "Van sales across the UK: used vans from dealers and private sellers. HPI-checked, real photos, no hidden fees.",
     url: absUrl("/"),
     type: "website",
   },
@@ -78,7 +79,7 @@ export default async function HomePage() {
 
   // Only makes with real stock; guard against junk make strings from the feeds.
   const JUNK_MAKES = new Set(["van", ""]);
-  const topMakes = facets.makes
+  const topMakes = mergeMakesByName(facets.makes)
     .filter((m) => m.count >= 2 && m.value && !JUNK_MAKES.has(m.value.toLowerCase()))
     .slice(0, 16);
   const base = siteUrl();

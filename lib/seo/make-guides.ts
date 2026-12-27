@@ -42,8 +42,8 @@ export const MAKE_GUIDES: Record<string, MakeGuide> = {
   },
   "mercedes-benz": {
     intro: [
-      "Mercedes-Benz vans have a reputation for strong build quality and for holding their value, and they cost more to buy than most rivals as a result. Used prices vary a lot with age, mileage and specification, so it pays to compare several vans before you decide.",
-      "The range runs from the compact Citan through the mid-size Vito to the large Sprinter, with electric versions of the larger models. Each has a clear job, and picking the right one matters more than picking the right year.",
+      "Mercedes vans have a reputation for strong build quality and for holding their value, and they cost more to buy than most rivals as a result. Used prices vary a lot with age, mileage and specification, so it pays to compare several vans before you decide.",
+      "The range runs from the compact Citan through the mid-size Vito to the large Sprinter, with electric versions of all three. Each has a clear job, and picking the right one matters more than picking the right year.",
     ],
     models: [
       { slug: "sprinter", name: "Sprinter", text: "The large van and the best-known Mercedes-Benz van. It is sold as a panel van, a Luton, a tipper, a chassis cab and a minibus, in several lengths and roof heights, so it covers everything from parcel delivery to specialist bodies. Check the gross weight and payload on the exact van." },
@@ -62,7 +62,7 @@ export const MAKE_GUIDES: Record<string, MakeGuide> = {
     faqs: [
       { q: "Which Mercedes-Benz van should I choose?", a: "Match the van to the load. The Sprinter is for large loads and specialist bodies, the Vito for a mid-size van with a comfortable cab, and the Citan for compact, low-cost work in town." },
       { q: "Do Mercedes-Benz vans hold their value?", a: "They tend to hold their value better than many rivals, which is why used prices can be higher. Mileage, condition and service history still decide what a particular van is worth." },
-      { q: "Are there electric Mercedes-Benz vans?", a: "Yes. Mercedes-Benz sells electric versions of the Sprinter and the Vito. They suit regular routes and low-emission zones, but check the real-world range with a load on board." },
+      { q: "Are there electric Mercedes-Benz vans?", a: "Yes. Mercedes-Benz sells electric versions of the Citan, Vito and Sprinter. They suit regular routes and low-emission zones, but check the real-world range with a load on board." },
       { q: "How do I check a used Mercedes-Benz van's history?", a: "Run a vehicle history check from the registration to rule out outstanding finance, theft and write-offs. Vans that have had the check carry an HPI badge on Vansales.com, and the MOT history is free to read online." },
       { q: "Is the price on a Mercedes-Benz van advert plus VAT?", a: "It depends on the van. Each advert shows its VAT status beside the price. If there is no VAT label, ask the seller before you buy." },
     ],

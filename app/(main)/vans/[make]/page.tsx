@@ -54,8 +54,11 @@ export async function generateMetadata({
   // Unique per make: real stock count, price range and the models actually in stock.
   const idx = await loadCatalogue();
   const stat = makeStat(idx, make);
-  const title = `${makeName} Vans For Sale | Vansales.com`;
-  const description = `Browse used ${makeName} vans for sale from verified UK dealers. All models, body types, payload specs.`;
+  const merc = make === "mercedes-benz";   // round V3
+  const title = merc ? "Used Mercedes Vans for Sale | Sprinter & Vito | Vansales" : `${makeName} Vans For Sale | Vansales.com`;
+  const description = merc
+    ? "Browse used Mercedes vans from verified UK dealers, from the Sprinter to the Vito, with the models, body types and payload specs."
+    : `Browse used ${makeName} vans for sale from verified UK dealers. All models, body types, payload specs.`;
   return {
     title: { absolute: title },
     description,

@@ -9,8 +9,8 @@ export const ACCESSORY_HUB = {
   backendSlug: "van-accessories",
   path: "/van-accessories",
   h1: "Van accessories",
-  title: "Van Accessories UK: Racking, Ply Lining, Security & More | Vansales",
-  description: "Van accessories explained: racking, ply lining, roof racks, bulkheads, tool storage, security, alloys, dash cams and conversions, with what to check on a used van.",
+  title: "Van Accessories & Extras: Racking, Ply Lining | Vansales",
+  description: "A UK guide to van accessories and extras, from racking and ply lining to roof racks, locks and dash cams, with what to check on a used van.",
 } as const;
 
 const d = (slug: string, h1: string, title: string, description: string, stock?: AccessoryDef["stock"]): AccessoryDef =>
