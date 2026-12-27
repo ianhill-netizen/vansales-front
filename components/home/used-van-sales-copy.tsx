@@ -67,7 +67,7 @@ export function UsedVanSalesCopy({ liveModelSlugs, liveBodyTypeSlugs }: { liveMo
           Coverage is UK-wide. Search by town or postcode, or open the map to see vans near you and drag it around while the list follows. You can sort by distance and set a search radius, so you see what is actually close enough to go and look at.
         </p>
         <p>
-          Search the way a working van buyer thinks, not just by price. Filter by payload, wheelbase, ULEZ compliance, mileage, body type and automatic gearbox, then narrow it down by make, model, fuel and year. Every advert shows real photos, and a van that has been HPI checked carries an HPI badge, so you can tell at a glance which ones have a history check behind them.
+          Search the way a working van buyer thinks, not just by price. Filter by wheelbase, ULEZ compliance, mileage, body type and automatic gearbox, then narrow it down by make, model, fuel and year. Every advert shows real photos, and a van that has been HPI checked carries an HPI badge, so you can tell at a glance which ones have a history check behind them.
         </p>
         {models.length > 0 && (
           <p>

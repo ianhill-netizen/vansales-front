@@ -142,7 +142,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const sp = await searchParams;
   const filtered = FILTER_KEYS.some((k) => one(sp[k]) !== undefined && one(sp[k]) !== "");
   const title = "Used Vans for Sale UK | Dealer & Private | Vansales";
-  const description = "Browse used vans for sale UK wide from dealers and private sellers. Filter by make, body type, payload, ULEZ and mileage.";
+  const description = "Browse used vans for sale UK wide from dealers and private sellers. Filter by make, body type, ULEZ and mileage.";
   return {
     title: { absolute: title },   // this exact string: the layout's " · Vansales" template is not appended
     description,

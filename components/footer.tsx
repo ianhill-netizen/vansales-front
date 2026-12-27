@@ -159,7 +159,7 @@ export async function Footer() {
         <div>
           <p className="text-[length:var(--text-sm)] leading-relaxed text-ink-500">
             Vansales brings together thousands of used and new vans for sale from verified UK
-            dealers. Filter by payload, wheelbase, ULEZ compliance and Euro 6 status to find
+            dealers. Filter by body type, wheelbase, mileage and ULEZ status to find
             the van that fits the job.
           </p>
           {chipGroups.map((g) => (
