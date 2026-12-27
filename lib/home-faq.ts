@@ -14,7 +14,7 @@ export const HOME_FAQ: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: "Are prices plus VAT?",
-    a: "It depends on the van. Each advert shows its VAT status on the price: a price labelled as including VAT has VAT in it. If an advert shows no VAT label, ask the seller before you buy.",
+    a: "It depends on the van. Adverts show the VAT status on the price where the seller has given it: a price labelled as including VAT has VAT in it. If an advert shows no VAT label, ask the seller before you buy.",
   },
   {
     q: "Can I search vans near me?",
@@ -38,7 +38,7 @@ export const HOME_FAQ: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: "Are electric vans cheaper to run?",
-    a: "Usually, on predictable daily routes, because electricity costs less per mile than diesel and electric vans are exempt from the ULEZ charge. Check the real-world range with a load on board against your longest day before you buy.",
+    a: "Usually, on predictable daily routes, because electricity costs less per mile than diesel, and electric vans meet the ULEZ standard, so there is no ULEZ charge to pay. Check the real-world range with a load on board against your longest day before you buy.",
   },
 ];
 

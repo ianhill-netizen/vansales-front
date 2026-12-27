@@ -121,7 +121,7 @@ export default async function HomePage() {
             Find the right van. No nonsense.
           </p>
           <p className="mt-2 max-w-2xl text-[length:var(--text-md)] text-white/85">
-            Vansales.com is the UK&apos;s independent van sales marketplace. Looking for a van for sale near you? Browse used vans from franchised dealers, independent specialists and private sellers across the UK. Real photos, honest listings, and an HPI badge on every van that has been checked.
+            Vansales.com is the UK&apos;s independent van sales marketplace. Looking for a van for sale near you? Browse used vans from dealers, independent specialists and private sellers across the UK. Real photos, honest listings, and an HPI badge on every van that has been checked.
           </p>
 
           {/* Two halves: the search (unchanged) and a map preview. Stacked on mobile, side by side from lg. */}

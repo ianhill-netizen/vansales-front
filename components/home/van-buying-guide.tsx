@@ -38,7 +38,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
           </p>
           <h3 className={h3}>Finding and enquiring</h3>
           <p>
-            Start with a make, a body type or a postcode. Each advert shows the price, the VAT status, the mileage, the year and the seller, plus the photos the seller took. When a van looks right, send an enquiry from the advert and it goes straight to the seller. You can save vans to come back to, and sort by distance if you would rather not drive across the country.
+            Start with a make, a body type or a postcode. Each advert shows the price, the mileage, the year and the seller, plus the photos the seller took. It shows the VAT status too where the seller has given it. When a van looks right, send an enquiry from the advert and it goes straight to the seller. You can save vans to come back to, and sort by distance if you would rather not drive across the country.
           </p>
           <h3 className={h3}>Listing a van privately</h3>
           <p>
@@ -80,7 +80,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
           </p>
           <h3 className={h3}>Crew vans</h3>
           <p>
-            A second row of seats and a smaller load bay, for a team that travels together and carries tools with them. A <BodyLink slug="crew-van" live={B}>crew cab van</BodyLink> keeps the crew and the kit in one vehicle. If you are after 4 seat vans, ask the seller how many seats are fitted, as crew vans often have five or six.
+            A second row of seats and a smaller load bay, for a team that travels together and carries tools with them. A <BodyLink slug="crew-van" live={B}>crew cab van</BodyLink> keeps the crew and the kit in one vehicle.
           </p>
           <h3 className={h3}>Tippers, dropsides and Lutons</h3>
           <p>
@@ -88,7 +88,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
           </p>
           <h3 className={h3}>Pickups and electric vans</h3>
           <p>
-            A <Link href="/used-vans/body-type/pickup-for-sale" className={link}>pickup</Link> suits rough ground and open loads. An <Link href="/electric-vans" className={link}>electric van</Link> suits predictable daily routes, low running costs and city centres, and it is exempt from the ULEZ charge. For diesel vans in London, look for Euro 6, which is the standard the Ultra Low Emission Zone requires of diesels.
+            A <Link href="/used-vans/body-type/pickup-for-sale" className={link}>pickup</Link> suits rough ground and open loads. An <Link href="/electric-vans" className={link}>electric van</Link> suits predictable daily routes, low running costs and city centres, and it meets the ULEZ standard, so there is no ULEZ charge to pay. For diesel vans in London, look for Euro 6, which is the standard the Ultra Low Emission Zone requires of diesels.
           </p>
         </section>
 
@@ -108,7 +108,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
         <section aria-labelledby="checklist-heading" className="space-y-4">
           <h2 id="checklist-heading" className={h2}>Buying a used van: a quick checklist</h2>
           <ol className="list-decimal space-y-2 pl-6">
-            <li><strong className="text-ink-900">Check the paperwork.</strong> The V5C logbook should show the seller as the registered keeper, and the VIN on it should match the van.</li>
+            <li><strong className="text-ink-900">Check the paperwork.</strong> In a private sale, the V5C logbook should show the seller as the registered keeper, and the VIN on it should match the van.</li>
             <li><strong className="text-ink-900">Run a history check.</strong> Look for the HPI badge, or request a report, to rule out finance, theft and write-offs.</li>
             <li><strong className="text-ink-900">Read the MOT history.</strong> It is free to check online and shows past failures, advisories and recorded mileage.</li>
             <li><strong className="text-ink-900">Ask for the service history.</strong> Regular servicing matters more on a van that works for a living.</li>

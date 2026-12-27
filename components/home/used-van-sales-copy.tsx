@@ -61,7 +61,7 @@ export function UsedVanSalesCopy({ liveModelSlugs, liveBodyTypeSlugs }: { liveMo
       <section aria-labelledby="used-van-sales-heading" className="max-w-3xl space-y-4 text-[length:var(--text-md)] leading-relaxed text-ink-600">
         <h2 id="used-van-sales-heading" className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Van sales and used vans for sale UK-wide</h2>
         <p>
-          Vansales.com brings used vans for sale from franchised dealers, independent commercial van sales specialists and private sellers into one place. Dealers send us their stock feed and private sellers list for free, so you can see used commercial vans UK wide in one search instead of checking a dozen sites.
+          Vansales.com brings used vans for sale from dealers, independent commercial van sales specialists and private sellers into one place. Dealers send us their stock feed and private sellers list for free, so you can see used commercial vans UK wide in one search instead of checking a dozen sites.
         </p>
         <p>
           We cover used vans UK wide. Search by town or postcode, or open the map to see vans near you and drag it around while the list follows. You can sort by distance and set a search radius, so you see what is actually close enough to go and look at. That works whether you want vans for sale in England, Scotland or Wales.
@@ -70,7 +70,7 @@ export function UsedVanSalesCopy({ liveModelSlugs, liveBodyTypeSlugs }: { liveMo
           Search the way a working van buyer thinks, not just by price. Filter by ULEZ compliance, mileage, body type and automatic gearbox, then narrow it down by make, model, fuel and year. If you want nearly new vans for sale, filter by year and mileage. Every advert shows real photos, and a van that has been HPI checked carries an HPI badge, so you can tell at a glance which ones have a history check behind them.
         </p>
         <p>
-          Want to buy a new van instead? Our New vans section is where new van sales and new vans for sale sit, separate from the used listings.
+          Want to buy a new van instead? New vans for sale are in our New vans section, separate from the used listings.
         </p>
         {models.length > 0 && (
           <p>

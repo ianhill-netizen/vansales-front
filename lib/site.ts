@@ -5,7 +5,7 @@ export const SITE = {
   domain: "vansales.com",
   tagline: "The UK's straight-talking van marketplace",
   description:
-    "Buy used and new vans from trusted UK dealers and private sellers. Compare panel vans, dropsides, Lutons and crew cabs by payload, wheelbase, price and ULEZ status.",
+    "Buy used and new vans from trusted UK dealers and private sellers. Compare panel vans, dropsides, Lutons and crew cabs by price and ULEZ status.",
   twitter: "@vansales",
 } as const;
 
