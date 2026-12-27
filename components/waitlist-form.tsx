@@ -55,9 +55,9 @@ export function WaitlistForm() {
           <IconCheck width={14} height={14} className="text-ink-900" />
         </span>
         <div>
-          <p className="font-display font-bold text-white">You&apos;re on the list.</p>
+          <p className="font-display font-bold text-white">Thank you.</p>
           <p className="mt-1 text-[length:var(--text-sm)] text-white/65">
-            We&apos;ll email you when Vansales goes live in August 2026. No spam, ever.
+            Your email and mobile number have been sent to our team.
           </p>
         </div>
       </div>
@@ -142,11 +142,11 @@ export function WaitlistForm() {
         disabled={state === "submitting"}
         className="h-12 w-full rounded-[var(--radius-md)] bg-accent-500 font-semibold text-plate-ink shadow-[var(--shadow-sm)] transition-[background-color,transform] hover:bg-accent-400 active:translate-y-px disabled:opacity-60"
       >
-        {state === "submitting" ? "Registering…" : "Notify me at launch"}
+        {state === "submitting" ? "Sending…" : "Send my details"}
       </button>
 
       <p className="text-center text-[length:var(--text-2xs)] text-white/35">
-        One email at launch. No marketing. Unsubscribe any time.
+        Your email and mobile number are sent to our team as an enquiry.
       </p>
     </form>
   );
