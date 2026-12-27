@@ -13,7 +13,7 @@ const BENEFITS = [
   {
     icon: IconSearch,
     title: "Spec-first search",
-    body: "Filter by wheelbase, body type and ULEZ status — not just make and model.",
+    body: "Filter by body type and ULEZ status — not just make and model.",
   },
   {
     icon: IconBolt,

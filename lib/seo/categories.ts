@@ -31,7 +31,7 @@ export const CATEGORIES: CategoryDef[] = [
     singular: "panel van",
     eyebrow: "Body type",
     title: "Panel Vans for Sale",
-    description: "Browse panel vans for sale across the UK. All sizes from compact city vans to high-roof LWB panel vans. Filter by make, price and wheelbase.",
+    description: "Browse panel vans for sale across the UK. All sizes from compact city vans to high-roof LWB panel vans. Filter by make and price.",
     intro: "The workhorse of the van world. Panel vans offer an enclosed load area, low running costs and year-round weather protection for your cargo. Available in short, medium and long wheelbase with low, medium and high roof options.",
     filter: { bodyStyle: "Panel Van" },
     blogKeywords: ["transit", "sprinter", "transporter", "vivaro", "crafter", "berlingo", "dispatch", "expert", "ducato", "master", "kangoo"],

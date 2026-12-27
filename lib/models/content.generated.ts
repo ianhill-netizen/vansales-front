@@ -209,7 +209,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "title": "Mercedes-Benz Vito",
     "intro": [
       "The Mercedes-Benz Vito is a refined mid-size van that drives like a car and works like a pro. It's a dependable choice for sole traders and fleets alike, balancing running costs, comfort and practicality for work across the UK.",
-      "Browse Mercedes-Benz Vito vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, wheelbase, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
+      "Browse Mercedes-Benz Vito vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
     ],
     "hero": "/media/models/mercedes-benz-vito.webp",
     "heroAlt": "Mercedes Vito For Sale",
@@ -275,7 +275,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "title": "Vauxhall Movano",
     "intro": [
       "The Vauxhall Movano is a large panel van built for maximum load space and payload. It's a dependable choice for sole traders and fleets alike, balancing running costs, comfort and practicality for work across the UK.",
-      "Browse Vauxhall Movano vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, wheelbase, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
+      "Browse Vauxhall Movano vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
     ],
     "hero": "/media/models/vauxhall-movano.webp",
     "heroAlt": "Vauxhall Movano For Sale",
@@ -476,7 +476,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "title": "Peugeot Partner",
     "intro": [
       "The Peugeot Partner is a compact, economical city van that's easy to live with. It's a dependable choice for sole traders and fleets alike, balancing running costs, comfort and practicality for work across the UK.",
-      "Browse Peugeot Partner vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, wheelbase, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
+      "Browse Peugeot Partner vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
     ],
     "hero": "/media/models/peugeot-partner.webp",
     "heroAlt": "Peugeot Partner Lease",
@@ -574,7 +574,7 @@ export const MODEL_CONTENT: Record<string, ModelContent> = {
     "title": "Nissan Primastar",
     "intro": [
       "The Nissan Primastar is a versatile medium panel van suited to everyday trade work. It's a dependable choice for sole traders and fleets alike, balancing running costs, comfort and practicality for work across the UK.",
-      "Browse Nissan Primastar vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, wheelbase, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
+      "Browse Nissan Primastar vans for sale below from trusted UK dealers. Use the filters to narrow by price, year, body style and fuel, and check the ULEZ flag if you'll be working in a clean-air zone — every listing shows the full spec up front."
     ],
     "hero": "/media/models/nissan-primastar.webp",
     "heroAlt": "Nissan Primastar",

@@ -34,7 +34,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
         <section aria-labelledby="how-it-works-heading" className="space-y-4">
           <h2 id="how-it-works-heading" className={h2}>How Vansales.com works</h2>
           <p>
-            Vansales.com is a marketplace, not a dealer. We do not own the vans, set the prices or take a cut of the sale. The seller on each advert is the person you deal with, which keeps the process short and the price honest.
+            Vansales.com is a marketplace, not a van dealer. We do not own the vans, set the prices or take a cut of the sale. The seller on each advert is the person you deal with, which keeps the process short and the price honest.
           </p>
           <h3 className={h3}>Finding and enquiring</h3>
           <p>
@@ -80,7 +80,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
           </p>
           <h3 className={h3}>Crew vans</h3>
           <p>
-            A second row of seats and a smaller load bay, for a team that travels together and carries tools with them. A <BodyLink slug="crew-van" live={B}>crew cab van</BodyLink> keeps the crew and the kit in one vehicle.
+            A second row of seats and a smaller load bay, for a team that travels together and carries tools with them. A <BodyLink slug="crew-van" live={B}>crew cab van</BodyLink> keeps the crew and the kit in one vehicle. If you are after 4 seat vans, ask the seller how many seats are fitted, as crew vans often have five or six.
           </p>
           <h3 className={h3}>Tippers, dropsides and Lutons</h3>
           <p>
@@ -101,7 +101,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
             <Link href="/vans?v=ford" className={link}>Ford</Link> is the best seller. The <ModelLink make="ford" model="transit-custom" live={M}>Transit Custom</ModelLink> is the one-tonne favourite and the larger Transit covers everything from panel vans to minibuses. <Link href="/vans?v=volkswagen" className={link}>Volkswagen</Link> builds the <ModelLink make="volkswagen" model="transporter" live={M}>Transporter</ModelLink> and the <ModelLink make="volkswagen" model="caddy" live={M}>Caddy</ModelLink>, which hold their value and cost more to buy. <Link href="/vans?v=mercedes-benz" className={link}>Mercedes-Benz</Link> is known for the <ModelLink make="mercedes-benz" model="sprinter" live={M}>Sprinter</ModelLink> at the heavy end and the Vito in the middle.
           </p>
           <p>
-            <Link href="/vans?v=vauxhall" className={link}>Vauxhall</Link> offers the <ModelLink make="vauxhall" model="vivaro" live={M}>Vivaro</ModelLink> and <Link href="/vans?v=renault" className={link}>Renault</Link> the <ModelLink make="renault" model="trafic" live={M}>Trafic</ModelLink>, often at sharper prices. Citroën, Peugeot and Fiat sell the same large van under three badges, so compare them side by side. Whatever the make, a sensible shortlist has three vans, all within your budget and mileage, not just the first cheap one you find.
+            <Link href="/vans?v=vauxhall" className={link}>Vauxhall</Link> offers the <ModelLink make="vauxhall" model="vivaro" live={M}>Vivaro</ModelLink> and <Link href="/vans?v=renault" className={link}>Renault</Link> the <ModelLink make="renault" model="trafic" live={M}>Trafic</ModelLink>, often at sharper prices. Citroën, Peugeot and Fiat sell versions of the same large van, so compare them side by side. Whatever the make, a sensible shortlist has three vans, all within your budget and mileage, not just the first cheap one you find.
           </p>
         </section>
 
@@ -127,7 +127,7 @@ export function VanBuyingGuide({ liveModelSlugs, liveBodyTypeSlugs }: { liveMode
             We built the site around the way vans are actually bought: by tradespeople and fleet buyers who want the specification, the history and the price in front of them, and who do not want to be chased. Photos are the seller&apos;s own, adverts say what the van is, and there are no hidden fees for buyers.
           </p>
           <p>
-            Sellers get the same plain deal. Private sellers list for nothing, and dealers keep their own stock page and their own enquiries. The sale itself is always between the buyer and the seller.
+            Sellers get the same plain deal. Private sellers list for nothing, and dealers keep their own stock page and their own enquiries. Every van sale is between the buyer and the seller.
           </p>
         </section>
       </div>
