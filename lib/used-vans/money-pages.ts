@@ -15,7 +15,7 @@ export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
   "/used-vans/body-type/luton-for-sale": {
     faqHeading: "Questions buyers ask",
     faq: [
-      { q: "Where can I find Luton vans for sale?", a: `Any used ones listed on Vansales ${HERE}` },
+      { q: "Where can I find Luton vans for sale?", a: `Used Luton box vans for sale on Vansales ${HERE}` },
       { q: "Is a Luton the same as a box van?", a: "A Luton is a type of box van. Its body has a section that extends over the cab, known as the Luton peak, which adds load space above the driver. A plain box van has a flat-fronted body behind the cab." },
       { q: "Can I drive a Luton on a car licence?", a: "A standard category B car licence covers a van with a maximum authorised mass of up to 3,500 kg. Many Lutons are rated at exactly that, but some are heavier, so check the weight plate. The box and any tail lift use up payload." },
       { q: "Can I get one with a tail lift?", a: "Yes, many have one. A tail lift makes heavy items easier to load but reduces payload. Ask the seller for the current LOLER thorough examination report and watch the lift work through a full cycle." },
@@ -23,11 +23,11 @@ export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
     ],
   },
   "/used-vans/mercedes-benz/sprinter-for-sale": {
-    title: "Used Mercedes Sprinter Vans for Sale | Vansales.com",
-    description: "Browse each used Mercedes Sprinter van for sale from verified UK dealers. Compare prices, specs and mileage. No nonsense.",
+    title: "Used Mercedes-Benz Sprinter Vans for Sale UK | L1-L4",
+    description: "Mercedes Sprinter vans for sale from verified UK dealers. Compare each Mercedes-Benz Sprinter van on price, mileage and spec, plus other Mercedes vans.",
     faqHeading: "Questions buyers ask",
     faq: [
-      { q: "Where can I find a Mercedes Sprinter van for sale?", a: `Used ones listed on Vansales ${HERE}` },
+      { q: "Where can I find a Mercedes Sprinter van for sale?", a: `Used Mercedes Sprinter vans for sale on Vansales ${HERE}` },
       { q: "What lengths does it come in?", a: "Panel vans come in four lengths, L1 to L4, and three roof heights. L1 is the short wheelbase van and is relatively rare in the UK, L2 is the medium wheelbase, L3 is the long wheelbase and L4 adds a longer rear overhang." },
       { q: "Can I drive one on a car licence?", a: "Most used examples sold in the UK are rated at 3,500 kg gross vehicle weight, which a category B car licence covers. Heavier versions exist, so check the weight plate on the van you are looking at." },
       { q: "Which generation is which?", a: "The second generation (W906) was sold from 2006 to 2018. The third generation (W907 and W910) arrived in 2018, with narrower headlights, an upright grille and the MBUX system, and added front wheel drive." },
@@ -35,11 +35,12 @@ export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
     ],
   },
   "/used-vans/volkswagen/transporter-for-sale": {
-    description: "Used VW Transporter for sale from verified UK dealers, with the Kombi as a related model. Compare prices, specs and mileage. No nonsense.",
+    title: "Used VW Transporter Vans for Sale UK | T5 to T6.1",
+    description: "VW Transporter for sale from verified UK dealers, with crew cab and Kombi buying notes. Compare each used Volkswagen Transporter on price and mileage.",
     faqHeading: "Kombi and buying questions",
     faq: [
-      { q: "What is a Kombi?", a: "A Kombi is a version with a second row of seats and side windows, keeping a load area behind. It usually seats five or six, and in many versions the rear seats can be removed." },
-      { q: "Is there a VW Transporter Kombi for sale?", a: "Kombi adverts can be listed as their own model, so check the separate Kombi page as well as the vans here.", link: { href: "/vans/volkswagen/transporter-kombi", label: "See Kombi vans for sale" } },
+      { q: "What is a Kombi?", a: "A VW Kombi van is a version with a second row of seats and side windows, keeping a load area behind. It usually seats five or six, and in many versions the rear seats can be removed." },
+      { q: "Is there a VW Transporter Kombi for sale?", a: "A VW Transporter Kombi for sale, including a T6 Kombi, can be listed as its own model, so check the separate Kombi page as well as the vans here.", link: { href: "/vans/volkswagen/transporter-kombi", label: "See Kombi vans for sale" } },
       { q: "Is a Kombi the same as a crew cab?", a: "Buyers often use crew cab, crew van and Kombi for the same job: two rows of seats with a load space behind. Check the seat count and whether a bulkhead is fitted on the van itself." },
       { q: "What is the difference between short and long wheelbase?", a: "On the T5 and T6 generations the short wheelbase is 3,000 mm with a load floor of about 2.57 m, and the long wheelbase is 3,400 mm with a load floor of about 2.98 m." },
       { q: "Can I get 4MOTION four wheel drive?", a: "Yes. It was offered on some higher output models. Check the advert and the badge, and ask for the service history of the four wheel drive system." },
@@ -48,14 +49,14 @@ export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
   },
   // The stock-driven Kombi page (no editorial guide, so it was not moved under /used-vans). Its description is built in the route, because it carries the live stock count and price.
   "/vans/volkswagen/transporter-kombi": {
-    title: "VW Transporter Kombi for Sale | Vansales.com",
+    title: "VW Transporter Kombi Vans for Sale UK | Crew Cab",
     faqHeading: "Questions buyers ask",
     faq: [
-      { q: "Where can I find a VW Transporter Kombi for sale?", a: "Any listed on Vansales appear on this page. If none suits you, the wider range includes other versions of the van.", link: { href: "/used-vans/volkswagen/transporter-for-sale", label: "See used VW Transporter for sale" } },
-      { q: "Is a Kombi the same as a crew cab or crew van?", a: "Buyers use all three names for a van with a second row of seats and a load space behind. Check the seat count and bulkhead on the one you are looking at." },
+      { q: "Where can I find a VW Transporter Kombi for sale?", a: "Any VW Kombi for sale on Vansales appears on this page. If none suits you, the wider range includes other versions of the van.", link: { href: "/used-vans/volkswagen/transporter-for-sale", label: "See used VW Transporter for sale" } },
+      { q: "Is a Kombi the same as a crew cab or crew van?", a: "Buyers use all three names, including Volkswagen crew cab van, for a van with a second row of seats and a load space behind. Check the seat count and bulkhead on the one you are looking at." },
       { q: "Can I get an automatic one?", a: "Yes. Automatic versions have the DSG gearbox. Check the advert, and on a test drive make sure the changes are smooth." },
       { q: "Is there a long wheelbase Kombi?", a: "Yes. On the T5 and T6 generations the short wheelbase is 3,000 mm and the long wheelbase is 3,400 mm. The longer one gives more load length behind the second row." },
-      { q: "What is the difference between T5, T6 and T7?", a: "They are successive generations. The T6 arrived in 2015 and was updated as the T6.1 in 2019. The T7 version is the newest, developed with Ford and related to the Transit Custom." },
+      { q: "What is the difference between T5, T6 and T7?", a: "They are successive generations. The T6 arrived in 2015 and was updated as the T6.1 in 2019. The VW T7 Kombi is the newest, developed with Ford and related to the Transit Custom." },
     ],
   },
   "/used-vans/body-type/crew-van-for-sale": {
@@ -69,6 +70,8 @@ export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
     ],
   },
   "/used-vans/citroen/relay-for-sale": {
+    title: "Used Citroen Relay Vans for Sale UK | Panel & Luton",
+    description: "Citroen Relay for sale from verified UK dealers. Compare each used Citroen Relay van on price, mileage and spec, with notes on panel and Luton versions.",
     faqHeading: "Questions buyers ask",
     faq: [
       { q: "Where can I find a used Citroen Relay?", a: `Used ones listed on Vansales ${HERE}` },
@@ -79,9 +82,11 @@ export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
     ],
   },
   "/used-vans/vauxhall/vivaro-for-sale": {
+    title: "Used Vauxhall Vivaro Vans for Sale | L1, L2 & Crew Cab",
+    description: "Used Vauxhall Vivaro vans for sale from verified UK dealers. Compare each Vauxhall Vivaro on price, mileage, length and spec, including crew cab notes.",
     faqHeading: "Questions buyers ask",
     faq: [
-      { q: "Where can I find a used Vauxhall Vivaro?", a: `Used ones listed on Vansales ${HERE}` },
+      { q: "Where can I find a used Vauxhall Vivaro?", a: `Used Vauxhall Vivaro vans for sale on Vansales ${HERE}` },
       { q: "What is the difference between the B and C generations?", a: "The B (2014 to 2019) shares its body with the Renault Trafic and uses 1.6 litre diesels. The C (2019 onwards) shares its platform with the Peugeot Expert, Citroen Dispatch and Toyota Proace." },
       { q: "What lengths does it come in?", a: "The B has L1 and L2 lengths with a standard or high roof. The C has two main lengths, about 4.96 m and 5.31 m, and no high roof." },
       { q: "Is there a crew cab version?", a: "Yes. The Doublecab version has a second row of seats and a bulkhead between the passengers and the load space." },
