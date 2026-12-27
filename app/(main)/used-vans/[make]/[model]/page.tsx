@@ -112,7 +112,7 @@ export default async function UsedVansModel({ params }: { params: Promise<Params
           <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Used {m.make} {shown} for sale now</h2>
           {stock.listings.length === 0 ? (
             <p className="mt-3 max-w-2xl text-ink-600">
-              There is no {m.make} {shown} on Vansales right now. Tell us what you are after below and we will let you know when one is listed, or{" "}
+              There is no {m.make} {shown} on Vansales right now. Tell us what you are after below, or{" "}
               <Link href={vansPath(m)} className="font-semibold text-brand-700 hover:underline">see similar vans</Link>.
             </p>
           ) : (

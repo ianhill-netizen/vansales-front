@@ -141,7 +141,7 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
           <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Used {def.label} for sale now</h2>
           {shown.length === 0 ? (
             <p className="mt-3 max-w-2xl text-ink-600">
-              There are no {def.label} on Vansales right now. Tell us what you are after below and we will let you know when one is listed, or{" "}
+              There are no {def.label} on Vansales right now. Tell us what you are after below, or{" "}
               <Link href="/vans" className="font-semibold text-brand-700 hover:underline">browse all vans for sale</Link>.
             </p>
           ) : (

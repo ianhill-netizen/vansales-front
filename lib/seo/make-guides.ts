@@ -15,7 +15,7 @@ export interface MakeGuide {
 export const MAKE_GUIDES: Record<string, MakeGuide> = {
   vauxhall: {
     intro: [
-      "Vauxhall sells vans in every size a small business is likely to need, from a car-derived Combo to the large Movano, and most of the used stock comes from three models. Knowing which is which makes a shortlist quicker.",
+      "Vauxhall sells vans in every size a small business is likely to need, from the compact Combo to the large Movano, and most of the used stock comes from three models. Knowing which is which makes a shortlist quicker.",
       "Vauxhall vans share their underpinnings with other manufacturers, which helps when you come to buy: parts and servicing knowledge are widely available, and you can compare a Vauxhall against its badge-engineered twins on price before you commit.",
     ],
     models: [
@@ -37,7 +37,7 @@ export const MAKE_GUIDES: Record<string, MakeGuide> = {
       { q: "Are used Vauxhall vans reliable?", a: "Condition and servicing matter more than the badge. A van with a full service history and a clean MOT record is a far safer buy than a cheaper one with gaps, whatever the make." },
       { q: "Do Vauxhall vans have electric versions?", a: "Yes. Vauxhall has offered electric versions of the Vivaro and Movano, and they suit predictable daily routes and low-emission zones. Check the real-world range with a load on board against your longest day." },
       { q: "How do I check a used Vauxhall van's history?", a: "Run a vehicle history check from the registration to rule out outstanding finance, theft and write-offs. Vans that have had the check carry an HPI badge on Vansales.com, and the MOT history is free to read online." },
-      { q: "Is the price on a Vauxhall van advert plus VAT?", a: "It depends on the van. Each advert shows its VAT status beside the price. If there is no VAT label, ask the seller before you buy." },
+      { q: "Is the price on a Vauxhall van advert plus VAT?", a: "It depends on the van. Adverts show the VAT status beside the price where it is known. If there is no VAT label, ask the seller before you buy." },
     ],
   },
   "mercedes-benz": {
@@ -64,7 +64,7 @@ export const MAKE_GUIDES: Record<string, MakeGuide> = {
       { q: "Do Mercedes-Benz vans hold their value?", a: "They tend to hold their value better than many rivals, which is why used prices can be higher. Mileage, condition and service history still decide what a particular van is worth." },
       { q: "Are there electric Mercedes-Benz vans?", a: "Yes. Mercedes-Benz sells electric versions of the Citan, Vito and Sprinter. They suit regular routes and low-emission zones, but check the real-world range with a load on board." },
       { q: "How do I check a used Mercedes-Benz van's history?", a: "Run a vehicle history check from the registration to rule out outstanding finance, theft and write-offs. Vans that have had the check carry an HPI badge on Vansales.com, and the MOT history is free to read online." },
-      { q: "Is the price on a Mercedes-Benz van advert plus VAT?", a: "It depends on the van. Each advert shows its VAT status beside the price. If there is no VAT label, ask the seller before you buy." },
+      { q: "Is the price on a Mercedes-Benz van advert plus VAT?", a: "It depends on the van. Adverts show the VAT status beside the price where it is known. If there is no VAT label, ask the seller before you buy." },
     ],
   },
 };
