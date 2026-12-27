@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MOBILE_ERROR, ukMobile } from "@/lib/uk-mobile";
 import { IconCheck } from "./icons";
 
 type State = "idle" | "submitting" | "success" | "error";
@@ -17,12 +18,19 @@ export function WaitlistForm() {
     setErrorMsg("");
 
     const fd = new FormData(e.currentTarget);
+    const mobile = ukMobile(fd.get("mobile"));
+    if (!mobile) {
+      setErrorMsg(MOBILE_ERROR);
+      setState("error");
+      return;
+    }
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: fd.get("email"),
+          mobile,
           buyer_type: fd.get("buyer_type"),
           website: fd.get("website"),
         }),
@@ -102,6 +110,22 @@ export function WaitlistForm() {
             required
             autoComplete="email"
             placeholder="you@example.com"
+            className="h-12 w-full rounded-[var(--radius-md)] border border-white/20 bg-white/10 px-4 text-[length:var(--text-base)] text-white placeholder:text-white/35 outline-none transition-colors focus-visible:border-accent-400 focus-visible:ring-2 focus-visible:ring-accent-400/20"
+          />
+        </label>
+      </div>
+
+      {/* Mobile */}
+      <div>
+        <label className="block">
+          <span className="sr-only">Mobile number</span>
+          <input
+            type="tel"
+            name="mobile"
+            required
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="Mobile number"
             className="h-12 w-full rounded-[var(--radius-md)] border border-white/20 bg-white/10 px-4 text-[length:var(--text-base)] text-white placeholder:text-white/35 outline-none transition-colors focus-visible:border-accent-400 focus-visible:ring-2 focus-visible:ring-accent-400/20"
           />
         </label>

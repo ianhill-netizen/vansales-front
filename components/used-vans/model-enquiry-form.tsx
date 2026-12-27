@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui";
 import { IconCheck } from "@/components/icons";
+import { MOBILE_ERROR, ukMobile } from "@/lib/uk-mobile";
 import { Field, NameFields, inputCls } from "@/components/enquiry-fields";
 
 type State = "idle" | "submitting" | "success" | "error";
@@ -19,6 +20,12 @@ export function ModelEnquiryForm({ vehicle, path }: { vehicle: string; path: str
     e.preventDefault();
     if (state === "submitting") return;
     const fd = new FormData(e.currentTarget);
+    const mobile = ukMobile(fd.get("mobile"));
+    if (!mobile) {
+      setError(MOBILE_ERROR);
+      setState("error");
+      return;
+    }
     setState("submitting");
     setError("");
     try {
@@ -29,6 +36,7 @@ export function ModelEnquiryForm({ vehicle, path }: { vehicle: string; path: str
           first_name: String(fd.get("first_name") ?? "").trim(),
           last_name: String(fd.get("last_name") ?? "").trim(),
           email: String(fd.get("email") ?? "").trim(),
+          mobile,
           enquiry_type: String(fd.get("enquiry_type") ?? ""),
           message: String(fd.get("message") ?? "").trim(),
           website: String(fd.get("website") ?? ""),
@@ -68,6 +76,9 @@ export function ModelEnquiryForm({ vehicle, path }: { vehicle: string; path: str
         <NameFields compact />
         <Field label="Email" required compact>
           <input name="email" type="email" required autoComplete="email" className={inputCls} />
+        </Field>
+        <Field label="Mobile number" required compact>
+          <input name="mobile" type="tel" required autoComplete="tel" inputMode="tel" className={inputCls} />
         </Field>
       </div>
       <Field label="I am a" required compact>
