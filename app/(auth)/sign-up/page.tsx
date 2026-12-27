@@ -10,7 +10,7 @@ const JOURNEYS = [
   {
     icon: "🔍",
     title: "I'm a buyer",
-    body: "Save vans, set alerts and enquire directly via WhatsApp.",
+    body: "Save vans and enquire directly via WhatsApp.",
     href: "/sign-up/buyer",
     cta: "Create buyer account",
     highlight: false,

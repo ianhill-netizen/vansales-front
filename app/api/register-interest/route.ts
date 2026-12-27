@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
+import { leadError } from "@/lib/lead-errors";
+import { MOBILE_ERROR, cleanPhone } from "@/lib/uk-mobile";
 import { readPersonName } from "@/lib/person-name";
 
 /* Rate limit: 5 submissions per IP per 15 min (same policy as /api/enquiry). */
@@ -49,7 +51,7 @@ export async function POST(req: Request) {
   const email = String(body.email ?? "").trim();
   const message = String(body.message ?? "").trim();
   // Optional, used by the /van-finance form: a UK-style mobile (at least 10 digits) and a budget band.
-  const mobile = String(body.mobile ?? "").replace(/[^\d+\s()-]/g, "").trim().slice(0, 20);
+  const mobile = cleanPhone(body.mobile).slice(0, 20);
   const budget = String(body.budget ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
   const rawType = body.enquiry_type;
   const enquiryType: "retail" | "trade" | null =
@@ -67,8 +69,9 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
-  if (mobile && mobile.replace(/\D/g, "").length < 10) {
-    return NextResponse.json({ ok: false, error: "Please enter a valid mobile number." }, { status: 400 });
+  // The lead service refuses anything without a UK number (mobile, or a landline on the finance form).
+  if (!/^(\+?447\d{9}|07\d{9}|\+?44[123]\d{9}|0[123]\d{9})$/.test(mobile)) {
+    return NextResponse.json({ ok: false, error: MOBILE_ERROR }, { status: 400 });
   }
   if (!enquiryType) {
     return NextResponse.json(
@@ -117,10 +120,8 @@ export async function POST(req: Request) {
       console.error(`[register-interest] Dealski ${res.status}:`, text.slice(0, 200));
       // Log full lead so no submission is lost if Dealski is temporarily down.
       console.error("[register-interest] LEAD_FALLBACK", JSON.stringify(payload));
-      return NextResponse.json(
-        { ok: false, error: "Could not submit — please try again in a moment." },
-        { status: 502 },
-      );
+      const refusal = leadError(res.status, text);
+      return NextResponse.json({ ok: false, error: refusal.error }, { status: refusal.status });
     }
 
     const data = (await res.json().catch(() => ({}))) as { lead_id?: number };

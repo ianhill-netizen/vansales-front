@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
+import { leadError } from "@/lib/lead-errors";
+import { MOBILE_ERROR, ukMobile } from "@/lib/uk-mobile";
 import { readPersonName } from "@/lib/person-name";
 
 const RATE_WINDOW_MS = 15 * 60 * 1000;
@@ -61,6 +63,7 @@ export async function POST(req: Request) {
   let notes: string;
   let page_url: string;
   let page_name: string;
+  let mobile: string | undefined;
 
   if (variant === "retail") {
     person = readPersonName(body);
@@ -69,6 +72,10 @@ export async function POST(req: Request) {
     }
     const name = person.name;
     const looking_for = String(body.looking_for ?? "").trim();
+    mobile = ukMobile(body.mobile) ?? undefined;
+    if (!mobile) {
+      return NextResponse.json({ ok: false, error: MOBILE_ERROR }, { status: 400 });
+    }
     contactName = name;
     source = "vansales-signup-retail";
     enquiry_type = "retail";
@@ -168,6 +175,7 @@ export async function POST(req: Request) {
     last_name,
     name: contactName,
     email,
+    mobile,
     source,
     enquiry_type,
     notes,
@@ -187,10 +195,8 @@ export async function POST(req: Request) {
       const text = await res.text().catch(() => "");
       console.error(`[signup] Dealski ${res.status}:`, text.slice(0, 200));
       console.error("[signup] LEAD_FALLBACK", JSON.stringify(payload));
-      return NextResponse.json(
-        { ok: false, error: "Could not submit — please try again in a moment." },
-        { status: 502 },
-      );
+      const refusal = leadError(res.status, text);
+      return NextResponse.json({ ok: false, error: refusal.error }, { status: refusal.status });
     }
 
     const data = (await res.json().catch(() => ({}))) as { lead_id?: number };

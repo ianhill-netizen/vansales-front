@@ -4,9 +4,9 @@ import { IconSearch, IconShield } from "@/components/icons";
 import { RetailSignupForm } from "./form";
 
 export const metadata: Metadata = {
-  title: "Get Van Alerts | Sign Up as a Van Buyer",
+  title: "Tell Us What You're After | Sign Up as a Van Buyer",
   description:
-    "Tell us what you're looking for and we'll alert you the moment matching stock lands from verified UK dealers. Spec-first search, instant alerts, free.",
+    "Tell us what you're after. You can browse used vans from UK dealers and private sellers at any time.",
 };
 
 const BENEFITS = [
@@ -35,7 +35,7 @@ export default function RetailSignupPage() {
               <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.1] text-ink-900">
                 Find the right van.
                 <br />
-                <span className="text-brand-500">Get alerted when it lands.</span>
+                <span className="text-brand-500">Tell us what you&rsquo;re after.</span>
               </h1>
               <p className="mt-5 max-w-lg text-[length:var(--text-md)] leading-relaxed text-ink-600">
                 Tell us what you&rsquo;re after. You can browse used vans from UK dealers and private

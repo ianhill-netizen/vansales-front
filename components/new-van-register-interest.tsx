@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui";
 import { IconCheck } from "@/components/icons";
+import { MOBILE_ERROR, ukMobile } from "@/lib/uk-mobile";
 import { Field, NameFields, inputCls } from "@/components/enquiry-fields";
 
 /**
@@ -17,13 +18,15 @@ export function NewVanRegisterInterest({ model, path }: { model: string; path: s
     e.preventDefault();
     if (state === "submitting") return;
     const fd = new FormData(e.currentTarget);
+    const mobile = ukMobile(fd.get("mobile"));
+    if (!mobile) { setError(MOBILE_ERROR); setState("error"); return; }
     setState("submitting"); setError("");
     try {
       const res = await fetch("/api/register-interest", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           first_name: String(fd.get("first_name") ?? "").trim(), last_name: String(fd.get("last_name") ?? "").trim(),
-          email: String(fd.get("email") ?? "").trim(), mobile: String(fd.get("mobile") ?? "").trim(),
+          email: String(fd.get("email") ?? "").trim(), mobile,
           enquiry_type: "retail", website: String(fd.get("website") ?? ""),
           message: `Wants to hear when a new ${model} is available from Swiss Vans.`,
           context: `New ${model} (register interest)`, page_path: path,
@@ -50,7 +53,7 @@ export function NewVanRegisterInterest({ model, path }: { model: string; path: s
       <div className="grid gap-3 sm:grid-cols-2">
         <NameFields compact />
         <Field label="Email" required compact><input name="email" type="email" required autoComplete="email" className={inputCls} /></Field>
-        <Field label="Mobile (optional)" compact><input name="mobile" type="tel" autoComplete="tel" inputMode="tel" className={inputCls} /></Field>
+        <Field label="Mobile number" required compact><input name="mobile" type="tel" required autoComplete="tel" inputMode="tel" className={inputCls} /></Field>
       </div>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       {state === "error" && <p role="alert" className="text-[length:var(--text-sm)] text-sold-600">{error}</p>}

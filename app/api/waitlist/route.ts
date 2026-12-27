@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
+import { MOBILE_ERROR, ukMobile } from "@/lib/uk-mobile";
+import { leadError } from "@/lib/lead-errors";
 
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX = 3;
@@ -50,6 +52,11 @@ export async function POST(req: Request) {
     );
   }
 
+  const mobile = ukMobile(body.mobile);
+  if (!mobile) {
+    return NextResponse.json({ ok: false, error: MOBILE_ERROR }, { status: 400 });
+  }
+
   const typeLabel = buyerType === "dealer" ? "Dealer / trade seller" : "Buyer";
   const notes = [
     `Vansales.com launch waitlist registration`,
@@ -64,6 +71,7 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         name: email.split("@")[0],
         email,
+        mobile,
         source: "vansales-waitlist",
         notes,
         page_url: "https://vansales.com/",
@@ -75,10 +83,8 @@ export async function POST(req: Request) {
     if (!res.ok) {
       const text = await res.text().catch(() => "");
       console.error(`[waitlist] Dealski ${res.status}:`, text.slice(0, 200));
-      return NextResponse.json(
-        { ok: false, error: "Could not register — please email hello@vansales.com." },
-        { status: 502 },
-      );
+      const refusal = leadError(res.status, text);
+      return NextResponse.json({ ok: false, error: refusal.error }, { status: refusal.status });
     }
 
     return NextResponse.json({ ok: true });

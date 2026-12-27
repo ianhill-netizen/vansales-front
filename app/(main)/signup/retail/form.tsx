@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Input } from "@/components/ui";
+import { MOBILE_ERROR, ukMobile } from "@/lib/uk-mobile";
 import { IconArrow } from "@/components/icons";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -34,6 +35,12 @@ export function RetailSignupForm() {
     setFormState("submitting");
 
     const fd = new FormData(e.currentTarget);
+    const mobile = ukMobile(fd.get("mobile"));
+    if (!mobile) {
+      setErrorMsg(MOBILE_ERROR);
+      setFormState("error");
+      return;
+    }
     try {
       const res = await fetch("/api/signup", {
         method: "POST",
@@ -41,6 +48,7 @@ export function RetailSignupForm() {
         body: JSON.stringify({
           variant: "retail",
           email: fd.get("email"),
+          mobile,
           first_name: fd.get("first_name"),
           last_name: fd.get("last_name"),
           looking_for: fd.get("looking_for"),
@@ -101,6 +109,8 @@ export function RetailSignupForm() {
         <Input label="First name *" type="text" name="first_name" required maxLength={60} autoComplete="given-name" />
         <Input label="Last name *" type="text" name="last_name" required maxLength={60} autoComplete="family-name" />
       </div>
+
+      <Input label="Mobile number *" type="tel" name="mobile" required autoComplete="tel" inputMode="tel" />
 
       <div className="flex flex-col gap-1">
         <label
