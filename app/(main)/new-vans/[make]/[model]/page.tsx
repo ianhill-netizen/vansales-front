@@ -19,6 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   const { make, model } = await params;
   const vans = await forModel(make, model);
   const soon = comingSoonFor(make, model);
+  if (vans.length === 0 && soon && make === "kia" && model === "pv5") {   // round V6: search wording for this page only
+    const title = "New Kia PV5 Electric Van UK | Register Interest | Vansales";
+    const description = "The Kia PV5 is Kia's new all-electric van. Swiss Vans does not hold one yet, so register your interest and we will tell you when one is available.";
+    return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
+  }
   if (vans.length === 0 && soon) {
     const description = `${soon.blurb} Swiss Vans does not hold one yet: register your interest and we will tell you when a new ${soon.make} ${soon.model} is available.`;
     return { title: { absolute: soon.title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title: soon.title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
@@ -30,7 +35,9 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   const transit = make === "ford" && model === "transit";
   const sprinter = make === "mercedes-benz" && model === "sprinter";   // round V2
   const kombi = make === "volkswagen" && model === "kombi";   // round V3
-  const vw = make === "citroen" && model === "berlingo" ? ["New Citroen Berlingo Vans for Sale UK | Crew Cab | Vansales", "crew cab and electric versions"]   // round V5
+  const vw = make === "renault" && model === "kangoo" ? ["New Renault Kangoo Vans for Sale UK | Maxi | Vansales", "Maxi and electric versions"]   // round V6
+    : make === "volkswagen" && model === "caddy" ? ["New VW Caddy Vans for Sale UK | Caddy Cargo | Vansales", "the Caddy Cargo and Cargo Commerce Pro"]
+    : make === "citroen" && model === "berlingo" ? ["New Citroen Berlingo Vans for Sale UK | Crew Cab | Vansales", "crew cab and electric versions"]   // round V5
     : make === "vauxhall" && model === "vivaro" ? ["New Vauxhall Vivaro Vans for Sale UK | Crew Cab | Vansales", "crew cab and electric versions"]
     : make === "volkswagen" && model === "id-buzz-cargo" ? ["New VW ID. Buzz Cargo for Sale UK | Electric Van | Vansales", ""]
     : make === "volkswagen" ? ({ crafter: ["New VW Crafter Vans for Sale UK | Luton & Tipper | Vansales", "Luton, tipper and dropside models"], transporter: ["New VW Transporter T7 Vans for Sale UK | Kombi | Vansales", "the T7 panel van and Kombi"] } as Record<string, string[]>)[model] : undefined;   // round V4
