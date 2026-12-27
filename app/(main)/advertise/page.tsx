@@ -7,12 +7,12 @@ import { SITE, absUrl, DEFAULT_OG_IMAGES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Advertise your vans",   // the root layout appends " · Vansales"
-  description: "Van-specialist buyers. Enquiries by WhatsApp or form. No long contract.",
+  description: "Van-specialist buyers. Enquiries straight to WhatsApp. No long contract.",
   alternates: { canonical: absUrl("/advertise") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     title: "Advertise your vans | Vansales",
-    description: "Van-specialist buyers. Enquiries by WhatsApp or form. No long contract.",
+    description: "Van-specialist buyers. Enquiries straight to WhatsApp. No long contract.",
     url: absUrl("/advertise"),
     type: "website",
   },
