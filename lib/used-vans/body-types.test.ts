@@ -47,8 +47,8 @@ test("H1, title and description patterns, and the two new matchers", () => {
   const b = findBodyType("wheelchair-accessible")!;
   assert.equal(bodyTypeH1(b), "Used Wheelchair Accessible Vans For Sale");
   assert.equal(bodyTypeH1(findBodyType("4x4")!), "Used 4x4 Vans For Sale");
-  assert.equal(bodyTypeTitle(findBodyType("tail-lift")!), "Used Tail Lift Vans For Sale | Vansales.com");
-  assert.equal(bodyTypeDescription(findBodyType("tail-lift")!), "Browse used tail lift vans for sale from verified UK dealers. Compare prices, specs and mileage. No nonsense, straight-talking marketplace.");
+  assert.equal(bodyTypeTitle(findBodyType("tail-lift")!), "Used Tail Lift Vans for Sale UK | Luton & More | Vansales");
+  assert.equal(bodyTypeDescription(findBodyType("tail-lift")!), "Used tail lift vans for sale from verified UK dealers, with a guide to column and tuckaway lifts, LOLER checks and payload.");
   for (const d of BODY_TYPE_PAGES) assert.ok(bodyTypeDescription(d).length <= 165, d.slug);
   assert.ok(findBodyType("tail-lift")!.match(van({ derivative: "Tail-Lift 350" })));
   assert.ok(findBodyType("tail-lift")!.match(van({ features: ["Tail lift"] })));

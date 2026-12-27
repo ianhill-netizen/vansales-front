@@ -30,9 +30,10 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   const transit = make === "ford" && model === "transit";
   const sprinter = make === "mercedes-benz" && model === "sprinter";   // round V2
   const kombi = make === "volkswagen" && model === "kombi";   // round V3
-  const title = soon?.title ?? (transit ? "New Ford Transit Vans for Sale UK | Vansales" : sprinter ? "New Mercedes Sprinter Vans for Sale UK | Vansales" : kombi ? "New VW Kombi Vans for Sale UK | Transporter | Vansales" : newVanTitles.model(vans[0].make, vans[0].model).title);
+  const vw = make === "volkswagen" ? ({ crafter: ["New VW Crafter Vans for Sale UK | Luton & Tipper | Vansales", "Luton, tipper and dropside models"], transporter: ["New VW Transporter T7 Vans for Sale UK | Kombi | Vansales", "the T7 panel van and Kombi"] } as Record<string, string[]>)[model] : undefined;   // round V4
+  const title = soon?.title ?? (transit ? "New Ford Transit Vans for Sale UK | Vansales" : sprinter ? "New Mercedes Sprinter Vans for Sale UK | Vansales" : kombi ? "New VW Kombi Vans for Sale UK | Transporter | Vansales" : vw ? vw[0] : newVanTitles.model(vans[0].make, vans[0].model).title);
   const count = vans.length >= 3 ? `: ${vans.length} offers, ` : ", ";   // a count under 3 is left out
-  const description = `New ${sprinter ? "Mercedes Sprinter" : kombi ? "VW Kombi" : name}${transit || sprinter || kombi ? " vans" : ""} for sale from Swiss Vans${kombi ? ", including the Transporter Kombi" : ""}${count}in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
+  const description = `New ${sprinter ? "Mercedes Sprinter" : kombi ? "VW Kombi" : vw ? name.replace("Volkswagen", "VW") : name}${transit || sprinter || kombi || vw ? " vans" : ""} for sale from Swiss Vans${kombi ? ", including the Transporter Kombi" : vw ? `, including ${vw[1]}` : ""}${count}in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
 }
 

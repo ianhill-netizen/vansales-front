@@ -74,7 +74,7 @@ export default async function HomePage() {
     { value: all.total, label: "Vans in stock" },
     { value: dealerNames.size, label: dealerNames.size === 1 ? "Dealer" : "Dealers" },
     { value: privateCount, label: "Private adverts" },
-    { value: facets.makes.length, label: "Makes in stock" },
+    { value: mergeMakesByName(facets.makes).length, label: "Makes in stock" },
   ];
 
   // Only makes with real stock; guard against junk make strings from the feeds.

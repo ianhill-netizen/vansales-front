@@ -85,6 +85,8 @@ const FOR_SALE = "-for-sale";
 export function commonMake(make: string): string {
   return make === "Volkswagen" ? "VW" : make === "Mercedes-Benz" ? "Merc" : make;
 }
+/** How a model is written on its page, where the stock name is not how the maker writes it. */
+export const displayModel = (model: string) => (model === "IDBuzz Cargo" ? "ID. Buzz Cargo" : model);
 export const usedVanName = (m: UsedVanModel) => `${commonMake(m.make)} ${m.model}`;
 export const usedVanH1 = (m: UsedVanModel) => `Used ${usedVanName(m)} For Sale`;
 export const usedVanTitle = (m: UsedVanModel) => `${usedVanH1(m)} | Vansales.com`;

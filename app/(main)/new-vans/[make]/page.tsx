@@ -22,9 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   // Search wording for the Ford make page only (Search Console, round V2, 2026-12-27); every other make keeps the shared pattern.
   const ford = make === "ford";
   const merc = make === "mercedes-benz";   // round V3
-  const title = ford ? "New Ford Vans for Sale UK | Transit & Ranger | Vansales" : merc ? "New Mercedes Vans for Sale UK | Vito, Sprinter | Vansales" : newVanTitles.make(name).title;
+  const range = ({ peugeot: ["Boxer, Expert", "Partner, Expert and Boxer"], renault: ["Master, Trafic", "Kangoo, Trafic and Master"] } as Record<string, string[]>)[make];   // round V4
+  const title = ford ? "New Ford Vans for Sale UK | Transit & Ranger | Vansales" : merc ? "New Mercedes Vans for Sale UK | Vito, Sprinter | Vansales" : range ? `New ${name} Vans for Sale UK | ${range[0]} | Vansales` : newVanTitles.make(name).title;
   const count = vans.length >= 3 ? `: ${vans.length} offers, ` : ", ";   // a count under 3 is left out
-  const description = `New ${merc ? "Mercedes" : name} vans ${ford ? "for sale " : ""}from Swiss Vans${ford ? ", including the new Ford Transit" : merc ? ", including the Vito and Sprinter" : ""}${count}in stock and on order, with the monthly price. Ex VAT.`;
+  const description = `New ${merc ? "Mercedes" : name} vans ${ford ? "for sale " : ""}from Swiss Vans${ford ? ", including the new Ford Transit" : merc ? ", including the Vito and Sprinter" : range ? `, including the ${range[1]}` : ""}${count}in stock and on order, with the monthly price. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make)) }, openGraph: { title, description, url: absUrl(newVansPath(make)), type: "website" } };
 }
 
