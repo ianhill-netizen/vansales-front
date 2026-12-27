@@ -45,16 +45,6 @@ export default function ComingSoonPage() {
       {/* Main content */}
       <main className="relative z-10 flex flex-1 items-center justify-center px-6 py-16">
         <div className="mx-auto w-full max-w-2xl">
-          {/* Eyebrow */}
-          <p className="mb-4 inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-white/15 bg-white/8 px-3.5 py-1.5 font-mono text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-eyebrow)] text-white/60">
-            <span
-              className="inline-block size-2 rounded-full bg-accent-400"
-              style={{ animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite" }}
-              aria-hidden
-            />
-            Launching soon
-          </p>
-
           {/* Gradient spec-card decorative panel — echoes listing card treatment */}
           <div
             className="mb-7 overflow-hidden rounded-[var(--radius-xl)] border border-white/10"
@@ -77,7 +67,6 @@ export default function ComingSoonPage() {
             {/* Spec-row — evokes the listing card design language */}
             <div className="flex flex-wrap gap-0 border-t border-white/10">
               {[
-                { label: "Launch", value: "August 2026" },
                 { label: "Market", value: "UK-wide" },
                 { label: "Stock", value: "Dealers + Private" },
                 { label: "Price", value: "Free to browse" },
@@ -100,7 +89,7 @@ export default function ComingSoonPage() {
           {/* Register interest form */}
           <div>
             <p className="mb-4 font-display text-[length:var(--text-lg)] font-bold text-white">
-              Get notified at launch
+              Send us your details
             </p>
             <WaitlistForm />
           </div>

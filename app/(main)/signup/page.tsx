@@ -6,7 +6,7 @@ import { IconSearch, IconTruck, IconBarChart } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Sign Up | Van Buyers, Dealers & Advertisers",
   description:
-    "Join Vansales as a van buyer, dealer, or advertiser. Tell us what you're after, list your vans free, or reach thousands of active UK van buyers.",
+    "Join Vansales as a van buyer, dealer, or advertiser. Tell us what you're after, list your vans free, or reach UK van buyers.",
 };
 
 const OPTIONS = [
