@@ -55,8 +55,11 @@ export async function generateMetadata({
   const idx = await loadCatalogue();
   const stat = makeStat(idx, make);
   const merc = make === "mercedes-benz";   // round V3
-  const title = merc ? "Used Mercedes Vans for Sale | Sprinter & Vito | Vansales" : `${makeName} Vans For Sale | Vansales.com`;
-  const description = merc
+  const vw = make === "volkswagen";   // round V6
+  const title = vw ? "Used VW Vans for Sale UK | Transporter & Caddy | Vansales" : merc ? "Used Mercedes Vans for Sale | Sprinter & Vito | Vansales" : `${makeName} Vans For Sale | Vansales.com`;
+  const description = vw
+    ? "Used VW vans for sale from verified UK dealers, from the Transporter to the Caddy, with the models, body types and payload specs to compare."
+    : merc
     ? "Browse used Mercedes vans from verified UK dealers, from the Sprinter to the Vito, with the models, body types and payload specs."
     : `Browse used ${makeName} vans for sale from verified UK dealers. All models, body types, payload specs.`;
   return {

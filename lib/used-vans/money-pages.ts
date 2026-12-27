@@ -13,6 +13,10 @@ const HERE = "appear near the top of this page. If none of them suits you, use t
 
 /** Title and description only, for pages that have no extra buyer questions (round V2, 2026-12-27). */
 export const META_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/used-vans/renault/trafic-for-sale": {
+    title: "Used Renault Trafic Vans for Sale UK | L1 & L2 | Vansales",
+    description: "Used Renault Trafic vans for sale from verified UK dealers, with short and long wheelbase sizes, the dCi engines and the checks to make before buying.",
+  },
   "/used-vans/renault/master-for-sale": {
     title: "Used Renault Master Vans for Sale UK | L1 to L4 | Vansales",
     description: "Used Renault Master vans for sale from verified UK dealers, with L1 to L4 load sizes, the 2.3 dCi engine and the checks to make before buying.",

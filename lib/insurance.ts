@@ -26,7 +26,7 @@ export const INSURANCE_TOPICS: readonly InsuranceDef[] = [
   d("tools-in-transit", "type", "Tools in transit insurance", "Tools in Transit Insurance: What Is and Is Not Covered"),
   d("transporter", "model", "Volkswagen Transporter insurance", "VW Transporter Insurance: What Affects the Cover"),
   d("transit", "model", "Ford Transit insurance", "Ford Transit Insurance: What Affects the Cover"),
-  d("transit-custom", "model", "Ford Transit Custom insurance", "Ford Transit Custom Insurance: What Affects the Cover"),
+  d("transit-custom", "model", "Ford Transit Custom insurance", "Ford Transit Custom Insurance: Cover Guide UK | Vansales"),
   d("vivaro", "model", "Vauxhall Vivaro insurance", "Vauxhall Vivaro Insurance: What Affects the Cover"),
   d("sprinter", "model", "Mercedes-Benz Sprinter insurance", "Mercedes Sprinter Insurance: What Affects the Cover"),
   d("caddy", "model", "Volkswagen Caddy insurance", "VW Caddy Insurance: What Affects the Cover"),

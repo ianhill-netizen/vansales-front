@@ -13,10 +13,14 @@ import { SITE, absUrl } from "@/lib/site";
 type Page = { backendSlug: string; path: string; h1: string; title: string; description: string };
 
 export function insuranceMetadata(p: Page): Metadata {
+  // Search wording for one guide (Search Console, round V6, 2026-12-27); the on-page intro and schema keep the shared description.
+  const description = p.path === "/van-insurance/transit-custom"
+    ? "A UK guide to Ford Transit Custom insurance covering class of use, tools left in the van, security and conversions. Information only, not a quote."
+    : p.description;
   return {
-    title: { absolute: p.title }, description: p.description, alternates: { canonical: p.path },
-    openGraph: { title: p.title, description: p.description, url: p.path, type: "article" },
-    twitter: { card: "summary_large_image", title: p.title, description: p.description },
+    title: { absolute: p.title }, description, alternates: { canonical: p.path },
+    openGraph: { title: p.title, description, url: p.path, type: "article" },
+    twitter: { card: "summary_large_image", title: p.title, description },
   };
 }
 
