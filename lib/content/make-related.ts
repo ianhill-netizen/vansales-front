@@ -29,7 +29,7 @@ export async function getMakeContentLinks(make: string, guideLimit = 6, newsLimi
 /** Guides and van news for a model page: the ones naming the model first, topped up with the make's. */
 export async function getModelContentLinks(m: UsedVanModel, guideLimit = 6, newsLimit = 4) {
   const { guides, news } = await load();
-  const modelTerms = uniq([usedVanName(m), `${m.make} ${m.model}`]);
+  const modelTerms = uniq([usedVanName(m), `${commonMake(m.make)} ${m.model}`, `${m.make} ${m.model}`]);
   const makeTerms = uniq([m.make, commonMake(m.make)]);
   const pick = <T extends { slug: string; title: string; date: string }>(items: T[], limit: number) => {
     const first = mentioning(items, modelTerms, limit);

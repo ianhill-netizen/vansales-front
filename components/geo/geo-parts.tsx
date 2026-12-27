@@ -4,7 +4,7 @@ import { GEO } from "@/lib/geo/config";
 import { geoPath, geoTrail } from "@/lib/geo/tree";
 import { townSlug, townLabel } from "@/lib/dealers/places";
 import { BODY_TYPE_PAGES, bodyTypePath } from "@/lib/used-vans/body-types";
-import { findUsedVanModel, usedVanPath } from "@/lib/used-vans/models";
+import { findUsedVanModel, usedVanPath, displayModel } from "@/lib/used-vans/models";
 import type { DirectoryDealer } from "@/lib/dealers/directory";
 import type { Listing } from "@/lib/listings/types";
 import type { InRange } from "@/lib/geo/stock";
@@ -67,7 +67,7 @@ export function RelatedPages({ vans, liveModels }: { vans: Listing[]; liveModels
       <h2 className={H2}>Browse by body type and model</h2>
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
         {types.map((b) => <li key={b.slug}><Link href={bodyTypePath(b)} className="text-brand-700 hover:underline">Used {b.label}</Link></li>)}
-        {models.map((m) => <li key={m.pageSlug}><Link href={usedVanPath(m)} className="text-brand-700 hover:underline">Used {m.make} {m.model}</Link></li>)}
+        {models.map((m) => <li key={m.pageSlug}><Link href={usedVanPath(m)} className="text-brand-700 hover:underline">Used {m.make} {displayModel(m.model)}</Link></li>)}
         <li><Link href="/vans" className="text-brand-700 hover:underline">All vans for sale</Link></li>
       </ul>
       <p className="mt-3 text-[length:var(--text-sm)] text-ink-600">Looking further afield? <Link href="/" className="text-brand-700 hover:underline">Browse van sales</Link> across the whole of the UK.</p>

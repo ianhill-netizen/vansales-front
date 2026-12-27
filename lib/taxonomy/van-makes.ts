@@ -89,7 +89,7 @@ export const VAN_MAKES: VanMake[] = [
   make("Volkswagen", true, [
     // Medium panel vans
     "Transporter",
-    "ID.Buzz Cargo",
+    "ID. Buzz Cargo",
     // Large panel vans
     "Crafter",
     // Small/compact panel vans

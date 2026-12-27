@@ -16,7 +16,7 @@ import { listingPath } from "@/lib/listings/slug";
 import { listingTitle } from "@/lib/listings/format";
 import { BODY_TYPE_PAGES, bodyTypeDescription, bodyTypeH1, bodyTypePath, bodyTypeTitle, findBodyType, findBodyTypeByParam } from "@/lib/used-vans/body-types";
 import { DROPSIDE_BASE_VANS, DROPSIDE_FAQ } from "@/lib/used-vans/dropside-guide";
-import { findUsedVanModel, usedVanPath } from "@/lib/used-vans/models";
+import { findUsedVanModel, usedVanPath, displayModel } from "@/lib/used-vans/models";
 import { SITE, absUrl } from "@/lib/site";
 import { getCategory } from "@/lib/seo/categories";
 import { slugify } from "@/lib/listings/slug";
@@ -185,7 +185,7 @@ export default async function UsedVansBodyType({ params }: { params: Promise<Par
           <section>
             <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Popular models</h2>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
-              {models.map((m) => <li key={m.pageSlug}><Link href={usedVanPath(m)} className="text-brand-700 hover:underline">Used {m.make} {m.model}</Link></li>)}
+              {models.map((m) => <li key={m.pageSlug}><Link href={usedVanPath(m)} className="text-brand-700 hover:underline">Used {m.make} {displayModel(m.model)}</Link></li>)}
             </ul>
           </section>
         )}

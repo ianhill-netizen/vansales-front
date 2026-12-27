@@ -182,7 +182,7 @@ Some of the best budget-friendly vans currently on the market include the Citroe
 The increase in van prices can be attributed to a shortage of essential materials such as metal and rubber, which has disrupted new vehicle production. This has led to a supply and demand imbalance. Additionally, the scarcity of new vans has driven more business owners to purchase second-hand vans, causing a significant price increase since 2020.
 
 **Which second-hand van should I consider buying in 2024?**  
-For those looking into purchasing a used van in 2024, some top recommendations include the Ford Transit Custom, Volkswagen T6 Transporter, Toyota Proace, Vauxhall Vivaro, Mercedes-Benz Vito, Ford Transit Connect, Citroen Berlingo, and Volkswagen ID.Buzz Cargo.
+For those looking into purchasing a used van in 2024, some top recommendations include the Ford Transit Custom, Volkswagen T6 Transporter, Toyota Proace, Vauxhall Vivaro, Mercedes-Benz Vito, Ford Transit Connect, Citroen Berlingo, and Volkswagen ID. Buzz Cargo.
 
 **Where can companies find a platform to sell their old vans?**  
 Companies often sell their old vans through Copart UK, which hosts tens of thousands of vans annually in its industry-leading online used and salvage auctions.

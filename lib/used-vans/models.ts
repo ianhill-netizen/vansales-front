@@ -86,8 +86,8 @@ export function commonMake(make: string): string {
   return make === "Volkswagen" ? "VW" : make === "Mercedes-Benz" ? "Merc" : make;
 }
 /** How a model is written on its page, where the stock name is not how the maker writes it. */
-export const displayModel = (model: string) => (model === "IDBuzz Cargo" ? "ID. Buzz Cargo" : model);
-export const usedVanName = (m: UsedVanModel) => `${commonMake(m.make)} ${m.model}`;
+export const displayModel = (model: string) => model.replace(/\bID\.?Buzz\b/g, "ID. Buzz");   // display text only: slugs still come from the stock name
+export const usedVanName = (m: UsedVanModel) => `${commonMake(m.make)} ${displayModel(m.model)}`;
 export const usedVanH1 = (m: UsedVanModel) => `Used ${usedVanName(m)} For Sale`;
 export const usedVanTitle = (m: UsedVanModel) => `${usedVanH1(m)} | Vansales.com`;
 export const usedVanDescription = (m: UsedVanModel) => `Browse used ${usedVanName(m)} vans for sale from verified UK dealers. Compare prices, specs and mileage. No nonsense.`;

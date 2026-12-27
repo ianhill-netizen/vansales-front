@@ -31,7 +31,7 @@ export function generateStaticParams() {
 
 type Params = { make: string; model: string };
 
-const heroAlt = (m: { make: string; model: string }) => `Used ${m.make} ${m.model} for sale`;
+const heroAlt = (m: { make: string; model: string }) => `Used ${m.make} ${displayModel(m.model)} for sale`;
 
 async function load(params: Promise<Params>) {
   const { make, model } = await params;
@@ -65,14 +65,14 @@ export default async function UsedVansModel({ params }: { params: Promise<Params
   if (!found) notFound();
   const { m, page } = found;
   const stock = await getListings({ make: m.makeSlug, model: m.modelSlug, pageSize: 48 })   // every van of the model (was 12: a model with 14 hid the two oldest);
-  const shown = displayModel(m.model);   // wording shown on the page; schema and links keep the stock name
+  const shown = displayModel(m.model);   // wording shown on the page; slugs keep the stock name
   const vehicle = `used ${m.make} ${shown}`;
   // The vans listed on this page as Vehicle + Offer items, and Home > Vans for sale > {Make} vans for sale > Used {Make} {Model} for sale (the same first three crumbs as the make page).
   const itemList = { ...vehicleItemList(stock.listings, absUrl), name: usedVanH1(m), url: absUrl(usedVanPath(m)), numberOfItems: stock.total };
   const crumbs = makeBreadcrumbList(`${m.make}`, makeVansPath(m.makeSlug), absUrl);
   const breadcrumb = {
     ...crumbs,
-    itemListElement: [...crumbs.itemListElement, { "@type": "ListItem", position: 4, name: `Used ${m.make} ${m.model} for sale`, item: absUrl(usedVanPath(m)) }],
+    itemListElement: [...crumbs.itemListElement, { "@type": "ListItem", position: 4, name: `Used ${m.make} ${displayModel(m.model)} for sale`, item: absUrl(usedVanPath(m)) }],
   };
   const siblings = usedVanModelsOfMake(m.makeSlug).filter((x) => x.pageSlug !== m.pageSlug);
   const related = await getModelContentLinks(m);
@@ -139,7 +139,7 @@ export default async function UsedVansModel({ params }: { params: Promise<Params
           <section>
             <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">More used {m.make} vans</h2>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
-              {siblings.map((x) => <li key={x.pageSlug}><Link href={usedVanPath(x)} className="text-brand-700 hover:underline">Used {x.make} {x.model}</Link></li>)}
+              {siblings.map((x) => <li key={x.pageSlug}><Link href={usedVanPath(x)} className="text-brand-700 hover:underline">Used {x.make} {displayModel(x.model)}</Link></li>)}
               <li><Link href={`/used-vans/${m.makeSlug}`} className="text-brand-700 hover:underline">All used {m.make} vans</Link></li>
             </ul>
           </section>

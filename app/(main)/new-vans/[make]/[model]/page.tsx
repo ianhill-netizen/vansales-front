@@ -44,7 +44,8 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   const roundV5 = (make === "vauxhall" && model === "vivaro") || (make === "volkswagen" && model === "id-buzz-cargo");   // these two also have a coming-soon title
   const title = (roundV5 ? undefined : soon?.title) ?? (transit ? "New Ford Transit Vans for Sale UK | Vansales" : sprinter ? "New Mercedes Sprinter Vans for Sale UK | Vansales" : kombi ? "New VW Kombi Vans for Sale UK | Transporter | Vansales" : vw ? vw[0] : newVanTitles.model(vans[0].make, vans[0].model).title);
   const count = vans.length >= 3 ? `: ${vans.length} offers, ` : ", ";   // a count under 3 is left out
-  const description = `New ${sprinter ? "Mercedes Sprinter" : kombi ? "VW Kombi" : vw ? name.replace("Volkswagen", "VW") : name}${model === "id-buzz-cargo" ? " electric vans" : transit || sprinter || kombi || vw ? " vans" : ""} for sale from Swiss Vans${kombi ? ", including the Transporter Kombi" : vw?.[1] ? `, including ${vw[1]}` : ""}${count}in stock and on order${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
+  const availability = vans.reduce((n, l) => n + (l.new_van?.stock_count ?? 0), 0) === 0 ? "on order" : "in stock and on order";
+  const description = `New ${sprinter ? "Mercedes Sprinter" : kombi ? "VW Kombi" : vw ? name.replace("Volkswagen", "VW") : name}${model === "id-buzz-cargo" ? " electric vans" : transit || sprinter || kombi || vw ? " vans" : ""} for sale from Swiss Vans${kombi ? ", including the Transporter Kombi" : vw?.[1] ? `, including ${vw[1]}` : ""}${count}${availability}${from.length ? `, ${formatMonthly(Math.min(...from)).toLowerCase()}` : ""}. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make, model)) }, openGraph: { title, description, url: absUrl(newVansPath(make, model)), type: "website" } };
 }
 
@@ -96,7 +97,7 @@ export default async function NewVansModelPage({ params }: { params: Promise<{ m
       <PageHead
         eyebrow={`New ${name} for sale`}
         h1={soon?.h1 ?? newVanTitles.model(vans[0].make, vans[0].model).h1}
-        intro={`${vans.length} new ${make === "volkswagen" && model === "kombi" ? "VW Kombi van" : name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${model === "id-buzz-cargo" && units < 3 ? "" : `${units.toLocaleString("en-GB")} vans available, `}in stock and on order. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
+        intro={`${vans.length} new ${make === "volkswagen" && model === "kombi" ? "VW Kombi van" : name} ${vans.length === 1 ? "offer" : "offers"} from Swiss Vans, ${units === 0 ? "on order" : `${model === "id-buzz-cargo" && units < 3 ? "" : `${units.toLocaleString("en-GB")} vans available, `}in stock and on order`}. Prices are the monthly contract hire price, ex VAT, on the term, mileage and initial rental shown on each van; where there is none it says Call for price.`}
         crumbs={[{ href: "/", label: "Home" }, { href: newVansPath(), label: "New vans" }, { href: newVansPath(make), label: vans[0].make }, { label: vans[0].model }]}
       />
       <OfferGrid vans={vans} />
