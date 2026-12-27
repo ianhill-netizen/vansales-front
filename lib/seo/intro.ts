@@ -54,9 +54,9 @@ export function modelIntro(m: ModelStat): string[] {
   if (m.wheelbases.length) bits.push(`wheelbases come in ${list(m.wheelbases, 4)}`);
   if (m.payloadMin != null) bits.push(m.payloadMax !== m.payloadMin ? `payloads run from ${m.payloadMin.toLocaleString("en-GB")}kg to ${m.payloadMax!.toLocaleString("en-GB")}kg` : `payload is ${m.payloadMin.toLocaleString("en-GB")}kg`);
   if (bits.length) {
-    out.push(`${bits.join("; ")}. Use the filters to narrow by price, year, wheelbase, body style and fuel, or sort by price and mileage to find the right ${m.name}.`);
+    out.push(`${bits.join("; ")}. Use the filters to narrow by price, year, body style and fuel, or sort by price and mileage to find the right ${m.name}.`);
   } else {
-    out.push(`Use the filters to narrow the ${full} by price, year, wheelbase, body style and fuel once stock is listed.`);
+    out.push(`Use the filters to narrow the ${full} by price, year, body style and fuel once stock is listed.`);
   }
 
   out.push(

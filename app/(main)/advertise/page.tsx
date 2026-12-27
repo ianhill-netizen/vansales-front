@@ -31,7 +31,7 @@ const STEPS = [
 /** The four things that really set Vansales apart for a dealer: no figures, nothing we cannot show. */
 const DIFFERENTIATORS: { Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; label: string; body: string }[] = [
   { Icon: IconWhatsApp, label: "WhatsApp leads", body: "Buyers enquire by WhatsApp or form and it reaches you straight away, not an inbox you check once a week." },
-  { Icon: IconFilter, label: "Specialist van filters", body: "Buyers search by body type, wheelbase, roof height, payload and ULEZ, so the enquiries you get are better matched." },
+  { Icon: IconFilter, label: "Specialist van filters", body: "Buyers search by body type and ULEZ, so the enquiries you get are better matched." },
   { Icon: IconSync, label: "Import in minutes", body: "Bring your stock in from AutoTrader, a CSV file or your Dealski account instead of typing it in van by van." },
   { Icon: IconMessage, label: "No contract", body: "Try it free for 14 days. There is no contract to sign and you can cancel any time." },
 ];
