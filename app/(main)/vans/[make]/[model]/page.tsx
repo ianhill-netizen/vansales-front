@@ -129,10 +129,11 @@ export async function generateMetadata({
   const extra = MONEY_PAGES[`/vans/${makeSlug}/${modelSlug}`];
   const title = extra?.title && result.page === 1 ? extra.title : `${makeName} ${modelName} Vans for Sale UK${onPage} | ${SITE.name}`;
   const pr = priceRange(stat);
+  const many = stat.count >= 3;   // a count under 3 is left out of the description
   const description = extra && stat.count > 0 && result.page === 1
-    ? `VW ${modelName} for sale: browse ${stat.count.toLocaleString("en-GB")} van${stat.count === 1 ? "" : "s"} in the UK${pr ? `, priced ${pr}` : ""}. Compare VW Kombi van and crew cab mileage on ${SITE.name}.`
+    ? `VW ${modelName} for sale${many ? `: browse ${stat.count.toLocaleString("en-GB")} vans` : ""} in the UK${pr ? `, priced ${pr}` : ""}. Compare VW Kombi van and crew cab mileage on ${SITE.name}.`
     : stat.count > 0
-    ? `Browse ${stat.count.toLocaleString("en-GB")} ${makeName} ${modelName} van${stat.count === 1 ? "" : "s"} for sale in the UK${pr ? `, priced ${pr}` : ""}. Compare mileage, year, wheelbase and fuel type from dealers and private sellers on ${SITE.name}.`
+    ? `Browse ${many ? `${stat.count.toLocaleString("en-GB")} ` : ""}${makeName} ${modelName} vans for sale in the UK${pr ? `, priced ${pr}` : ""}. Compare mileage, year, wheelbase and fuel type from dealers and private sellers on ${SITE.name}.`
     : `Find ${makeName} ${modelName} vans for sale in the UK on ${SITE.name}. No ${modelName} is listed right now, so compare similar vans from dealers and private sellers.`;
   return {
     title: { absolute: title },

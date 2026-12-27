@@ -19,8 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ make: str
   if (vans.length === 0) return { robots: { index: false, follow: true } };
   const name = vans[0].make;
   if (guideHubFor(make)) return { title: { absolute: newVanTitles.make(name).title }, robots: { index: false, follow: true }, alternates: { canonical: absUrl(newVansPath(make)) } };   // the brand hub carries this make's rankings
-  const { title } = newVanTitles.make(name);
-  const description = `New ${name} vans from Swiss Vans: ${vans.length} ${vans.length === 1 ? "offer" : "offers"}, in stock and on order, with the monthly price. Ex VAT.`;
+  // Search wording for the Ford make page only (Search Console, round V2, 2026-12-27); every other make keeps the shared pattern.
+  const ford = make === "ford";
+  const title = ford ? "New Ford Vans for Sale UK | Transit & Ranger | Vansales" : newVanTitles.make(name).title;
+  const count = vans.length >= 3 ? `: ${vans.length} offers, ` : ", ";   // a count under 3 is left out
+  const description = `New ${name} vans ${ford ? "for sale " : ""}from Swiss Vans${ford ? ", including the new Ford Transit" : ""}${count}in stock and on order, with the monthly price. Ex VAT.`;
   return { title: { absolute: title }, description, alternates: { canonical: absUrl(newVansPath(make)) }, openGraph: { title, description, url: absUrl(newVansPath(make)), type: "website" } };
 }
 

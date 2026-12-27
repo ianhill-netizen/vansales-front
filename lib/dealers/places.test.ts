@@ -50,7 +50,7 @@ test("index rule: stock, or an about text, or a configured dealer; otherwise noi
 test("dealer descriptions: stock sentence only with stock, finance only where offered, county not repeated", () => {
   assert.equal(dealerDescription({ name: "Swiss Vans", town: "Bridgend", county: "Mid Glamorgan", stock: 6, finance: true }), "Swiss Vans, used van dealer in Bridgend, Mid Glamorgan. 6 vans in stock on Vansales — compare prices, mileage and finance.");
   assert.equal(dealerDescription({ name: "Rhys Huish Commercials", town: "Bridgend", county: "Bridgend", stock: 0, finance: false }), "Rhys Huish Commercials, used van dealer in Bridgend. Compare prices and mileage on Vansales.");
-  assert.equal(dealerDescription({ name: "X", town: "", county: "", stock: 1, finance: false }), "X, used van dealer. 1 van in stock on Vansales — compare prices and mileage.");
+  assert.equal(dealerDescription({ name: "X", town: "", county: "", stock: 1, finance: false }), "X, used van dealer. Compare prices and mileage on Vansales.");
   assert.ok(dealerDescription({ name: "Rhys Huish Commercials", town: "Bridgend", county: "Bridgend", stock: 12, finance: true }).length <= 160);
 });
 

@@ -61,7 +61,7 @@ export function UsedVanSalesCopy({ liveModelSlugs, liveBodyTypeSlugs }: { liveMo
       <section aria-labelledby="used-van-sales-heading" className="max-w-3xl space-y-4 text-[length:var(--text-md)] leading-relaxed text-ink-600">
         <h2 id="used-van-sales-heading" className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Used van sales across the UK</h2>
         <p>
-          Vansales.com brings used vans for sale from franchised dealers, independent van sales specialists and private sellers into one place. Dealers send us their stock feed and private sellers list for free, so you can see the UK van market in one search instead of checking a dozen sites.
+          Vansales.com brings used vans for sale from franchised dealers, independent commercial van sales specialists and private sellers into one place. Dealers send us their stock feed and private sellers list for free, so you can see used commercial vans UK wide in one search instead of checking a dozen sites.
         </p>
         <p>
           Coverage is UK-wide. Search by town or postcode, or open the map to see vans near you and drag it around while the list follows. You can sort by distance and set a search radius, so you see what is actually close enough to go and look at.

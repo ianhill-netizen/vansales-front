@@ -11,6 +11,14 @@ export interface MoneyPage {
 
 const HERE = "appear near the top of this page. If none of them suits you, use the enquiry form on this page to say what you are looking for.";
 
+/** Title and description only, for pages that have no extra buyer questions (round V2, 2026-12-27). */
+export const META_OVERRIDES: Readonly<Record<string, { title: string; description: string }>> = {
+  "/used-vans/ford/transit-courier-for-sale": {
+    title: "Used Ford Transit Courier Vans for Sale | 1.0 & 1.5",
+    description: "Ford Courier van for sale from verified UK dealers. Compare each used Ford Transit Courier, including Limited models, on price, mileage and spec.",
+  },
+};
+
 export const MONEY_PAGES: Readonly<Record<string, MoneyPage>> = {
   "/used-vans/body-type/luton-for-sale": {
     faqHeading: "Questions buyers ask",

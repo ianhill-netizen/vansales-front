@@ -141,8 +141,8 @@ const FILTER_KEYS = ["v", "make", "model", "models", "bodyStyle", "fuel", "condi
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }): Promise<Metadata> {
   const sp = await searchParams;
   const filtered = FILTER_KEYS.some((k) => one(sp[k]) !== undefined && one(sp[k]) !== "");
-  const title = "Used Vans for Sale UK | Vansales.com";
-  const description = "Browse used vans for sale across the UK from dealers and private sellers. Filter by make, body type, payload, ULEZ and mileage.";
+  const title = "Used Vans for Sale UK | Dealer & Private | Vansales";
+  const description = "Browse used vans for sale UK wide from dealers and private sellers. Filter by make, body type, payload, ULEZ and mileage.";
   return {
     title: { absolute: title },   // this exact string: the layout's " · Vansales" template is not appended
     description,
@@ -209,7 +209,7 @@ export default async function VansPage({
             {total === 1 ? "van" : "vans"} available
           </p>
           <p className="mt-2 max-w-3xl text-[length:var(--text-sm)] text-ink-500">
-            Browse used vans for sale across the UK from dealers and private sellers. Filter by make, body type, payload, ULEZ and mileage to find the right van. New here? Start with <Link href="/" className="font-semibold text-brand-700 hover:underline">van sales</Link> on our homepage.
+            Browse used vans for sale UK wide from dealers and private sellers. Filter by make, body type, payload, ULEZ and mileage to find the right van. New here? Start with <Link href="/" className="font-semibold text-brand-700 hover:underline">van sales</Link> on our homepage.
           </p>
         </Container>
       </section>
