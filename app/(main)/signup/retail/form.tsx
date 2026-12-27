@@ -67,10 +67,10 @@ export function RetailSignupForm() {
           <CheckIcon />
         </div>
         <h3 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">
-          You&rsquo;re on the list
+          Thank you
         </h3>
         <p className="mt-2 text-[length:var(--text-sm)] text-ink-500">
-          We&rsquo;ll alert you the moment matching stock arrives.
+          Your details have been sent.
         </p>
       </div>
     );
@@ -135,7 +135,7 @@ export function RetailSignupForm() {
           "Submitting…"
         ) : (
           <>
-            Get van alerts
+            Send my details
             <IconArrow width={17} height={17} />
           </>
         )}

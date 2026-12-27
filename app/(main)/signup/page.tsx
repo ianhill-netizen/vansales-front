@@ -16,8 +16,8 @@ const OPTIONS = [
     label: "Van buyer",
     tagline: "I'm looking for a van",
     description:
-      "Get alerted the moment matching stock lands. Filter by spec, body type, ULEZ status and more.",
-    cta: "Get van alerts →",
+      "Tell us what you're looking for. You can search used vans by make, body type, ULEZ status and more.",
+    cta: "Tell us what you want →",
     accent: "brand",
   },
   {
