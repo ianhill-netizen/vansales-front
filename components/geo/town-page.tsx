@@ -28,9 +28,12 @@ async function townData(t: Place) {
 export async function townMetadata(t: Place): Promise<Metadata> {
   const s = await townData(t);
   const county = t.c && t.c.toLowerCase() !== t.n.toLowerCase() ? `, ${t.c}` : "";
-  const title = `${fitTitle(`Vans for Sale in ${t.n}${county}`, " | Vansales")} | Vansales`;
+  const carmarthen = t.s === "carmarthen";   // search wording for this town only (Search Console, round V5, 2026-12-27)
+  const title = carmarthen ? "Used Vans for Sale Carmarthen & Nearby | Vansales" : `${fitTitle(`Vans for Sale in ${t.n}${county}`, " | Vansales")} | Vansales`;
   const near = s.stock.vans.length >= 3 ? `: ${s.stock.vans.length} listed within ${s.stock.radius} miles` : "";   // a count under 3 is left out
-  const description = `Used vans for sale near ${t.n}${county}${near}, with nearby dealers and towns.`.slice(0, 160);
+  const description = carmarthen && s.stock.vans.length >= 3
+    ? `Used vans for sale near Carmarthen: browse ${s.stock.vans.length} listed within ${s.stock.radius} miles with the nearest first, then try the towns close by.`
+    : `Used vans for sale near ${t.n}${county}${near}, with nearby dealers and towns.`.slice(0, 160);
   const canonical = s.indexable ? townPath(t) : geoPath(t.r);
   return {
     title: { absolute: title }, description, alternates: { canonical },

@@ -41,8 +41,11 @@ async function areaData(node: GeoNode) {
 export async function geoMetadata(node: GeoNode): Promise<Metadata> {
   // Search wording for the Cardiff page only (Search Console, round V4, 2026-12-27); every other place keeps the shared pattern.
   const cardiff = node.key === "cardiff";
-  const title = cardiff ? "Used Vans for Sale in Cardiff | Dealers Nearby | Vansales" : geoTitle(node.label);
-  const description = cardiff
+  const london = node.key === "london";   // round V5
+  const title = london ? "Used Vans for Sale in London | ULEZ Guide | Vansales" : cardiff ? "Used Vans for Sale in Cardiff | Dealers Nearby | Vansales" : geoTitle(node.label);
+  const description = london
+    ? "Used commercial vans for sale in London, with a buying guide to ULEZ, borough parking permits and the van sizes that suit the city's streets."
+    : cardiff
     ? "Used vans for sale in Cardiff from dealers within reach of the city, with a local buying guide to body types, models and what to inspect."
     : `Used vans for sale in ${node.label}: stock from dealers near you, a local buying guide, and the body types and models to look at.`;
   const area = await areaData(node);
