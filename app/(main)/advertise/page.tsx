@@ -7,12 +7,12 @@ import { SITE, absUrl, DEFAULT_OG_IMAGES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Advertise your vans",   // the root layout appends " · Vansales"
-  description: "Van-specialist buyers. Enquiries straight to WhatsApp. No long contract.",
+  description: "Van-specialist buyers. Enquiries by WhatsApp or form. No long contract.",
   alternates: { canonical: absUrl("/advertise") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     title: "Advertise your vans | Vansales",
-    description: "Van-specialist buyers. Enquiries straight to WhatsApp. No long contract.",
+    description: "Van-specialist buyers. Enquiries by WhatsApp or form. No long contract.",
     url: absUrl("/advertise"),
     type: "website",
   },
@@ -25,7 +25,7 @@ const DEALER_SIGNUP = "https://dealer.vansales.com/signup/dealer";
 const STEPS = [
   { n: "1", title: "Sign up", body: "Create your dealer account. It takes about 30 seconds." },
   { n: "2", title: "Import your stock", body: "Bring your vans in from AutoTrader, a CSV file or Dealski, or paste a list of registrations." },
-  { n: "3", title: "Enquiries land in WhatsApp", body: "Buyers enquire by WhatsApp or form and it reaches you straight away." },
+  { n: "3", title: "Enquiries reach you", body: "Buyers enquire by WhatsApp or form and it reaches you straight away." },
 ];
 
 /** The four things that really set Vansales apart for a dealer: no figures, nothing we cannot show. */
@@ -57,7 +57,7 @@ export default function AdvertisePage() {
                 <span className="text-brand-400">vansales</span>
               </h1>
               <p className="mt-5 max-w-xl text-[length:var(--text-md)] leading-relaxed text-white/70">
-                Van-specialist buyers. Enquiries straight to WhatsApp. No long contract.
+                Van-specialist buyers. Enquiries by WhatsApp or form. No long contract.
               </p>
               <div className="mt-8">
                 <Button href={DEALER_SIGNUP} variant="primary" size="lg" className="h-14 px-10 text-[length:var(--text-lg)]">
