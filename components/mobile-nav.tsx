@@ -5,13 +5,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { POPULAR_MAKES } from "@/lib/taxonomy/van-makes";
-import { SELL_SIGNUP_URL } from "@/lib/site";
+import { HOME_URL, SELL_SIGNUP_URL } from "@/lib/site";
 import { Logo } from "./brand";
 
 const BODY_TYPE_LINKS = [
+  { href: HOME_URL, label: "Vans for sale" },
   { href: "/new-vans", label: "New vans" },
-  { href: "/vans", label: "All vans" },
-  { href: "/vans-for-sale", label: "Vans UK" },
+  { href: "/vans", label: "Search all vans" },
+  { href: "/vans-for-sale", label: "Browse by region" },
   { href: "/used-vans/body-type/panel-van-for-sale", label: "Panel vans" },
   { href: "/used-vans/body-type/luton-for-sale", label: "Luton vans" },
   { href: "/used-vans/body-type/tipper-for-sale", label: "Tipper vans" },

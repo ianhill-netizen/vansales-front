@@ -11,7 +11,7 @@ import { nearbyPlaces, type Place } from "@/lib/geo/towns";
 import { REGIONS, geoPath, geoTrail } from "@/lib/geo/tree";
 import { fitTitle } from "@/lib/seo/title";
 import { listingPath } from "@/lib/listings/slug";
-import { SITE, absUrl } from "@/lib/site";
+import { SITE, absUrl, HOME_URL } from "@/lib/site";
 import type { InRange } from "@/lib/geo/stock";
 import type { Listing } from "@/lib/listings/types";
 import type { DirectoryDealer } from "@/lib/dealers/directory";
@@ -71,7 +71,7 @@ export async function TownPage({ town }: { town: Place }) {
           <Eyebrow>Vans near {town.n}</Eyebrow>
           <h1 className="mt-2 font-display text-[length:var(--text-3xl)] font-extrabold leading-tight text-ink-900">Vans for sale in {town.n}</h1>
           <p className="mt-3 max-w-3xl text-[length:var(--text-md)] text-ink-600">{intro}</p>
-          <div className="mt-6 flex flex-wrap gap-3"><Button href="/vans" variant="outline" size="lg">Search all vans for sale</Button></div>
+          <div className="mt-6 flex flex-wrap gap-3"><Button href="/vans" variant="outline" size="lg">Search all vans</Button></div>
         </Container>
       </section>
       <Container className="space-y-12 py-10">
@@ -79,7 +79,7 @@ export async function TownPage({ town }: { town: Place }) {
         <DealersSection dealers={s.dealers as { item: DirectoryDealer; miles?: number }[]} label={town.n} />
         <RelatedPages vans={near} liveModels={liveModels} />
         <LinkList title="Nearby towns" items={nearby} />
-        <LinkList title="More vans for sale" items={[{ href: geoPath(town.r), label: `Vans for sale in ${region}` }, { href: "/vans", label: "All vans for sale" }]} />
+        <LinkList title="More vans for sale" items={[{ href: geoPath(town.r), label: `Vans for sale in ${region}` }, { href: HOME_URL, label: "All vans for sale" }]} />
         <p className="text-[length:var(--text-xs)] text-ink-400">Place names and locations: <a href="https://www.geonames.org" rel="noopener noreferrer" className="hover:underline">GeoNames</a>, CC BY 4.0.</p>
       </Container>
     </>

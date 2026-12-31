@@ -12,17 +12,21 @@ import { getLiveBodyTypeSlugs } from "@/lib/content/body-type-pages";
 import { BODY_TYPE_PAGES, bodyTypePath } from "@/lib/used-vans/body-types";
 import { NATIONS, REGIONS, geoPath } from "@/lib/geo/tree";
 import { pageMeta } from "@/lib/seo";
-import { absUrl } from "@/lib/site";
+import { HOME_URL, absUrl } from "@/lib/site";
 import { listingPath } from "@/lib/listings/slug";
 
 // /vans-for-sale: the hub of the vans-for-sale silo (the regions live under /vans-for-sale/{key}). Live stock, then every way into it: make, body type, region, finance. No copy that is not a fact about the stock.
 export const revalidate = 300;
 
-export const metadata = pageMeta({
-  title: "Vans For Sale UK | Used Vans From Dealers",
+const TITLE = "Vans by Region | Browse UK Van Dealers";
+export const metadata = {
+  ...pageMeta({
+  title: TITLE,
   description: "Used vans for sale across the UK from dealers: browse the newest stock, then by make, body type or region. Finance and leasing guides alongside.",
   path: "/vans-for-sale",
-});
+  }),
+  title: { absolute: TITLE },
+};
 
 export default async function VansForSaleHub() {
   const [stock, idx, liveTypes] = await Promise.all([getListings({ pageSize: 12 }), loadCatalogue(), getLiveBodyTypeSlugs().catch(() => new Set<string>())]);
@@ -48,11 +52,11 @@ export default async function VansForSaleHub() {
       <section className="border-b border-border bg-surface-1">
         <Container className="py-10">
           <Eyebrow>Vans for sale</Eyebrow>
-          <h1 className="mt-2 font-display text-[length:var(--text-3xl)] font-extrabold leading-tight text-ink-900">Vans For Sale UK</h1>
+          <h1 className="mt-2 font-display text-[length:var(--text-3xl)] font-extrabold leading-tight text-ink-900">Vans by Region</h1>
           <p className="mt-3 max-w-2xl text-[length:var(--text-md)] leading-relaxed text-ink-600">
-            <span className="font-mono text-brand-700">{stock.total}</span> used {stock.total === 1 ? "van" : "vans"} for sale from dealers right now. The newest are below; filter everything by price, year and fuel in the full search. Prefer the front page? <Link href="/" className="font-semibold text-brand-700 hover:underline">Used vans for sale UK</Link>-wide, guides and news are all there.
+            <span className="font-mono text-brand-700">{stock.total}</span> used {stock.total === 1 ? "van" : "vans"} for sale from dealers right now. The newest are below; filter everything by price, year and fuel in the full search. Prefer the front page? <Link href={HOME_URL} className="font-semibold text-brand-700 hover:underline">Used vans for sale UK</Link>-wide, guides and news are all there.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3"><Button href="/vans" variant="primary" size="lg">Search all vans for sale</Button></div>
+          <div className="mt-6 flex flex-wrap gap-3"><Button href="/vans" variant="primary" size="lg">Search all vans</Button></div>
         </Container>
       </section>
       <Container className="space-y-12 py-10">

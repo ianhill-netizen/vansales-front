@@ -50,7 +50,7 @@ export default async function UsedVansIndex() {
       </section>
       <Container className="py-8">
         {makes.length === 0 ? (
-          <p className="text-ink-600">These guides are being prepared. In the meantime, <Link href="/vans" className="font-semibold text-brand-700 hover:underline">browse all vans for sale</Link>.</p>
+          <p className="text-ink-600">These guides are being prepared. In the meantime, <Link href="/vans" className="font-semibold text-brand-700 hover:underline">search all vans</Link>.</p>
         ) : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {makes.map((m) => (

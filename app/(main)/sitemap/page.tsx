@@ -15,7 +15,7 @@ import { makeVansPath } from "@/lib/seo/make-url";
 import { BODY_TYPE_PAGES, bodyTypePath } from "@/lib/used-vans/body-types";
 import { USED_VAN_MODELS, usedVanMakes, usedVanName, usedVanPath } from "@/lib/used-vans/models";
 import { LANDING_PAGES } from "@/lib/landing-pages";
-import { SITE, absUrl } from "@/lib/site";
+import { SITE, absUrl, HOME_URL } from "@/lib/site";
 
 // The human sitemap: one crawlable page that links every content page on the site, so no page depends on a single index or a single related-links block to be found. Rebuilt every 5 minutes.
 export const revalidate = 300;
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 const MAIN: { href: string; label: string }[] = [
-  { href: "/vans", label: "Vans for sale" },
+  { href: HOME_URL, label: "Vans for sale" },
   { href: "/used-vans", label: "Used vans by make and model" },
   { href: "/electric-vans", label: "Electric vans" },
   { href: "/dealers", label: "Van dealers" },

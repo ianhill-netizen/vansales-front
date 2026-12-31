@@ -105,7 +105,7 @@ export async function AccessoryPage({ page, isHub, parent, photos, childLinks }:
           <section>
             <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">Vans in stock with this</h2>
             {stock.length === 0 ? (
-              <p className="mt-3 max-w-2xl text-ink-600">None of the vans listed right now mention {page.stock.label}. <Link href="/vans" className="font-semibold text-brand-700 hover:underline">Browse all vans for sale</Link>.</p>
+              <p className="mt-3 max-w-2xl text-ink-600">None of the vans listed right now mention {page.stock.label}. <Link href="/vans" className="font-semibold text-brand-700 hover:underline">Search all vans</Link>.</p>
             ) : (
               <>
                 <p className="mt-2 text-ink-600">{stock.length} {stock.length === 1 ? "van mentions" : "vans mention"} {page.stock.label} in the dealer or seller details.</p>

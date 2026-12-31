@@ -59,7 +59,7 @@ export async function LandingPage({ def }: { def: LandingDef }) {
           <p className="mt-3 max-w-2xl text-[length:var(--text-md)] text-ink-600">{def.description}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button href="/van-finance" variant="primary" size="lg">Van finance</Button>
-            <Button href="/vans" variant="outline" size="lg">Browse vans for sale</Button>
+            <Button href="/vans" variant="outline" size="lg">Search all vans</Button>
           </div>
         </Container>
       </section>
@@ -68,7 +68,7 @@ export async function LandingPage({ def }: { def: LandingDef }) {
           <section>
             <h2 className="font-display text-[length:var(--text-xl)] font-bold text-ink-900">{def.path === "/electric-vans" ? "Used electric vans for sale now" : def.maxPrice != null ? `Used vans under £${(def.maxPrice + 1).toLocaleString("en-GB")} for sale now` : "Used vans for sale now"}</h2>
             {shown.length === 0 ? (
-              <p className="mt-3 max-w-2xl text-ink-600">There are none listed on Vansales right now. <Link href="/vans" className="font-semibold text-brand-700 hover:underline">Browse all vans for sale</Link>.</p>
+              <p className="mt-3 max-w-2xl text-ink-600">There are none listed on Vansales right now. <Link href="/vans" className="font-semibold text-brand-700 hover:underline">Search all vans</Link>.</p>
             ) : (
               <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {shown.map((l, i) => <ListingCard key={l.id} listing={l} priority={i < 3} cardIndex={i} />)}
