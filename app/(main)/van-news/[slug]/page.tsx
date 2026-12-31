@@ -104,7 +104,7 @@ export default async function VanNewsArticlePage({ params }: Props) {
           <PrevNext newer={newer} older={older} base="/van-news" newerLabel="Newer news" olderLabel="Older news" />
           <ContentLinks className="mt-8" title={a.make ? `More ${a.make} news and guides` : "More van news"} links={[...sameMake.map((n) => ({ href: `/van-news/${n.slug}`, label: n.title })), ...usedMakeLink]} />
           <div className="mt-10 flex flex-wrap gap-4 text-[length:var(--text-sm)] font-semibold">
-            <Link href={stock} className="text-brand-700 hover:underline">{makeHasStock ? `${a.make} vans for sale →` : "Browse vans for sale →"}</Link>
+            <Link href={stock} className="text-brand-700 hover:underline">{makeHasStock ? `${a.make} vans for sale →` : "Search all vans →"}</Link>
             <Link href="/van-news" className="text-brand-700 hover:underline">More van news →</Link>
           </div>
         </div>

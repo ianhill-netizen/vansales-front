@@ -24,13 +24,12 @@ import { sortNewestFirst, latest } from "@/lib/content/related";
 import { getMakeByName } from "@/lib/taxonomy/van-makes";
 import { slugify } from "@/lib/listings/slug";
 import { mergeMakesByName } from "@/lib/listings/merge-makes";
-import { SITE, absUrl, siteUrl, DEFAULT_OG_IMAGES, ORGANIZATION_SCHEMA } from "@/lib/site";
+import { SITE, absUrl, siteUrl, DEFAULT_OG_IMAGES, ORGANIZATION_SCHEMA, HOME_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Vansales.com | Van Sales UK | Used Vans for Sale" },   // absolute: this exact string, the layout's " · Vansales" template is not appended
   description:
     "Van sales across the UK. Search used vans for sale from dealers and private sellers. HPI-checked, real photos, no hidden fees. Private sellers list free.",
-  alternates: { canonical: absUrl("/") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     title: "Vansales.com | Van Sales UK | Used Vans for Sale",
@@ -100,6 +99,8 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* Written here, not in metadata: Next strips the trailing slash from a bare-origin canonical. */}
+      <link rel="canonical" href={HOME_URL} />
       <JsonLd data={[orgSchema, websiteSchema]} />
 
       {/* ── HERO: the search is the hero ─────────────────────────────────── */}

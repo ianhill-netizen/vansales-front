@@ -1,3 +1,4 @@
+import { HOME_URL } from "@/lib/site";
 import Link from "next/link";
 import { ListingCard } from "@/components/listing-card";
 import { GEO } from "@/lib/geo/config";
@@ -30,7 +31,7 @@ export function StockSection({ title, vans, radius, expanded, label }: { title: 
       <h2 className={H2}>{title}</h2>
       {radius != null && <p className="mt-2 text-[length:var(--text-sm)] text-ink-500">{vans.length} {vans.length === 1 ? "van" : "vans"} within {radius} miles of {label}{expanded ? ` (widened from ${GEO.radiusMiles} miles because fewer than ${GEO.expandBelow} are closer)` : ""}.</p>}
       {shown.length === 0 ? (
-        <p className="mt-3 max-w-2xl text-ink-600">There are no vans listed here right now. <Link href="/vans" className="font-semibold text-brand-700 hover:underline">Browse all vans for sale</Link>.</p>
+        <p className="mt-3 max-w-2xl text-ink-600">There are no vans listed here right now. <Link href="/vans" className="font-semibold text-brand-700 hover:underline">Search all vans</Link>.</p>
       ) : (
         <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((v, i) => <ListingCard key={v.item.id} listing={v.item} priority={i < 3} cardIndex={i} />)}
@@ -68,7 +69,7 @@ export function RelatedPages({ vans, liveModels }: { vans: Listing[]; liveModels
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
         {types.map((b) => <li key={b.slug}><Link href={bodyTypePath(b)} className="text-brand-700 hover:underline">Used {b.label}</Link></li>)}
         {models.map((m) => <li key={m.pageSlug}><Link href={usedVanPath(m)} className="text-brand-700 hover:underline">Used {m.make} {displayModel(m.model)}</Link></li>)}
-        <li><Link href="/vans" className="text-brand-700 hover:underline">All vans for sale</Link></li>
+        <li><Link href={HOME_URL} className="text-brand-700 hover:underline">All vans for sale</Link></li>
       </ul>
       <p className="mt-3 text-[length:var(--text-sm)] text-ink-600">Looking further afield? <Link href="/" className="text-brand-700 hover:underline">Browse van sales</Link> across the whole of the UK.</p>
     </section>

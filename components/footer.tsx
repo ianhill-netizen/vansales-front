@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "./ui";
 import { Logo } from "./brand";
-import { SITE } from "@/lib/site";
+import { HOME_URL, SITE } from "@/lib/site";
 import { getLiveGeoKeys } from "@/lib/content/geo";
 import { getLiveBodyTypeSlugs } from "@/lib/content/body-type-pages";
 import { BODY_TYPE_PAGES, bodyTypePath } from "@/lib/used-vans/body-types";
@@ -11,8 +11,8 @@ const COLS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Browse stock",
     links: [
-      { href: "/vans-for-sale",                          label: "Vans for sale UK" },
-      { href: "/used-vans",                              label: "Used vans for sale" },
+      { href: "/vans-for-sale",                          label: "Browse by region" },
+      { href: "/used-vans",                              label: "Used vans" },
       { href: "/used-vans/body-type/panel-van-for-sale", label: "Panel vans" },
       { href: "/used-vans/body-type/luton-for-sale",     label: "Luton vans" },
       { href: "/used-vans/body-type/tipper-for-sale",    label: "Tipper vans" },
@@ -41,6 +41,7 @@ const COLS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Vansales",
     links: [
+      { href: HOME_URL,            label: "Vans for sale" },
       { href: "/",                  label: "Van sales UK" },
       { href: "/sell",              label: "Advertise your van" },
       { href: "/sell-my-van",       label: "Sell my van" },

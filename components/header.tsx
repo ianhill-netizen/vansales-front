@@ -7,7 +7,7 @@ import { Container } from "./ui";
 import { Logo } from "./brand";
 import { MobileNav } from "./mobile-nav";
 import { POPULAR_MAKES } from "@/lib/taxonomy/van-makes";
-import { SELL_SIGNUP_URL } from "@/lib/site";
+import { HOME_URL, SELL_SIGNUP_URL } from "@/lib/site";
 import { SellLink } from "./sell-link";
 
 const VAN_BODY_TYPES = [
@@ -132,14 +132,14 @@ function VansForSaleDropdown({
             className="text-[length:var(--text-sm)] font-bold text-brand-600 hover:text-brand-700"
             onClick={onClose}
           >
-            All vans for sale →
+            Search all vans
           </Link>
           <Link
             href="/vans-for-sale"
             className="text-[length:var(--text-sm)] font-semibold text-ink-600 hover:text-brand-700"
             onClick={onClose}
           >
-            Vans for sale UK
+            Browse by region
           </Link>
         </div>
         <div className="grid grid-cols-2 divide-x divide-border p-1">
@@ -208,6 +208,7 @@ export function Header() {
         {/* Primary nav (desktop) */}
         <nav className="ml-4 hidden h-full items-stretch md:flex" aria-label="Main">
           <VansForSaleDropdown open={openMenu === "used"} onToggle={() => toggle("used")} onClose={close} />
+          <Link href={HOME_URL} className={NAV_LINK_CLS} onClick={close}>Vans for sale</Link>
           <Link href="/new-vans" className={NAV_LINK_CLS} onClick={close}>New vans</Link>
           <Link href="/vans?view=map" className={NAV_LINK_CLS} onClick={close}>Map</Link>
           <Link href="/dealers" className={NAV_LINK_CLS} onClick={close}>Dealers</Link>

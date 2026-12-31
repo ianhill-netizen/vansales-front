@@ -100,7 +100,7 @@ export async function GeoPage({ node }: { node: GeoNode }) {
           <GeoBreadcrumb trail={parents} last={node.label} />
           <Eyebrow>{node.kind === "nation" ? "Vans by nation" : node.kind === "region" ? "Vans by region" : "Vans by city"}</Eyebrow>
           <h1 className="mt-2 font-display text-[length:var(--text-3xl)] font-extrabold leading-tight text-ink-900">Used Vans For Sale in {node.label}</h1>
-          <div className="mt-6 flex flex-wrap gap-3"><Button href="/vans" variant="outline" size="lg">Browse all vans for sale</Button></div>
+          <div className="mt-6 flex flex-wrap gap-3"><Button href="/vans" variant="outline" size="lg">Search all vans</Button></div>
         </Container>
       </section>
       <Container className="space-y-12 py-10">

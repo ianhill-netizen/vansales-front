@@ -6,7 +6,7 @@ import { Container, Eyebrow, Button } from "@/components/ui";
 import { JsonLd } from "@/components/json-ld";
 import { getSellPageBody } from "@/lib/content/sell-pages";
 import { SELL_PAGES, SELL_STEPS, findSellPage, sellPagePath } from "@/lib/sell-pages";
-import { absUrl } from "@/lib/site";
+import { absUrl, HOME_URL } from "@/lib/site";
 
 /** The shared body of the five sell-my-van routes (app/(main)/{slug}/page.tsx). H1, title, description and canonical are fixed in lib/sell-pages.ts; the body is the Gemini guide from the API. */
 export function sellMetadata(slug: string): Metadata {
@@ -73,7 +73,7 @@ export async function SellPage({ slug }: { slug: string }) {
           <h2 className="font-display text-[length:var(--text-lg)] font-bold text-ink-900">More on selling a van</h2>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
             {others.map((p) => <li key={p.slug}><Link href={sellPagePath(p)} className="text-brand-700 hover:underline">{p.h1.split(":")[0]}</Link></li>)}
-            <li><Link href="/used-vans" className="text-brand-700 hover:underline">Used vans for sale</Link></li>
+            <li><Link href={HOME_URL} className="text-brand-700 hover:underline">Used vans for sale</Link></li>
             <li><Link href="/van-finance" className="text-brand-700 hover:underline">Van finance</Link></li>
           </ul>
         </section>
